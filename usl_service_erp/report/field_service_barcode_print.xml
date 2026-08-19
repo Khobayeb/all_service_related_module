@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_field_service_report_barcode">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+               <div class="page">
+                    <div class="oe_structure"/>
+                    <div class="row">
+                        <div class="col-8">
+                            <table class="table table-condensed" style="border-bottom: 0px solid white !important;width: 3in;">
+                                <tr>
+                                    <td style="text-align: center; vertical-align: middle;" class="col-5">
+                                        <div t-field="doc.order_no" t-options="{'widget': 'barcode', 'width': 600, 'height': 150, 'img_style': 'width:100%;height:20%;'}"/>
+<!--                                        <div t-field="doc.order_no"/>-->
+                                        <!-- Branch -->
+
+
+                                        <!-- Warranty (NEW LINE + SMALL FONT) -->
+                                        <div style="font-size:12px;">
+                                            <span t-field="doc.order_no" style="font-size:10px;"/>
+                                            <br/>
+                                            <span t-field="doc.so_created_branch" style="font-size:8px;"/>
+                                            <br/>
+                                            <span t-field="doc.warranty_status" style="font-size:8px;"/>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+
+</odoo>

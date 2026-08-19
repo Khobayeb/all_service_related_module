@@ -1,0 +1,565 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="so_delivery_tree_view" model="ir.ui.view">
+        <field name="name">stock.picking.delivery.inherit.list</field>
+        <field name="model">stock.picking</field>
+        <field eval="15" name="priority"/>
+        <field name="arch" type="xml">
+            <list string="Picking list" js_class="stock_list_view" multi_edit="1" sample="1" delete="0">
+                <header>
+                    <button name="do_unreserve" type="object" string="Unreserve"/>
+                    <button name="action_assign" type="object" string="Check Availability"/>
+                </header>
+                <field name="priority" optional="show" widget="priority" nolabel="1"/>
+                <field name="name" decoration-bf="1"/>
+                <field name="branch_id" decoration-bf="1" string="CSC"/>
+                <field name="location_id" options="{'no_create': True}" string="From"
+                       groups="stock.group_stock_multi_locations" optional="show"/>
+                <field name="location_dest_id" options="{'no_create': True}" string="To"
+                       groups="stock.group_stock_multi_locations" optional="show"/>
+                <field name="partner_id" optional="show"/>
+                <field name="is_signed" string="Signed" optional="hide" groups="stock.group_stock_sign_delivery"/>
+                <field name="user_id" optional="hide" widget="many2one_avatar_user"/>
+                <field name="scheduled_date" optional="show" widget="remaining_days"
+                       invisible="state in ('done', 'cancel')"/>
+                <field name="picking_type_code" invisible="1"/>
+                <field name="products_availability_state" invisible="1" options='{"lazy": true}'/>
+                <field name="products_availability" options='{"lazy": true}'
+                       optional="hide"
+                       invisible="picking_type_code !=  'outgoing' or state not in ('confirmed', 'waiting', 'assigned')"
+                       decoration-success="state == 'assigned' or products_availability_state == 'available'"
+                       decoration-warning="state != 'assigned' and products_availability_state in ('expected', 'available')"
+                       decoration-danger="state != 'assigned' and products_availability_state == 'late'"/>
+                <field name="date_deadline" optional="hide" widget="remaining_days"
+                       invisible="state in ('done', 'cancel')"/>
+                <field name="date_done" string="Effective Date" optional="hide"/>
+                <field name="origin" optional="show"/>
+                <field name="backorder_id" optional="hide"/>
+                <field name="picking_type_id" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="state" optional="show" widget="badge" decoration-success="state == 'done'"
+                       decoration-info="state not in ('done', 'cancel', 'draft')" decoration-muted="state == 'draft'"/>
+                <field name="activity_exception_decoration" widget="activity_exception"/>
+                <field name="json_popover" nolabel="1" widget="stock_rescheduling_popover"
+                       invisible="json_popover == False"/>
+            </list>
+        </field>
+    </record>
+
+
+    <record id="so_delivery_form_view" model="ir.ui.view">
+        <field name="name">stock.picking.inherit.form</field>
+        <field name="model">stock.picking</field>
+        <field eval="17" name="priority"/>
+        <field name="arch" type="xml">
+            <form string="Transfer" delete="0">
+                <field name="is_locked" invisible="1"/>
+                <field name="apporval_perm" invisible="1"/>
+                <field name="show_submit_for_approval" invisible="1"/>
+<!--                <field name="show_mark_as_todo" invisible="1"/>-->
+                <field name="picking_delivery" invisible="1"/>
+                <field name="show_check_availability" invisible="1"/>
+<!--                <field name="show_validate" invisible="1"/>-->
+                <field name="show_lots_text" invisible="1"/>
+                <field name="has_kits" invisible="1"/>
+                <field name="immediate_transfer" invisible="1"/>
+                <field name="picking_type_code" invisible="1"/>
+<!--                <field name="hide_picking_type" invisible="1"/>-->
+                <field name="show_operations" invisible="1" readonly="1"/>
+                <field name="show_allocation" invisible="1"/>
+<!--                <field name="show_reserved" invisible="1" readonly="1"/>-->
+                <field name="move_line_exist" invisible="1"/>
+                <field name="has_packages" invisible="1"/>
+                <field name="picking_type_entire_packs" invisible="1"/>
+                <field name="use_create_lots" invisible="1"/>
+
+                <header>
+                    <button name="action_confirm" invisible="state != 'draft'"
+                            string="Mark as Todo" type="object" class="oe_highlight" groups="base.group_user"
+                            data-hotkey="x"/>
+
+                    <button name="action_assign" invisible="not show_check_availability"
+                            string="Check Availability" type="object" class="oe_highlight" groups="base.group_user"/>
+                    <button name="button_validate"
+                            invisible="state in ('draft', 'confirmed', 'done', 'cancel')"
+                            string="Approve" type="object" class="oe_highlight" groups="stock.group_stock_user"
+                            data-hotkey="v"/>
+<!--                    or not apporval_perm-->
+                    <button name="button_validate"
+                            invisible="state in ('waiting', 'assigned', 'done', 'cancel') or not apporval_perm"
+                            string="Approve" type="object" groups="stock.group_stock_user" class="o_btn_validate"
+                            data-hotkey="v"/>
+<!--                    <button name="action_set_quantities_to_reservation"-->
+<!--                            invisible="immediate_transfer"-->
+<!--                            string="Set quantities" type="object" groups="stock.group_stock_user" class="o_btn_validate"-->
+<!--                            data-hotkey="g"/>-->
+                    <widget name="signature" string="Sign" highlight="1"
+                            invisible="not id or picking_type_code != 'outgoing' or state != 'done'"
+                            full_name="partner_id" groups="stock.group_stock_sign_delivery"/>
+                    <widget name="signature" string="Sign"
+                            invisible="not id or picking_type_code != 'outgoing' or state == 'done'"
+                            full_name="partner_id" groups="stock.group_stock_sign_delivery"/>
+                    <button name="do_print_picking" string="Print" groups="stock.group_stock_user" type="object"
+                            invisible="state != 'assigned'" data-hotkey="o"/>
+                    <!--                    <button string="Print Labels" type="object" name="action_open_label_layout"/>-->
+                    <button name="%(stock.action_report_delivery)d" string="Print"
+                            invisible="state != 'done'" type="action" groups="base.group_user"
+                            data-hotkey="o"/>
+                    <button name="%(stock.act_stock_return_picking)d" string="Return"
+                            invisible="state != 'done'" type="action" groups="base.group_user"
+                            data-hotkey="k"/>
+                    <button name="do_unreserve" string="Unreserve" groups="base.group_user" type="object"
+                            invisible="picking_type_code == 'incoming' or immediate_transfer or (state != 'assigned' and move_type != 'one') or (state not in ('assigned', 'confirmed') and move_type == 'one')"
+                            data-hotkey="w"/>
+                    <button name="button_scrap" type="object" string="Scrap"
+                            invisible="(picking_type_code == 'incoming' and state != 'done') or (picking_type_code == 'outgoing' and state == 'done')"
+                            data-hotkey="y"/>
+                    <button name="action_toggle_is_locked"
+                            invisible="state in ('draft','cancel') or not is_locked" string="Unlock"
+                            groups="stock.group_stock_manager" type="object"
+                            help="If the picking is unlocked you can edit initial demand (for a draft picking) or done quantities (for a done picking)."
+                            data-hotkey="l"/>
+                    <button name="action_toggle_is_locked" invisible="is_locked == True"
+                            string="Lock" groups="stock.group_stock_manager" type="object" data-hotkey="l"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,confirmed,assigned,done"/>
+                    <button name="action_cancel"
+                            invisible="state not in ('assigned', 'confirmed', 'draft', 'waiting', 'done')"
+                            string="Cancel" groups="base.group_user" type="object" data-hotkey="z"/>
+                    <button name="%(usl_service_erp.report_service_order_delivery)d"
+                        string="Print Report"
+                        type="action"
+                        class="btn btn-success"
+                        invisible="state != 'done'"
+                        groups="base.group_user"/>
+                </header>
+                <sheet>
+
+                    <div class="oe_button_box" name="button_box">
+
+                        <field name="has_scrap_move" invisible="True"/>
+                        <field name="has_tracking" invisible="True"/>
+                        <button name="action_see_move_scrap" string="Scraps" type="object"
+                                class="oe_stat_button" icon="fa-arrows-v"
+                                invisible="has_scrap_move == False"/>
+                        <button name="action_see_packages" string="Packages" type="object"
+                                class="oe_stat_button" icon="fa-cubes"
+                                invisible="has_packages == False"/>
+                        <button name="%(stock.action_stock_report)d" icon="fa-arrow-up" class="oe_stat_button"
+                                string="Traceability" type="action"
+                                invisible="state != 'done' or has_tracking == False"
+                                groups="stock.group_production_lot"/>
+                        <button name="action_view_reception_report" string="Allocation" type="object"
+                                context="{'default_picking_ids': [id]}"
+                                class="oe_stat_button" icon="fa-list"
+                                invisible="show_allocation == False"
+                                groups="stock.group_reception_report"/>
+                        <!-- Use the following button to avoid onchange on one2many -->
+                        <button name="action_picking_move_tree"
+                                class="oe_stat_button"
+                                icon="fa-arrows-v"
+                                type="object"
+                                help="List view of operations"
+                                groups="base.group_no_one"
+                                invisible="show_operations and (is_locked or state == 'done') or (state == 'done' and is_locked)"
+                                context="{'picking_type_code': picking_type_code, 'default_picking_id': id, 'form_view_ref':'stock.view_move_form', 'address_in_id': partner_id, 'default_picking_type_id': picking_type_id, 'default_location_id': location_id, 'default_location_dest_id': location_dest_id}">
+                            <div class="o_form_field o_stat_info">
+                                <span class="o_stat_text">Operations</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h2>
+                            <field name="priority" widget="priority" class="mr-3"
+                                   invisible="name == '/'"/>
+                            <field name="name" invisible="name == '/'"/>
+                        </h2>
+                    </div>
+                    <group>
+                        <group>
+                            <div class="o_td_label">
+                                <label for="partner_id" string="Customer Name" style="font-weight:bold;"
+                                       invisible="picking_type_code != 'outgoing'"/>
+                                <label for="partner_id" string="Receive From" style="font-weight:bold;"
+                                       invisible="picking_type_code != 'incoming'"/>
+                                <label for="partner_id" string="Contact" style="font-weight:bold;"
+                                       invisible="picking_type_code in ('incoming', 'outgoing')"/>
+                            </div>
+                            <field name="partner_id" force_save="1" nolabel="1" required="1" readonly="is_create" options="{'no_create': True, 'no_open': True, 'create_edit': false}"/>
+<!--                            <field name="partner_id" force_save="1" nolabel="1" required="1" readonly="is_create"/>-->
+                            <field name="location_id" options="{'no_create': True, 'no_open': True, 'no_create_edit': True}"
+                                   groups="stock.group_stock_multi_locations" readonly="picking_delivery == True"
+                                   invisible="picking_type_code == 'incoming'"/>
+                            <field name="location_dest_id" options="{'no_create': True, 'no_open': True, 'create_edit': false}"
+                                   groups="stock.group_stock_multi_locations"
+                                   invisible="picking_type_code == 'outgoing'"/>
+                            <field name="backorder_id" invisible="not backorder_id"/>
+                            <field name="barcode" widget="enter_field" invisible="not picking_delivery"/>
+                            <field name="retail" invisible="1"/>
+                            <field name="cn"/>
+                            <field name="service_ids" widget="many2many_tags" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="picking_type_id" readonly="state != 'draft' or picking_delivery == True" options="{'no_create': True, 'no_open': True, 'create_edit': false}"
+                                   force_save="1"/>
+                            <label for="scheduled_date"/>
+                            <div class="o_row">
+                                <field name="scheduled_date" required="id != False"
+                                       decoration-warning="state not in ('done', 'cancel') and scheduled_date &lt; now"
+                                       decoration-danger="state not in ('done', 'cancel') and scheduled_date &lt; current_date"
+                                       decoration-bf="state not in ('done', 'cancel') and (scheduled_date &lt; current_date or scheduled_date &lt; now)"/>
+                                <field name="json_popover" nolabel="1" widget="stock_rescheduling_popover"
+                                       invisible="not json_popover"/>
+                            </div>
+                            <field name="date_deadline"
+                                   invisible="state in ('done', 'cancel') or not date_deadline"
+                                   decoration-danger="date_deadline and date_deadline &lt; current_date"
+                                   decoration-bf="date_deadline and date_deadline &lt; current_date"/>
+                            <field name="products_availability_state" invisible="1"/>
+                            <field name="products_availability"
+                                   invisible="picking_type_code != 'outgoing' or state not in ['confirmed', 'waiting', 'assigned']"
+                                   decoration-success="state == 'assigned' or products_availability_state == 'available'"
+                                   decoration-warning="state != 'assigned' and products_availability_state in ('expected', 'available')"
+                                   decoration-danger="state != 'assigned' and products_availability_state == 'late'"/>
+                            <field name="date_done" string="Effective Date"
+                                   invisible="state != 'done'"/>
+                            <field name="origin" placeholder="e.g. PO0032"
+                                   invisible="picking_delivery"/>
+                            <field name="is_create" invisible="1"/>
+                            <field name="service_ids" widget="many2many_tags"
+                                   readonly="is_create" force_save="1" invisible="1"/>
+                            <field name="branch_id" string="CSC" readonly="1" force_save="1" options="{'no_create': True, 'no_open': True, 'no_create_edit': True}"/>
+                            <field name="remark" invisible="not picking_delivery"/>
+                            <field name="owner_id" groups="stock.group_tracking_owner"
+                                   invisible="picking_type_code != 'incoming'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Detailed Operations"
+                              name="detailed_operations"
+                              invisible="not show_operations">
+                            <field name="move_line_ids"
+                                   readonly="not show_operations or state == 'cancel' or (state == 'done' and is_locked)"
+                                   context="{'list_view_ref': 'stock.view_stock_move_line_detailed_operation_tree', 'default_picking_id': id, 'default_location_id': location_id, 'default_location_dest_id': location_dest_id, 'default_company_id': company_id}"/>
+                            <field name="move_line_ids_without_package"
+                                   readonly="not show_operations or state == 'cancel' or (state == 'done' and is_locked)"
+                                   context="{'list_view_ref': 'stock.view_stock_move_line_detailed_operation_tree', 'default_picking_id': id, 'default_location_id': location_id, 'default_location_dest_id': location_dest_id, 'default_company_id': company_id}"/>
+                            <field name="package_level_ids_details"
+                                   context="{'default_location_id': location_id, 'default_location_dest_id': location_dest_id, 'default_company_id': company_id}"
+                                   readonly="state == 'done'"
+                                   invisible="not picking_type_entire_packs or not show_operations"/>
+                            <button class="oe_highlight" name="action_put_in_pack" type="object" string="Put in Pack"
+                                    invisible="state in ('draft', 'done', 'cancel')"
+                                    groups="stock.group_tracking_lot" data-hotkey="shift+g"/>
+                        </page>
+
+                        <page string="Operations" name="operations">
+                            <field name="move_ids_without_package" mode="list,kanban" force_save="1"
+                                   readonly="state == 'done' and is_locked" widget="stock_move_one2many"
+                                   context="{'default_company_id': company_id, 'default_date': scheduled_date, 'default_date_deadline': date_deadline, 'picking_type_code': picking_type_code, 'default_picking_id': id, 'form_view_ref':'stock.view_move_form', 'address_in_id': partner_id, 'default_picking_type_id': picking_type_id, 'default_location_id': location_id, 'default_location_dest_id': location_dest_id, 'default_partner_id': partner_id}"
+                                   add-label="Add a Product">
+                                <list decoration-danger="not parent.immediate_transfer and state != 'done'"
+                                      decoration-muted="scrapped == True or state == 'cancel' or (state == 'done' and is_locked == True)"
+                                      string="Stock Moves" editable="bottom">
+                                    <field name="company_id" column_invisible="1"/>
+                                    <field name="name" column_invisible="1"/>
+                                    <field name="so_reference" force_save="1"
+                                           options='{"no_open": True, "no_create": True}'/>
+                                    <field name="stock_type" readonly="1" force_save="1"/>
+                                    <field name="repair_status" readonly="1" force_save="1" options="{'no_create': True, 'no_open': True, 'create_edit': false}"/>
+                                    <field name="state" column_invisible="1" readonly="0"/>
+                                    <field name="picking_type_id" column_invisible="1"/>
+                                    <field name="location_id" column_invisible="1"/>
+                                    <field name="location_dest_id" column_invisible="1"/>
+                                    <field name="partner_id" column_invisible="1"/>
+                                    <field name="scrapped" column_invisible="1"/>
+                                    <field name="picking_code" column_invisible="1"/>
+<!--                                    <field name="product_type" column_invisible="1"/>-->
+                                    <field name="show_details_visible" column_invisible="1"/>
+<!--                                    <field name="show_reserved_availability" column_invisible="1"/>-->
+                                    <field name="show_operations" column_invisible="1" readonly="1"/>
+                                    <field name="additional" column_invisible="1"/>
+                                    <field name="move_lines_count" column_invisible="1"/>
+                                    <field name="is_locked" column_invisible="1"/>
+                                    <field name="product_uom_category_id" column_invisible="1"/>
+                                    <field name="has_tracking" column_invisible="1"/>
+                                    <field name="display_assign_serial" column_invisible="1"/>
+                                    <field name="product_id" required="1" context="{'default_detailed_type': 'product'}"
+                                           force_save="1" options="{'no_create': True, 'no_open': True, 'create_edit': false}"
+                                           readonly="state != 'draft' and not additional and move_lines_count > 0"/>
+                                    <field name="description_picking" string="Description" optional="hide"/>
+                                    <field name="date" optional="hide"/>
+                                    <field name="imei_no" readonly="1" force_save="1"/>
+                                    <field name="is_parts_consumed" readonly="1" force_save="1"/>
+                                    <field name="is_billed" readonly="1" force_save="1"/>
+                                    <field name="date_deadline" optional="hide"/>
+                                    <field name="is_initial_demand_editable" column_invisible="1"/>
+                                    <field name="is_quantity_done_editable" column_invisible="1"/>
+                                    <field name="product_packaging_id" groups="product.group_stock_packaging"
+                                           optional="hide"/>
+                                    <field name="product_uom_qty" string="Quantity" force_save="1"
+                                           column_invisible="parent.immediate_transfer" readonly="not is_initial_demand_editable or (show_operations and is_locked)"/>
+                                    <button type="object" name="action_product_forecast_report" title="Forecast Report" icon="fa-area-chart"
+                                        invisible="not product_id or product_uom_qty == 0 or quantity == 0 and forecast_availability &lt;= 0 or (parent.picking_type_code == 'outgoing' and state != 'draft')"/>
+                                    <button type="object" name="action_product_forecast_report" title="Forecast Report" icon="fa-area-chart text-danger"
+                                        invisible="not product_id or product_uom_qty == 0 or quantity &gt; 0 or forecast_availability &gt; 0 or (parent.picking_type_code == 'outgoing' and state != 'draft')"/>
+                                    <field name="forecast_expected_date" column_invisible="1"/>
+                                    <field name="forecast_availability" string="Reserved"
+                                           column_invisible="parent.state in ('draft', 'done') or parent.picking_type_code != 'outgoing' or parent.immediate_transfer"
+                                           widget="forecast_widget"/>
+<!--                                    <field name="reserved_availability" string="Reserved"-->
+<!--                                           column_invisible="parent.state in ('draft', 'done') or parent.picking_type_code in ('incoming', 'outgoing') or parent.immediate_transfer"/>-->
+                                    <field name="product_qty" column_invisible="1" readonly="1" force_save="1"/>
+                                    <field name="partner_id" column_invisible="1" force_save="1"/>
+                                    <field name="quantity" string="Done" force_save="1"
+                                           readonly="not is_quantity_done_editable"
+                                           invisible="parent.state == 'draft' and not parent.immediate_transfer"/>
+                                    <field name="product_uom" optional="hide"
+                                            readonly="state != 'draft' and not additional"
+                                           options="{'no_open': True, 'no_create': True}" string="Unit of Measure"
+                                           groups="uom.group_uom"/>
+                                    <field name="default_so_delivery_lots" widget="many2many_tags" column_invisible="1"/>
+                                    <field name="lot_ids" widget="many2many_tags"
+                                           groups="stock.group_production_lot"
+                                          invisible="not show_details_visible or has_tracking != 'serial'"
+                                           optional="hide"
+                                           options="{'create': [('parent.use_create_lots', '=', True)]}"
+                                           context="{'default_company_id': company_id, 'default_product_id': product_id, 'active_picking_id': parent.id}"
+                                           domain="[('id','in',default_so_delivery_lots)]"
+                                    />
+                                    <field name="collection_button_flag" column_invisible="1" force_save="1"/>
+                                    <field name="btn_active" column_invisible="1" force_save="1"/>
+                                    <button name="action_show_details" type="object" icon="fa-list" width="0.1"
+                                             invisible="not show_details_visible"
+                                            options='{"warn": true}'/>
+                                    <button name="collection_btn" string="Collection" class="oe_highlight" type="object"
+                                           invisible="not collection_button_flag or not btn_active"/>
+                                     <button name="action_assign_serial" type="object"
+                                            icon="fa-plus-square"
+                                            width="0.1"
+                                            role="img" title="Assign Serial Numbers"
+                                            invisible="not display_assign_serial or not show_operations"/>
+<!--                                    <button name="action_assign_serial" type="object"-->
+<!--                                            icon="fa-plus-square"-->
+<!--                                            width="0.1"-->
+<!--                                            role="img" title="Assign Serial Numbers"-->
+<!--                                            invisible="not display_assign_serial or not show_operations"/>-->
+
+                                    <button name="collection_btn" string="Collection" class="oe_highlight"
+                                            style="cursor: not-allowed;opacity: 0.5;" type="object"
+                                            invisible="btn_active"
+                                    />
+                                </list>
+                                <form string="Stock Moves">
+                                    <header>
+                                        <field name="state" widget="statusbar"/>
+                                    </header>
+                                    <group>
+                                        <field name="product_uom_category_id" invisible="1"/>
+                                        <field name="additional" invisible="1"/>
+                                        <field name="move_lines_count" invisible="1"/>
+                                        <field name="company_id" invisible="1" />
+                                        <field name="so_reference" readonly="1" force_save="1"/>
+                                        <field name="stock_type" readonly="1" force_save="1"/>
+                                        <field name="repair_status" readonly="1" force_save="1"/>
+                                        <field name="product_uom" readonly="1" force_save="1"/>
+
+                                        <field name="product_id" required="1"
+                                               readonly="state != 'draft' and not additional and move_lines_count > 0"
+                                               force_save="1" options="{'no_open': True, 'no_create': True, 'no_create_edit': True}"/>
+                                        <field name="imei_no" readonly="1" force_save="1"/>
+                                        <field name="is_parts_consumed" readonly="1" force_save="1"/>
+                                        <field name="is_billed" readonly="1" force_save="1"/>
+                                        <field name="is_initial_demand_editable" invisible="1"/>
+                                        <field name="is_quantity_done_editable" invisible="1"/>
+                                        <field name="product_uom_qty" force_save="1"
+                                               invisible="parent.immediate_transfer" readonly="not is_initial_demand_editable"/>
+<!--                                        <field name="reserved_availability" string="Reserved"-->
+<!--                                               invisible="parent.state == 'done' or parent.picking_type_code in ['outgoing', 'incoming'] or parent.immediate_transfer"/>-->
+                                        <field name="product_qty" invisible="1" readonly="1" force_save="1"/>
+                                        <field name="forecast_expected_date" invisible="1"/>
+                                        <field name="forecast_availability" string="Reserved"
+                                               invisible="parent.picking_type_code != 'outgoing' or parent.state == 'done'"
+                                               widget="forecast_widget"/>
+                                        <field name="quantity" string="Done" force_save="1"
+                                               readonly="not is_quantity_done_editable" sum="Total Quantity"/>
+                                        <field name="product_uom" force_save="1"
+                                               readonly="state != 'draft' and id != False"
+                                               options="{'no_open': True, 'no_create': True}" string="Unit of Measure"
+                                               groups="uom.group_uom"/>
+                                        <field name="description_picking" string="Description"/>
+                                    </group>
+                                </form>
+                            </field>
+                            <field name="id" invisible="1"/>
+                            <field name="package_level_ids"
+                                   context="{'default_location_id': location_id, 'default_location_dest_id': location_dest_id, 'default_company_id': company_id}"
+                                   readonly="state == 'done'" invisible="not picking_type_entire_packs or show_operations"/>
+                            <button class="oe_highlight" name="action_put_in_pack" type="object" string="Put in Pack"
+                                    invisible="state in ('draft', 'done', 'cancel')"
+                                    groups="stock.group_tracking_lot" data-hotkey="shift+g"/>
+                        </page>
+                        <page string="Item Consumption" name="extra"
+                               invisible="not picking_delivery">
+                            <field name="item_consumption_log_ids" mode="list,kanban">
+                                <list create="0" delete="0">
+                                    <field name="stock_picking_id" column_invisible="1"/>
+                                    <field name="order_id" readonly="1" force_save="1" options="{'no_create': True, 'no_open': True, 'create_edit': false}"/>
+                                    <field name="stock_type" readonly="1" force_save="1"/>
+                                    <field name="part" readonly="1" force_save="1" options="{'no_create': True, 'no_open': True, 'create_edit': false}"/>
+                                    <field name="qty" readonly="1" force_save="1"/>
+                                    <field name="bad_ct_serial_no" readonly="1" force_save="1"/>
+                                    <field name="good_ct_serial_no" readonly="1" force_save="1"/>
+                                    <field name="picking_type_id" readonly="1" force_save="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Additional Info" name="extra">
+                            <group>
+                                <group string="Other Information" name="other_infos">
+                                    <field name="picking_type_code" invisible="1"/>
+                                    <field name="move_type"
+                                          invisible="picking_type_code == 'incoming'"/>
+                                    <field name="user_id" domain="[('share', '=', False)]"/>
+                                    <field name="group_id" groups="base.group_no_one"/>
+                                    <field name="company_id" groups="base.group_multi_company"
+                                           options="{'no_create': True}" force_save="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Note" name="note">
+                            <field name="note" string="Note"
+                                   placeholder="Add an internal note that will be printed on the Picking Operations sheet"/>
+                        </page>
+                        <!--                        <page string="Replacement Delivery" name="replace">-->
+                        <!--                             <field name="product_id" />-->
+                        <!--                             <field name="location_id" />-->
+                        <!--                             <field name="package_id" />-->
+                        <!--                             <field name="result_package_id" />-->
+                        <!--                             <field name="owner_id" />-->
+                        <!--                             <field name="lot_id" />-->
+                        <!--                             <field name="product_uom_qty" />-->
+                        <!--                             <field name="qty_done" />-->
+                        <!--                        </page>-->
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_picking_delivery_search_view" model="ir.ui.view">
+        <field name="name">stock.picking.delivery.search</field>
+        <field name="model">stock.picking</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="service_order_id" string="Service Order"/>
+<!--                <field name="barcode" string="Service Order"/>-->
+                <field name="so_reference" string="SOD via Service Order"
+                   filter_domain="[('move_ids.so_reference', 'ilike', self),('move_ids.so_reference', 'not ilike', '%SOR%')]"/>
+                <field name="destination_type" string="Destination Type"/>
+                <field name="origin"/>
+                <field name="date"/>
+                <field name="partner_id" string="Customer"/>
+                <field name="location_dest_id" string="Destination Location"/>
+                <field name="state" string="Status"/>
+            </search>
+        </field>
+    </record>
+    <record id="field_service_delivery_action" model="ir.actions.act_window">
+        <field name="name">Service Order Delivery</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">stock.picking</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'default_picking_delivery':True, 'default_bulk_so': True}</field>
+<!--        <field name="domain">[('service_ids', '!=', False)]</field>-->
+        <field name="domain">[('name', 'ilike', 'SOD-')]</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+                (0, 0, {'view_mode': 'list', 'view_id': ref('so_delivery_tree_view')}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('so_delivery_form_view')}),
+              ]"/>
+    </record>
+
+    <menuitem id="service_order_delivery_menu"
+              name="Service Order Delivery-"
+              action="field_service_delivery_action"
+              active="false"
+              parent="menu_field_service_master"/>
+
+    <record id="action_field_service_delivery" model="ir.actions.server">
+        <field name="name">Service Order Delivery</field>
+        <field name="model_id" ref="model_stock_picking"/>
+        <field name="state">code</field>
+
+        <field name="code">action = model.delivery_view_render()</field>
+
+    </record>
+
+    <record id="field_service_trans_to_dept_action" model="ir.actions.act_window">
+        <field name="name">SO Transfer To Department</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">stock.picking</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'default_int_dept_transfer_flag':True, 'default_destination_repair_status': 'Transfer To Department','default_custom_operation_transfer':True}</field>
+        <field name="domain">[('destination_type.repair_status','!=','Transfer To Branch')]</field>
+<!--        <field name="domain">[('qa_transfer', '=', True),('int_dept_transfer_flag','=',True),('id','=',1069)]</field>-->
+        <field name="view_ids" eval="[(5, 0, 0),
+                (0, 0, {'view_mode': 'list', 'view_id': ref('list_view_so_transfer_to_department')}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('form_view_so_transfer_to_department')})]"/>
+    </record>
+
+    <menuitem id="service_order_trans_to_dept_menu"
+              name="SO Transfer To Department"
+              action="field_service_trans_to_dept_action"
+              parent="so_transfer_parent_menu"
+              sequence="2"/>
+
+<!--    <record id="action_initial_so_transfer_to_department" model="ir.actions.act_window">-->
+<!--        <field name="name">Initial SO Transfer</field>-->
+<!--        <field name="type">ir.actions.act_window</field>-->
+<!--        <field name="res_model">stock.picking</field>-->
+<!--        <field name="view_mode">list,form</field>-->
+<!--        <field name="context">{'default_int_dept_transfer_flag':True, 'default_destination_repair_status': 'Transfer To Department','default_custom_operation_transfer':True}</field>-->
+<!--        <field name="domain">[('destination_type.repair_status','!=','Transfer To Branch')]</field>-->
+<!--&lt;!&ndash;        <field name="domain">[('qa_transfer', '=', True),('int_dept_transfer_flag','=',True),('id','=',1069)]</field>&ndash;&gt;-->
+<!--        <field name="view_ids" eval="[(5, 0, 0),-->
+<!--                (0, 0, {'view_mode': 'list', 'view_id': ref('list_view_initial_so_transfer')}),-->
+<!--                (0, 0, {'view_mode': 'form', 'view_id': ref('form_view_initial_so_transfer')})]"/>-->
+<!--    </record>-->
+
+<!--    <menuitem id="initial_so_transfer_to_department_menu"-->
+<!--              name="Initial SO Transfer To Department"-->
+<!--              action="action_initial_so_transfer_to_department"-->
+<!--              parent="so_transfer_parent_menu"-->
+<!--              sequence="1"/>-->
+
+
+<!--    <record id="stock_picking_form_view_custom" model="ir.ui.view">-->
+<!--        <field name="name">stock.picking.form.inherit</field>-->
+<!--        <field name="model">stock.picking</field>-->
+<!--        <field name="inherit_id" ref="stock.view_picking_form"/> &lt;!&ndash; base form view &ndash;&gt;-->
+<!--        <field name="arch" type="xml">-->
+<!--            <xpath expr="//notebook" position="inside">-->
+<!--                <field name="picking_delivery" invisible="1"/>-->
+<!--                <page string="Item Consumption" invisible="picking_delivery == False">-->
+<!--                    <field name="item_consumption_log_ids">-->
+<!--                        <list create="0" delete="0">-->
+<!--                            <field name="stock_picking_id" invisible="1"/>-->
+<!--                            <field name="order_id" readonly="1" force_save="1"/>-->
+<!--                            <field name="stock_type" readonly="1" force_save="1"/>-->
+<!--                            <field name="part" readonly="1" force_save="1"/>-->
+<!--                            <field name="qty" readonly="1" force_save="1"/>-->
+<!--                            <field name="bad_ct_serial_no" readonly="1" force_save="1"/>-->
+<!--                            <field name="good_ct_serial_no" readonly="1" force_save="1"/>-->
+<!--                            <field name="picking_type_id" readonly="1" force_save="1"/>-->
+<!--                        </list>-->
+<!--                    </field>-->
+<!--                </page>-->
+
+<!--            </xpath>-->
+<!--        </field>-->
+<!--    </record>-->
+
+
+</odoo>

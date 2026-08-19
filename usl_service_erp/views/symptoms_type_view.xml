@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_symptoms_type_tree" model="ir.ui.view">
+        <field name="name">symptoms.type.list</field>
+        <field name="model">symptoms.type</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="symptom_code"/>
+                <field name="symptom"/>
+                <field name="brand_id" invisible="1"/>
+                <field name="defect_type"/>
+                <field name="certification_ids" widget="many2many_tags"/>
+                <field name="skill_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_symptoms_type_form" model="ir.ui.view">
+        <field name="name">symptoms.type.form</field>
+        <field name="model">symptoms.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="symptom_code" required="1"/>
+                            <field name="symptom"/>
+                            <field name="active" widget="boolean_toggle"/>
+                            <field name="brand_id" invisible="1"/>
+                            <field name="display_name" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="defect_type"/>
+                            <field name="skill_ids" widget="many2many_tags"/>
+                            <field name="certification_ids" widget="many2many_tags"/>
+                            <field name="company_id" readonly="1" required="1" options='{"no_open": True, "no_create_edit": True, "no_create": True}'/>
+                        </group>
+                    </group>
+                    <group>
+                        <notebook>
+                            <page string="Possible Solution">
+                                <field name="possible_solution_lines_ids">
+                                    <list editable="bottom">
+                                        <field name="possible_solution"/>
+                                    </list>
+                                    <form>
+                                        <group>
+                                            <field name="possible_solution"/>
+                                        </group>
+                                    </form>
+                                </field>
+                            </page>
+                        </notebook>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_symptoms_type" model="ir.actions.act_window">
+        <field name="name">Symptoms Type</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">symptoms.type</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                List Your First Student!
+            </p>
+        </field>
+
+    </record>
+
+    <menuitem
+            id="symptoms_type_menu"
+            name="Symptoms Type"
+            action="action_symptoms_type"
+            parent="configuration_main_menu"
+            sequence="10"/>
+</odoo>

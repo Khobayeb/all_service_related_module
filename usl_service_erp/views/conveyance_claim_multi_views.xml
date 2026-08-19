@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="conveyance_claim_multi_tree" model="ir.ui.view">
+        <field name="name">conveyance.claim.multi.list</field>
+        <field name="model">conveyance.claim.multi</field>
+        <field name="arch" type="xml">
+            <list default_order="claim_date desc, id desc" decoration-muted="state == 'cancel'">
+                <field name="claim_date" string="Date"/>
+                <field name="name" string="Number"/>
+                <field name="claim_by" string="By"
+                       options="{'no_open': True}"/>
+                <field name="remarks" string="Remark"/>
+                <field name="fair_amount" string="Claim Amount" sum="Total"/>
+                <field name="approved_amount" string="Approve Amount" sum="Total" optional="show"/>
+                <field name="state" string="Status"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="search_view_conveyance_claim_multi" model="ir.ui.view">
+        <field name="name">conveyance.claim.multi.search</field>
+        <field name="model">conveyance.claim.multi</field>
+        <field name="arch" type="xml">
+            <search string="Conveyance Claim Multi">
+                <field name="name"/>
+                <field name="claim_by"/>
+                <field name="branch_id"/>
+                <field name="state"/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Pending Approval" name="pending" domain="[('state', '=', 'pending_approval')]"/>
+                <filter string="Approved" name="approved" domain="[('state', '=', 'approved')]"/>
+                <filter string="Paid" name="paid" domain="[('state', '=', 'paid')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="conveyance_claim_multi_form" model="ir.ui.view">
+        <field name="name">conveyance.claim.multi.form</field>
+        <field name="model">conveyance.claim.multi</field>
+        <field name="arch" type="xml">
+            <form string="Conveyance Claim Multi">
+                <header>
+                    <button string="Submit" type="object" name="action_submit_claim" class="oe_highlight"
+                            invisible="state != 'draft'"/>
+                    <button string="Approve" type="object" name="action_approve_claim" class="oe_highlight"
+                            invisible="approval_privilege == False or state != 'pending_approval'"/>
+                    <button string="Cancel" type="object" name="action_cancel_claim" class="btn-secondary"
+                            invisible="state not in ('draft', 'pending_approval') or (state == 'pending_approval' and approval_privilege == False)"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,pending_approval,approved,paid"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="claim_date" readonly="state != 'draft'"/>
+                            <field name="claim_by" readonly="state != 'draft'"
+                                   options="{'no_create': True, 'no_open': True}"/>
+                        </group>
+                        <group>
+                            <field name="remarks" readonly="state != 'draft'"/>
+                            <field name="fair_amount" string="Claim Amount" readonly="1"/>
+                            <field name="approved_amount" string="Approve Amount" readonly="1"/>
+                            <field name="conveyance_attachment_ids" widget="many2many_binary"
+                                   readonly="state != 'draft'"/>
+                            <field name="approval_privilege" invisible="1"/>
+                            <field name="excluded_line_count" invisible="1"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="branch_id" invisible="1"/>
+                            <field name="operating_unit_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Claim Lines" name="claim_lines">
+                            <field name="active_line_ids"
+                                   readonly="state not in ('draft', 'pending_approval')">
+                                <list editable="bottom"
+                                      delete="parent.state == 'draft'">
+                                    <field name="multi_claim_id" column_invisible="1"/>
+                                    <field name="is_excluded" column_invisible="1"/>
+                                    <field name="service_order_id"
+                                           options="{'no_create': True}"
+                                           readonly="parent.state != 'draft'"/>
+                                    <field name="service_order_status" string="SO Status"/>
+                                    <field name="visit_date" string="Visit Date &amp; Time"
+                                           readonly="parent.state != 'draft'"/>
+                                    <field name="customer" string="Customer"
+                                           readonly="parent.state != 'draft'"/>
+                                    <field name="from_loc"
+                                           options="{'no_create': True, 'no_open': True, 'no_create_edit': True}"
+                                           readonly="parent.state != 'draft'"/>
+                                    <field name="to_location"/>
+                                    <field name="to_loc" column_invisible="1"/>
+                                    <field name="distance" readonly="parent.state != 'draft'"/>
+                                    <field name="transport_name" string="Transport Name"
+                                           readonly="parent.state != 'draft'"/>
+                                    <field name="purpose" string="Purpose"
+                                           readonly="parent.state != 'draft'"/>
+                                    <field name="special_approval_note" string="Special Approval Note"
+                                           readonly="parent.state != 'draft'"/>
+                                    <field name="amount" string="Claim Amount" sum="Claim Total"
+                                           readonly="parent.state != 'draft'"/>
+                                    <field name="approve_amount" string="Approve Amount" sum="Approve Total"
+                                           readonly="parent.state != 'pending_approval'"/>
+                                    <field name="onsite_job_id" column_invisible="1"/>
+                                    <field name="conveyance_claim_id" column_invisible="1"/>
+                                    <field name="remarks" optional="hide"
+                                           readonly="parent.state != 'draft'"/>
+                                    <button name="action_exclude_line" type="object"
+                                            icon="fa-times" title="Exclude this line"
+                                            invisible="parent.state != 'pending_approval'"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Excluded Lines" name="excluded_lines"
+                              invisible="excluded_line_count == 0">
+                            <field name="excluded_line_ids" readonly="1">
+                                <list create="0" delete="0" edit="0">
+                                    <field name="multi_claim_id" column_invisible="1"/>
+                                    <field name="is_excluded" column_invisible="1"/>
+                                    <field name="service_order_id"/>
+                                    <field name="service_order_status" string="SO Status"/>
+                                    <field name="visit_date" string="Visit Date &amp; Time"/>
+                                    <field name="customer" string="Customer"
+                                           readonly="parent.state != 'draft'"/>
+                                    <field name="from_loc"
+                                           options="{'no_create': True, 'no_open': True, 'no_create_edit': True}"/>
+                                    <field name="to_location"/>
+                                    <field name="distance"/>
+                                    <field name="transport_name" string="Transport Name"/>
+                                    <field name="purpose" string="Purpose"/>
+                                    <field name="special_approval_note" string="Special Approval Note"/>
+                                    <field name="amount" string="Claim Amount"/>
+                                    <field name="approve_amount" string="Approve Amount"/>
+                                    <field name="excluded_by"/>
+                                    <field name="excluded_date"/>
+                                    <field name="remarks" optional="hide"/>
+                                    <button name="action_restore_line" type="object"
+                                            icon="fa-check" title="Restore this line"
+                                            invisible="parent.state != 'pending_approval'"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_conveyance_claim_multi" model="ir.actions.act_window">
+        <field name="name">Conveyance Claims</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">conveyance.claim.multi</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="usl_service_erp.search_view_conveyance_claim_multi"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('usl_service_erp.conveyance_claim_multi_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('usl_service_erp.conveyance_claim_multi_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new conveyance claim
+            </p>
+            <p>
+                Click <b>New</b> to add multiple service order trips in one claim.
+            </p>
+        </field>
+    </record>
+
+    <record id="conveyance_claim_menu" model="ir.ui.menu">
+        <field name="name">Conveyance Claims</field>
+        <field name="parent_id" ref="menu_onsite_master"/>
+        <field name="action" ref="action_conveyance_claim_multi"/>
+        <field name="sequence">10</field>
+        <field name="groups_id" eval="[(4, ref('usl_service_erp.group_conveyance_multi_own_viewer')), (4, ref('usl_service_erp.group_conveyance_multi_admin_viewer'))]"/>
+    </record>
+
+</odoo>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="csat_responses_tree" model="ir.ui.view">
+        <field name="name">csat.responses.list</field>
+        <field name="model">csat.responses</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="query_id"/>
+                <field name="type"/>
+                <field name="selection_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="csat_responses_form" model="ir.ui.view">
+        <field name="name">csat.responses.form</field>
+        <field name="model">csat.responses</field>
+        <field name="arch" type="xml">
+            <form duplicate="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="query_id" required="1"/>
+                            <field name="type" required="1"/>
+                            <field name="selection_ids" widget="many2many_tags" invisible="type != 'selection'"/>
+                        </group>
+                        <group>
+                        </group>
+                    </group>
+                </sheet>
+                  <chatter/>
+<!--                <div class="oe_chatter">-->
+<!--                    <field name="message_follower_ids" widget="mail_followers"/>-->
+<!--                    <field name="activity_ids" widget="mail_activity"/>-->
+<!--                    <field name="message_ids" widget="mail_thread"/>-->
+<!--                </div>-->
+            </form>
+        </field>
+    </record>
+
+    <record id="action_csat_responses" model="ir.actions.act_window">
+        <field name="name">CSAT Responses</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">csat.responses</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{}</field>
+    </record>
+
+    <menuitem
+            id="menu_csat_responses"
+            name="CSAT Responses"
+            action="action_csat_responses"
+            parent="configuration_main_menu"
+    />
+</odoo>

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_labour_claim_order_form" model="ir.ui.view">
+        <field name="name">parts.claim.order.form</field>
+        <field name="model">parts.claim.order</field>
+        <field name="arch" type="xml">
+            <form delete="0">
+                <header>
+                    <button name="action_post" type="object" string="Confirm"
+                            class="btn-primary" invisible="state != 'submit_for_approval'"/>
+                    <button name="action_submit_for_approval" type="object" string="Submit For Approval"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            class="btn-secondary" invisible="state not in ('draft', 'submit_for_approval')"/>
+                    <button name="reset_to_draft" type="object" string="Reset To Draft" state="cancel,posted"
+                            groups="usl_service_erp.group_parts_claim_reset_to_draft" class="btn-secondary"/>
+                    <button name="action_print_invoice" type="object" string="Print" state="posted"
+                            class="btn-secondary" icon="fa-print"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submit_for_approval,posted,cancel"/>
+
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_invoice" type="object" string="View Invoice"
+                                class="btn-secondary" icon="fa-external-link"
+                               invisible="invoice_id == False"/>
+                    </div>
+                    <group>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name"  invisible="name == '/'"/>
+                            </h1>
+                        </div>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="partner_id" readonly="state != 'draft'"/>
+                            <field name="from_date" readonly="state != 'draft'"/>
+                            <field name="to_date" readonly="state != 'draft'"/>
+                            <field name="is_parts_claim" invisible="1"/>
+                            <field name="is_labour_claim" invisible="1"/>
+                            <field name="claim_accounting_mode" widget="radio"
+                                   readonly="state == 'posted' or state == 'cancel'"/>
+                            <field name="invoice_id" invisible="1"/>
+                            <field name="departments" required="1"/>
+                            <field name="brand_id" widget="many2many_tags"
+                                  readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="branch_id" readonly="state != 'draft'"/>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="remarks" readonly="state != 'draft'"/>
+                            <field name="assign_labour_cost" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Order Lines">
+                            <field name="claim_order_line_ids" create="0"
+                                   context="{'form_view_ref': 'view_parts_claim_order_line_form'}">
+                                <list editable="bottom" delete="1">
+                                    <field name="product_id" force_save="1"/>
+                                    <field name="brand_id" force_save="1"/>
+                                    <field name="origin" force_save="1"/>
+                                    <field name="service_type" force_save="1"/>
+                                    <field name="quantity" force_save="1"/>
+                                    <field name="branch_id" string="Origin Branch" force_save="1"/>
+                                    <field name="serial_no" force_save="1"/>
+                                    <field name="date" force_save="1"/>
+                                    <!--                                    <field name="labour_cost" attrs="{'readonly': [('parent.state', '!=', 'draft')]}"/>-->
+                                    <field name="unit_price" string="Labour Cost"
+                                           readonly="parent.state != 'draft'"/>
+                                    <!--                                    <field name="purchase_taxes"-->
+                                    <!--                                           attrs="{'readonly': [('parent.state', '!=', 'draft')]}"/>-->
+                                    <field name="move_id" invisible="1"/>
+                                    <!--                                    <field name="total_price" readonly="1" force_save="1"/>-->
+                                    <!--                                    <field name="engineer"/>-->
+                                    <!--                                    <field name="fixed_amt"/>-->
+                                    <!--                                    <field name="distance_amount"/>-->
+                                    <field name="total_price"/>
+                                    <field name="so_id" invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                    <footer>
+                        <div class="pull-right">
+                            <label for="total_amt" string="Total Amount:"/>
+                            <field name="total_amt" readonly="1"/>
+                        </div>
+                    </footer>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_labour_claim_order_tree" model="ir.ui.view">
+        <field name="name">parts.claim.order.list</field>
+        <field name="model">parts.claim.order</field>
+        <field name="arch" type="xml">
+            <list delete="0">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="from_date"/>
+                <field name="to_date"/>
+                <field name="brand_id"/>
+                <field name="branch_id"/>
+                <field name="date"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+
+    <record id="action_labour_claim_order" model="ir.actions.act_window">
+        <field name="name">Labour Claim Order</field>
+        <field name="res_model">parts.claim.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'default_is_labour_claim':True}</field>
+        <field name="domain">[('name','ilike','LCO')]</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+                (0, 0, {'view_mode': 'list', 'view_id': ref('view_labour_claim_order_tree')}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('view_labour_claim_order_form')})]"/>
+    </record>
+
+    <menuitem id="labour_claim_order_menu"
+              name="Labour Claim Order"
+              action="action_labour_claim_order"
+              parent="claim_management"
+              sequence="4"/>
+</odoo>
+

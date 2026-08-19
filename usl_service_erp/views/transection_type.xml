@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="transection_type_tree" model="ir.ui.view">
+        <field name="name">transection.type.list</field>
+        <field name="model">transection.type</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="group"/>
+                <field name="company_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="transection_type_form" model="ir.ui.view">
+        <field name="name">transection.type.form</field>
+        <field name="model">transection.type</field>
+        <field name="arch" type="xml">
+            <form class="oe_form_sheet_width_wider">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="group"/>
+                        </group>
+                        <group>
+                            <field name="company_id" readonly="1" required="1"
+                                   options='{"no_open": True, "no_create_edit": True, "no_create": True}'/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_transection_type" model="ir.actions.act_window">
+        <field name="name">Repair Status Transection Type</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">transection.type</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+                        (0, 0, {'view_mode': 'list', 'view_id': ref('transection_type_tree')}),
+                        (0, 0, {'view_mode': 'form', 'view_id': ref('transection_type_form')})]"/>
+
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first transection type !</p>
+        </field>
+    </record>
+
+    <menuitem
+            id="menu_transection_type"
+            parent="configuration_main_menu"
+            name="Repair Status Transection Type"
+            action="action_transection_type"
+            groups="usl_service_erp.group_service_order_configuration_permission_manager"
+            sequence="11"/>
+</odoo>

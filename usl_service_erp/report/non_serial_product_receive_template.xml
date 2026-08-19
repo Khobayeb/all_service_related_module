@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="non_serial_product_receive_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="layout_non_serial_product_receive"
+                       t-value="o.company_id.report_layout_ids.filtered(lambda r: r.report_name == 'nspr') if o.company_id._fields.get('report_layout_ids') else False"/>
+                <t t-set="count" t-value="1"/>
+                <t t-set="grand_total" t-value="0"/>
+                <t t-call="web.external_layout">
+                    <style>
+                        .row1 {
+                        overflow: auto;
+                        }
+                        .col-6 {
+                        float: left;
+                        width: 50%;
+                        min-height: 100px;
+                        }
+                    </style>
+                    <div class="page">
+                        <div class="header" style="position:relative; font-size: 18px;">
+                            <div class="row" style="font-size: 16px; font-family:FreeSerif;">
+                                <t t-if="layout_non_serial_product_receive and layout_non_serial_product_receive.header_image">
+                                    <img t-att-src="image_data_uri(layout_non_serial_product_receive.header_image)"
+                                             alt="Your Image Alt Text"
+                                             style="max-width: 100%; height: auto;"/>
+                                </t>
+
+                            </div>
+
+                            <!-- FIX: Proper company fallback -->
+                            <t t-set="company" t-value="o.company_id or res_company"/>
+
+                        </div>
+                        <div class="row" style="font-size: 13px; font-family:FreeSerif; font-weight:bold;">
+                            <div class="col-8">
+                                <p style="margin: 2px;">Receive No: <t t-esc="o.name"/></p>
+                                <p style="margin: 2px;">Receive Date:<![CDATA[&nbsp;]]><![CDATA[&nbsp;]]>
+                                    <t t-esc="o.scheduled_date"/>
+                                </p>
+                                <p style="margin: 2px;">Customer:<![CDATA[&nbsp;]]><![CDATA[&nbsp;]]>
+                                    <t t-esc="o.partner_id.name"/>
+                                </p>
+                                <p style="margin: 2px;">Customer Phone:<![CDATA[&nbsp;]]><![CDATA[&nbsp;]]>
+                                    <span t-esc="o.partner_id.mobile or o.partner_id.phone or ''"/>
+                                </p>
+                                <p style="margin: 2px;">Address:<![CDATA[&nbsp;]]><![CDATA[&nbsp;]]>
+                                    <span t-field="o.partner_id.contact_address"/>
+                                </p>
+                                <p style="margin: 2px;">Remarks:<![CDATA[&nbsp;]]><![CDATA[&nbsp;]]>
+                                    <t t-esc="o.remark"/>
+                                </p>
+                            </div>
+                            <div class="col-4" style="font-family:FreeSerif;">
+                                <p style="margin: 2px;">Branch:
+                                    <t t-esc="o.branch_id.name"/>
+                                </p>
+                            </div>
+                        </div>
+                        <br/>
+<!--                        <t t-set="is_tax" t-value="o.is_tax()"/>-->
+<!--                        <t t-set="lot_values" t-value="o._get_invoiced_lot_values()"/>-->
+                        <table class="table table-condensed table-bordered"
+                               style="border: 1.5px solid black; font-size: 13px; font-family:FreeSerif;"
+                               name="non_serial_product_receive_table">
+                            <thead>
+                                <tr>
+                                    <t t-set="colspan" t-value="6"/>
+                                    <th name="th_description" style="border: 1.5px solid black;" class="text-left">
+                                        <span>S/L</span>
+                                    </th>
+                                    <th name="th_description" style="border: 1.5px solid black;" class="text-left">
+                                        <span>Product Description</span>
+                                    </th>
+                                    <th name="th_received_quantity" style="border: 1.5px solid black;" class="text-right">
+                                        <span>Received Quantity</span>
+                                    </th>
+                                    <th name="th_source" style="border: 1.5px solid black;" class="text-right">
+                                        <span>UOM</span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="non_serial_product_receive_tbody" style="text-transform: uppercase;">
+                                <t t-set="current_subtotal" t-value="0"/>
+
+                                <t t-set="i" t-value="0"/>
+                                <t t-foreach="o.move_ids_without_package" t-as="m">
+                                    <t t-set="i" t-value="i+1"/>
+                                    <tr>
+                                        <td style="border: 1px solid black; padding: 5px;"><t t-esc="i"/></td>
+                                        <td style="border: 1px solid black; padding: 5px;"><span t-field="m.product_id"/></td>
+                                        <td style="border: 1px solid black; padding: 5px;"><span t-field="m.product_uom_qty"/></td>
+                                        <td style="border: 1px solid black; padding: 5px; text-align: left;">
+                                            <span t-field="m.product_uom"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+
+                        </table>
+                        <br/>
+                        <br/>
+                    </div>
+                    <div class="footer" style="margin-bottom: -250px;">
+                        <div class="row" style="font-family:FreeSerif; font-size:13px;">
+                            <div class="col-6 font-weight-bold">
+                                <p>________________________________
+                                    <br/>
+                                    Customer Signature
+                                </p>
+                            </div>
+<!--                            <div class="col-4 font-weight-bold" style="padding-left:60px;">-->
+<!--                                <p>________________________________-->
+<!--                                    <br/>-->
+<!--                                    Approved By-->
+<!--                                </p>-->
+<!--                            </div>-->
+                            <div class="col-6 font-weight-bold" style="padding-left:60px;">
+                                <p>________________________________
+                                    <br/>
+                                    Authorized Signature
+                                </p>
+                            </div>
+                    </div>
+                        <br/>
+                        <div class="row" style="font-family:FreeSerif; font-size:12px;">
+                            <div class="col-4">
+                                <li class="list-inline-item">Page:</li>
+                                <li class="list-inline-item">
+                                    <span class="page"/>
+                                </li>
+                            </div>
+                            <div class="col-4">
+                                Date and Time of Printing:
+                                <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d %H:%M')"/>
+                            </div>
+                            <div class="col-4">
+                                Printed by:
+                                <t t-esc="user.name"/>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

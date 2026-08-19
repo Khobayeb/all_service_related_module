@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_otp_wizard_form" model="ir.ui.view">
+        <field name="name">otp.wizard.form</field>
+        <field name="model">otp.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="is_alt" widget="boolean_toggle"/>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="customer_id" invisible="is_alt != False"
+                                   options="{'no_open':True, 'no_create':True, 'no_create_edit':True}" readonly="1"/>
+                            <field name="alt_partner" invisible="is_alt != True" required="is_alt == True"/>
+                            <field name="mobile" invisible="is_alt != False"/>
+                            <field name="alt_mobile" invisible="is_alt != True"/>
+                            <field name="otp" invisible="show_otp_field != True"/>
+                        </group>
+                        <group>
+                            <field name="show_otp_field" invisible="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <div id="otp_countdown_timer" invisible="show_otp_field != True">
+                            <span id="timer"></span>
+                        </div>
+
+                    </group>
+                        <div>
+                            <field name="status_log_success" id="status_log_success" nolabel="1" class="alert alert-success"
+                                  invisible="status_log_success == False"/>
+                        </div>
+                        <div>
+                            <field name="status_log_error" nolabel="1" class="alert alert-danger"
+                                   invisible="status_log_error == False"/>
+                        </div>
+                    <footer>
+                        <button string="Send Request" type="object" name="action_send_otp" id="btn-otp-send"/>
+                        <button string="Authorize" type="object" name="action_verify_otp" class="btn-primary"
+                                invisible="show_otp_field != True"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_otp_wizard" model="ir.actions.act_window">
+        <field name="name">OTP Verification</field>
+        <field name="res_model">otp.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="usl_service_erp.view_otp_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

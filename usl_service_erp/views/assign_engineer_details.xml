@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_assign_engineer_details_tree" model="ir.ui.view">
+        <field name="name">assign.engineer.details.list</field>
+        <field name="model">assign.engineer.details</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="order_id"/>
+                <!--                <field name="is_qa"/>-->
+                <!--                <field name="qa_result"/>-->
+                <!--                <field name="qa"/>-->
+                <field name="contact"/>
+                <field name="customer"/>
+                <field name="item"/>
+            </list>
+
+        </field>
+    </record>
+
+
+    <record id="view_assign_engineer_details_form" model="ir.ui.view">
+        <field name="name">assign.engineer.details.form</field>
+        <field name="model">assign.engineer.details</field>
+        <field name="arch" type="xml">
+            <form delete="0">
+                <h1 style="text-align: center">Assign Engineer Details</h1>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="order_id" options="{'no_open': True, 'no_create': True}"/>
+                        <field name="is_qa" invisible="1"/>
+                        <field name="qa_result" invisible="1"/>
+                        <field name="picking_id" invisible="1"/>
+                        <!--                        <field name="qa"/>-->
+                        <field name="item" options="{'no_open': True, 'no_create': True}"/>
+                        <field name="repair_status" options="{'no_open': True, 'no_create': True}"/>
+                        <field name="company_id" invisible="1"/>
+                        <field name="test" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="customer" options="{'no_open': True, 'no_create': True}"/>
+                            <field name="branch_id" string="CSC" readonly="1" options="{'no_open': True, 'no_create': True}"/>
+                            <field name="contact" options="{'no_open': True, 'no_create': True}"/>
+                        </group>
+                    </group>
+                    <group>
+                        <notebook>
+                            <page string="Assign Engineers">
+                                <field name="assign_engineer_lines_ids" readonly="repair_status == 32">
+                                    <list editable="bottom" delete="0">
+                                        <!--                                        <field name="engineer_id"/>-->
+                                        <field name="symptom_id" options='{"no_open": True, "no_create_edit": True, "no_create": True}'/>
+                                        <field name="compute_symptom_id" column_invisible="1" options='{"no_open": True, "no_create_edit": True, "no_create": True}'/>
+                                        <field name="engineer_name" options='{"no_open": True, "no_create_edit": True, "no_create": True}'/>
+                                        <!--                                        <field name="engineer_name1"/>-->
+                                        <!--                                        <field name="engineer_task"/>-->
+                                        <!--                                        <field name="task_count"/>-->
+                                        <field name="assign_date"/>
+                                        <!--                                        <field name="assign_status1"/>-->
+                                        <field name="assign_status2"/>
+                                        <field name="assign_for" column_invisible="1"/>
+                                        <field name="diagnosis_status"/>
+                                        <field name="possible_delivery_date"/>
+                                        <field name="delivery_date"/>
+                                        <field name="is_qa1" widget="boolean_toggle" force_save="1" readonly="1"/>
+                                        <field name="qa_result" force_save="1" readonly="1"/>
+                                        <field name="qa" force_save="1" readonly="1"/>
+                                        <field name="remarks"/>
+                                        <!--                                        <field name="order_id"/>-->
+                                        <field name="engineer_name_domain" widget="many2many_tags" column_invisible="1"/>
+
+                                    </list>
+                                    <form>
+                                        <group>
+                                            <!--                                            <field name="engineer_id"/>-->
+                                            <field name="engineer_name"/>
+                                            <!--                                            <field name="engineer_name1"/>-->
+                                            <!--                                            <field name="task_count"/>-->
+                                            <field name="assign_date"/>
+                                            <!--                                            <field name="assign_status1"/>-->
+                                            <field name="assign_status2"/>
+                                            <field name="assign_for" invisible="1"/>
+                                            <field name="is_qa1" force_save="1" readonly="1" widget="boolean_toggle"/>
+                                            <field name="qa_result" force_save="1" readonly="1"/>
+                                            <field name="qa" force_save="1" readonly="1"/>
+                                            <field name="remarks" force_save="1" readonly="1"/>
+                                            <field name="delivery_date"/>
+                                            <field name="engineer_name_domain" column_invisible="1"/>
+                                            <field name="possible_delivery_date"/>
+                                            <field name="came_eng_diagnosis" invisible="1"/>
+                                            <field name="came_eng_qa" invisible="1"/>
+                                        </group>
+                                    </form>
+                                </field>
+                            </page>
+                        </notebook>
+
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_assign_engineer_details" model="ir.actions.act_window">
+        <field name="name">Assign Engineer Details</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">assign.engineer.details</field>
+        <field name="view_mode">form,list</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Assign Engineer Details!
+            </p>
+        </field>
+    </record>
+
+<!--    <menuitem-->
+<!--            id="assign_engineer_details_menu"-->
+<!--            name="Assign Engineer Details"-->
+<!--            action="action_assign_engineer_details"-->
+<!--            parent="menu_task_manager"-->
+<!--            sequence="10"/>-->
+</odoo>

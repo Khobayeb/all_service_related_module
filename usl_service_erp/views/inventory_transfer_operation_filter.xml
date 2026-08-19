@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--    Hide menuitem start-->
+<!--    <record id="stock_picking_batch.stock_picking_batch_menu" model="ir.ui.menu">-->
+<!--        <field name="active">False</field>-->
+<!--    </record>-->
+<!--    <record id="stock_landed_costs.menu_stock_landed_cost" model="ir.ui.menu">-->
+<!--        <field name="active">False</field>-->
+<!--    </record>-->
+<!--    <record id="stock.menu_action_inventory_tree" model="ir.ui.menu">-->
+<!--        <field name="active">False</field>-->
+<!--    </record>-->
+<!--    <record id="custom_inventory_module.menu_scrap_orders" model="ir.ui.menu">-->
+<!--        <field name="active">False</field>-->
+<!--    </record>-->
+<!--    <record id="stock.menu_reordering_rules_replenish" model="ir.ui.menu">-->
+<!--        <field name="active">False</field>-->
+<!--    </record>-->
+<!--    <record id="usl_service_erp.menu_transfer_spare_parts" model="ir.ui.menu">-->
+<!--        <field name="active">False</field>-->
+<!--    </record>-->
+<!--    <record id="custom_inventory_module.receive_from_principle_menu" model="ir.ui.menu">-->
+<!--        <field name="active">False</field>-->
+<!--    </record>-->
+<!--    <record id="usl_service_erp.item_issue_to_engineer_menu" model="ir.ui.menu">-->
+<!--        <field name="active">False</field>-->
+<!--    </record>-->
+    <!--    Hide menuitem End-->
+
+<!--    Filter transfer with picking_type_code and according action creation start-->
+<!--    <record id="view_picking_internal_search_custom" model="ir.ui.view">-->
+<!--        <field name="name">stock.picking.internal.search.custom</field>-->
+<!--        <field name="model">stock.picking</field>-->
+<!--        <field name="inherit_id" ref="stock.view_picking_internal_search"/>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <xpath expr="//filter[@name='late']" position="after">-->
+<!--                <filter name="reception" string="Receipts" domain="[('picking_type_code', '=', 'incoming')]"/>-->
+<!--                <filter name="delivery" string="Deliveries" domain="[('picking_type_code', '=', 'outgoing')]"/>-->
+<!--                <filter name="internal" string="Internal" domain="[('picking_type_code', '=', 'internal')]"/>-->
+<!--            </xpath>-->
+<!--        </field>-->
+<!--    </record>-->
+<!--    <record id="action_picking_tree_incoming" model="ir.actions.act_window">-->
+<!--        <field name="name">Receipts</field>-->
+<!--        <field name="res_model">stock.picking</field>-->
+<!--        <field name="view_mode">list,kanban,form,calendar,activity</field>-->
+<!--        <field name="domain"></field>-->
+<!--        <field name="context">{'contact_display': 'partner_address', 'default_company_id': allowed_company_ids[0], 'default_menu_controller': 'incoming',-->
+<!--            'default_picking_type_code': 'incoming','search_default_reception': 1}-->
+<!--        </field>-->
+<!--        <field name="search_view_id" ref="stock.view_picking_internal_search"/>-->
+<!--        <field name="help" type="html">-->
+<!--            <p class="o_view_nocontent_smiling_face">-->
+<!--                No receipt found. Let's create one!-->
+<!--            </p>-->
+<!--            <p>-->
+<!--                Receipts allow you to get products from a partner.-->
+<!--            </p>-->
+<!--        </field>-->
+<!--    </record>-->
+<!--    <record id="action_picking_tree_outgoing" model="ir.actions.act_window">-->
+<!--        <field name="name">Deliveries</field>-->
+<!--        <field name="res_model">stock.picking</field>-->
+<!--        <field name="view_mode">list,kanban,form,calendar,activity</field>-->
+<!--        <field name="domain"></field>-->
+<!--        <field name="context">{'contact_display': 'partner_address', 'default_company_id': allowed_company_ids[0],'default_picking_delivery':1,-->
+<!--            'default_picking_type_code': 'outgoing', 'search_default_delivery': 1, 'default_menu_controller': 'outgoing',}-->
+<!--        </field>-->
+<!--        <field name="search_view_id" ref="stock.view_picking_internal_search"/>-->
+<!--        <field name="help" type="html">-->
+<!--            <p class="o_view_nocontent_smiling_face">-->
+<!--                No delivery found. Let's create one!-->
+<!--            </p>-->
+<!--            <p>-->
+<!--                Deliveries allow you to send products from your stock to a partner.-->
+<!--            </p>-->
+<!--        </field>-->
+<!--    </record>-->
+<!--    <record id="action_picking_tree_mrp_operation" model="ir.actions.act_window">-->
+<!--        <field name="name">Manufacturings</field>-->
+<!--        <field name="res_model">mrp.production</field>-->
+<!--        <field name="view_mode">list,kanban,form,calendar,activity</field>-->
+<!--        <field name="domain"></field>-->
+<!--        <field name="context">{'default_company_id': allowed_company_ids[0]}</field>-->
+<!--        <field name="search_view_id" ref="mrp.view_mrp_production_filter"/>-->
+<!--    </record>-->
+<!--    <record id="action_picking_tree_internal" model="ir.actions.act_window">-->
+<!--        <field name="name">Internal Transfers</field>-->
+<!--        <field name="res_model">stock.picking</field>-->
+<!--        <field name="view_mode">list,kanban,form,calendar</field>-->
+<!--        <field name="domain"></field>-->
+<!--        <field name="context">{'contact_display': 'partner_address', 'default_company_id': allowed_company_ids[0],-->
+<!--            'restricted_picking_type_code': 'internal', 'search_default_internal': 1, 'default_menu_controller': 'internal'}-->
+<!--        </field>-->
+<!--        <field name="search_view_id" ref="stock.view_picking_internal_search"/>-->
+<!--        <field name="help" type="html">-->
+<!--            <p class="o_view_nocontent_smiling_face">-->
+<!--                No internal transfer found. Let's create one!-->
+<!--            </p>-->
+<!--            <p>-->
+<!--                Internal transfers allow you to move products from one location to another.-->
+<!--            </p>-->
+<!--        </field>-->
+<!--    </record>-->
+    <!--    Filter transfer with picking_type_code and according action creation end-->
+
+     <!--   Transfer menuitem start -->
+<!--    <menuitem id="in_picking" name="Receipts Order" parent="stock.all_picking" action="action_picking_tree_incoming"-->
+<!--              sequence="20"/>-->
+<!--    <menuitem id="out_picking" name="Deliveries Order" parent="stock.all_picking" action="action_picking_tree_outgoing"-->
+<!--              sequence="21"/>-->
+<!--    <menuitem id="int_picking" name="Internal Transfer" parent="stock.all_picking" action="action_picking_tree_internal"-->
+<!--              sequence="22"/>-->
+<!--    <menuitem id="item_issue_to_engineer_menu_inventory" name="Issue" action="usl_service_erp.action_item_issue_to_engineer"-->
+<!--              parent="stock.all_picking" sequence="24"/>-->
+<!--    groups="usl_service_erp.group_service_engineer,usl_service_erp.group_service_manager"-->
+<!--    <menuitem id="mrp_operation_picking" name="Manufacturings" parent="stock.all_picking"-->
+<!--              action="action_picking_tree_mrp_operation" sequence="25"/>-->
+<!--    <menuitem id="stock_picking_operation_batch_menu" name="Batch Transfers"-->
+<!--              action="stock_picking_batch.stock_picking_batch_action" parent="stock.all_picking" sequence="26"/>-->
+<!--    <menuitem id="receive_from_principle_menu_inventory" name="Receive From Principle"-->
+<!--              action="custom_inventory_module.action_receive_from_principle" parent="stock.all_picking" sequence="27"/>-->
+<!--    <menuitem id="menu_transfer_spare_parts_inventory" name="Returnable Parts Transfer"-->
+<!--              action="usl_service_erp.action_transfer_spare_parts" parent="stock.all_picking" sequence="28"/>-->
+     <!--   Transfer menuitem End -->
+
+    <!--   Adjustment menuitem start -->
+<!--    <menuitem id="menu_stock_adjustments" name="Adjustments"-->
+<!--              parent="stock.menu_stock_warehouse_mgmt" sequence="6"/>-->
+<!--    <menuitem id="menu_action_inventory_tree_filter" name="Inventory Adjustments"-->
+<!--              parent="usl_service_erp.menu_stock_adjustments"-->
+<!--              sequence="1" action="stock.action_view_inventory_tree"/>-->
+<!--    <menuitem id="menu_scrap_orders_inventory" action="custom_inventory_module.action_scrap_orders" name="Scrap Orders"-->
+<!--              parent="usl_service_erp.menu_stock_adjustments" sequence="2"/>-->
+<!--    <menuitem action="stock_landed_costs.action_stock_landed_cost" name="Landed Costs"-->
+<!--              parent="usl_service_erp.menu_stock_adjustments" id="menu_stock_landed_cost_inventory" sequence="3"/>-->
+    <!--   Adjustment menuitem End -->
+
+
+    <!--   Procurement menuitem start -->
+<!--    <menuitem id="menu_stock_procurement" name="Procurement"-->
+<!--              parent="stock.menu_stock_warehouse_mgmt"-->
+<!--              sequence="7"/>-->
+<!--    <menuitem id="menu_stock_procurement_inventory" name="Replenishment" parent="usl_service_erp.menu_stock_procurement"-->
+<!--              action="stock.action_replenishment" sequence="1"/>-->
+    <!--   Procurement menuitem End -->
+
+     <!-- Update the Reporting menu to be visible to both group_stock_manager and group_stock_user -->
+        <record id="stock.menu_warehouse_report" model="ir.ui.menu">
+            <field name="groups_id" eval="[(6, 0, [ref('stock.group_stock_manager'), ref('stock.group_stock_user')])]"/>
+        </record>
+
+<!--         &lt;!&ndash; Update the Reporting menu to be visible to both purchase managers and purchase users &ndash;&gt;-->
+<!--        <record id="purchase.purchase_report_main" model="ir.ui.menu">-->
+<!--            <field name="groups_id" eval="[(6, 0, [ref('purchase.group_purchase_manager'), ref('purchase.group_purchase_user')])]"/>-->
+<!--        </record>-->
+
+                <!-- Update the main Reporting menu to be visible to both purchase managers and purchase users -->
+        <record id="purchase.purchase_report_main" model="ir.ui.menu">
+            <field name="groups_id" eval="[(6, 0, [
+                ref('purchase.group_purchase_manager'),
+                ref('purchase.group_purchase_user')
+            ])]"/>
+        </record>
+
+        <!-- Update the Purchase Reporting submenu to be visible to both purchase managers and purchase users -->
+        <record id="purchase.purchase_report" model="ir.ui.menu">
+            <field name="groups_id" eval="[(6, 0, [
+                ref('purchase.group_purchase_manager'),
+                ref('purchase.group_purchase_user')
+            ])]"/>
+        </record>
+
+        <!-- Inherit and modify the sales reporting menu to add salesman groups -->
+        <record id="sale.menu_sale_report" model="ir.ui.menu">
+            <field name="groups_id" eval="[
+                (4, ref('sales_team.group_sale_salesman')),
+                (4, ref('sales_team.group_sale_salesman_all_leads'))
+            ]"/>
+        </record>
+
+        <record id="action_picking_tree_engineer_allocation" model="ir.actions.act_window">
+        <field name="name">Engineer Location</field>
+        <field name="res_model">stock.picking</field>
+        <field name="view_mode">list,kanban,form,calendar,activity</field>
+        <field name="domain">[('is_send_to_engineer_location', '=', True)]</field>
+        <field name="context">{'contact_display': 'partner_address', 'restricted_picking_type_code': 'internal', 'search_default_internal': 1,'default_is_send_to_engineer_location':1,'default_picking_type_code': 'internal'}
+        </field>
+        <field name="search_view_id" ref="stock.view_picking_internal_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No delivery found. Let's create one!
+            </p>
+            <p>
+                Deliveries allow you to send products from your stock to a partner.
+            </p>
+        </field>
+    </record>
+    <menuitem id="item_allocation_to_engineer_menu_inventory" name="Engineer Allocations" action="usl_service_erp.action_picking_tree_engineer_allocation" parent="stock.menu_stock_transfers" sequence="24"/>
+</odoo>

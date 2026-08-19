@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+<!--    <record id="purchase_requisition_tree_view_inherit" model="ir.ui.view">-->
+<!--    <field name="name">usl.purchase.requisition.list.inherit</field>-->
+<!--    <field name="model">usl.purchase.requisition</field>-->
+<!--    <field name="inherit_id" ref="usl_purchase_requisition.purchase_requisition_tree_view"/>-->
+<!--    <field name="arch" type="xml">-->
+<!--        <xpath expr="//field[@name='requisition_resp']" position="after">-->
+<!--            <field name="service_order_id"/>-->
+<!--        </xpath>-->
+
+<!--    </field>-->
+<!--    </record>-->
+
+
+    <record id="purchase_requisition_form_view_inherit" model="ir.ui.view">
+        <field name="name">usl.purchase.requisition.form.inherit</field>
+        <field name="model">usl.purchase.requisition</field>
+        <field name="inherit_id" ref="usl_purchase_requisition.purchase_requisition_form_view"/>
+        <field name="arch" type="xml">
+            <!-- Insert new field before operating_unit_id -->
+            <xpath expr="//field[@name='operating_unit_id']" position="before">
+                <field name="service_order_id" readonly="1" options="{'no_open':True, 'no_create':True}"/>
+                <field name="price_query_chat_id"/>
+            </xpath>
+
+            <!-- Add Price Query Chat tab after the page that contains approval_line_ids -->
+            <xpath expr="//page[field[@name='approval_line_ids']]" position="after">
+                <page string="Price Query Chat">
+                    <field name="price_query_chat_ids">
+                        <list create="0" delete="0">
+                            <field name="product_id" readonly="1"/>
+                            <field name="pq_no"/>
+                        </list>
+                        <form>
+                            <group>
+                                <group>
+                                    <field name="name" force_save="1" readonly="1"/>
+                                    <field name="pq_no" force_save="1"/>
+                                    <field name="product_id" force_save="1"/>
+                                    <field name="state"/>
+                                    <field name="created_by" force_save="1"/>
+                                </group>
+                                <group>
+                                    <field name="date_time" force_save="1"/>
+                                    <field name="closed_date_time" readonly="1" force_save="1"/>
+                                    <field name="diagnosis_repair_id" force_save="1"/>
+                                    <field name="service_order_id" readonly="1"/>
+                                    <field name="default_product_id" invisible="1"/>
+                                </group>
+                            </group>
+                            <notebook>
+                                <page string="Messages">
+                                    <field name="message_ids">
+                                        <list editable="bottom" delete="0">
+                                            <field name="sender_id" readonly="1" force_save="1"/>
+                                            <field name="content"/>
+                                            <field name="attachment" filename="attachment_filename"/>
+                                            <field name="attachment_filename" invisible="1"/>
+                                            <button name="download_attachment"
+                                                    string="Download"
+                                                    type="object"
+                                                    class="oe_stat_button"
+                                                    icon="fa-download"
+                                                    invisible="attachment == False"/>
+                                            <field name="create_date" readonly="1" force_save="1"/>
+                                        </list>
+                                    </field>
+                                </page>
+                            </notebook>
+                        </form>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

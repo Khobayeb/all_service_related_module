@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="weblearns_layout">
+        <t t-if="not o" t-set="o" t-value="doc"/>
+        <t t-if="not company">
+            <t t-if="company_id">
+                <t t-set="company" t-value="company_id"/>
+            </t>
+            <t t-elif="o and 'company_id' in o and o.company_id.sudo()">
+                <t t-set="company" t-value="o.company_id.sudo()"/>
+            </t>
+            <t t-else="else">
+                <t t-set="company" t-value="res_company"/>
+            </t>
+        </t>
+        <!-- Removed the header div wrapper - this was causing repetition -->
+        <div class="text-left" style="border-bottom: 1px solid black; margin-bottom: 20px;">
+            <div class="row mb-2">
+                <div class="col-8">
+                    <img alt="img" t-if="company.logo" t-att-src="image_data_uri(company.logo)"
+                         style="max-height:90px; width:200px;"/>
+                    <div style="font-size: 13px !important;">
+                        <span t-if="company.street" t-field="company.street"/>
+                        <span t-if="company.street2" t-field="company.street2"/>
+                        <span t-if="company.city" t-field="company.city"/>
+                        <br/>
+                        <span t-if="company.state_id" t-field="company.state_id"/>
+                        <span t-if="company.country_id" t-field="company.country_id"/>
+                    </div>
+                </div>
+                <div class="col-4 text-left" style="font-size: 13px !important;">
+                    Phone:
+                    <span t-field="company.phone"/>
+                    <br/>
+                    Mobile:
+                    <span t-field="company.mobile"/>
+                    <br/>
+                    Email:
+                    <span t-field="company.email"/>
+                    <br/>
+                    Website:
+                    <span t-field="company.website"/>
+                </div>
+            </div>
+        </div>
+        <div class="article o_report_layout_standard">
+            <t t-out="0"/>
+        </div>
+    </template>
+
+    <template id="so_pending_report_template">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <div class="page">
+                    <t t-call="usl_service_erp.weblearns_layout"/>
+                    <br></br>
+                    <br></br>
+                    <br></br>
+                    <br></br>
+                    <br></br>
+                    <div class="oe_structure"/>
+                    <div class="text-center">
+                        <h2>Service Order Pending Report</h2>
+                    </div>
+                    <table>
+                        <tr>
+                            <td>Branch</td>
+                            <td>:</td>
+                            <td>
+                                <t t-if="form.get('branch')">
+                                    <b>
+                                        <t t-esc="form['branch'][1]"/>
+                                    </b>
+                                </t>
+                            </td>
+                        </tr>
+                    </table>
+                    <table class="table table-bordered"
+                           style='font-size:12px; border: 2px solid black; width: 100%; table-layout: fixed;'>
+                        <thead>
+                            <tr style="background-color: #f0f0f0;">
+                                <th class="text-center" style="width: 3%;">SNO.</th>
+                                <th class="text-left" style="width: 6%;">Service Order</th>
+                                <th class="text-left" style="width: 9%;">Item</th>
+                                <th class="text-left" style="width: 5%;">Warranty</th>
+                                <th class="text-left" style="width: 6%;">Repair Status</th>
+                                <th class="text-left" style="width: 6%;">Order Date</th>
+                                <th class="text-left" style="width: 7%;">Customer</th>
+                                <th class="text-left" style="width: 10%;">Contact</th>
+                                <th class="text-left" style="width: 4%;">TAT</th>
+                                <th class="text-left" style="width: 7%;">IMEI</th>
+                                <th class="text-left" style="width: 8%;">Current Position</th>
+                                <th class="text-left" style="width: 10%;">Remarks</th>
+                                <th class="text-left" style="width: 7%;">Cost Center</th>
+                                <th class="text-left" style="width: 8%;">Department</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="service_order1" t-as="line">
+                                <td class="text-center" style="width: 3%;">
+                                    <span t-esc="line_index+1"/>
+                                </td>
+                                <td style="width: 6%;">
+                                    <span t-esc="line['order_no']"/>
+                                </td>
+                                <td style="width: 9%;">
+                                    <span t-esc="line['product_id']"/>
+                                </td>
+                                <td style="width: 5%;">
+                                    <span t-esc="line['warranty_status']"/>
+                                </td>
+                                <td style="width: 6%;">
+                                    <span t-esc="line['repair_status1']"/>
+                                </td>
+                                <td style="width: 6%;">
+                                    <span t-esc="line['product_receive_date']"/>
+                                </td>
+                                <td style="width: 7%;">
+                                    <span t-esc="line['customer_id']"/>
+                                </td>
+                                <td style="width: 10%; word-break: break-all; font-size: 8px;">
+                                    <span t-esc="line['phone']"/>
+                                    <br t-if="line['phone'] and line['customer_email']"/>
+                                    <span t-esc="line['customer_email']"/>
+                                </td>
+                                <td style="width: 4%;">
+                                    <span t-esc="line['tat']"/>
+                                </td>
+                                <td style="width: 7%;">
+                                    <span t-esc="line['imei_no']"/>
+                                </td>
+                                <td style="width: 8%;">
+                                    <span t-esc="line['branch_name']"/>
+                                </td>
+                                <td style="width: 10%;">
+                                    <span t-esc="line['remark']"/>
+                                </td>
+                                <td style="width: 7%;">
+                                    <span t-esc="line['so_created_branch']"/>
+                                </td>
+                                <td style="width: 8%;">
+                                    <span t-esc="line['departments']"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>
+
+
+
+
+
+

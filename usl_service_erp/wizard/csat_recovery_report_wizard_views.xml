@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="csat_recovery_report_wizard_view" model="ir.ui.view">
+        <field name="name">CSAT Recovery Report</field>
+        <field name="model">csat.recovery.report.wizard</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="CSAT Recovery Report">
+                <group>
+                    <group>
+                        <field name="date_from"/>
+                    </group>
+                    <group>
+                        <field name="date_to"/>
+                    </group>
+                </group>
+                <group>
+                    <group>
+                        <field name="department" options="{'no_create': True, 'no_open': True, 'no_create_edit': True}"/>
+                    </group>
+                    <group>
+                    </group>
+                </group>
+                <footer>
+                    <button name="get_xlsx_report" string="Print" type="object" class="oe_highlight"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_csat_recovery_report_wizard" model="ir.actions.act_window">
+        <field name="name">CSAT Recovery Report Wizard</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">csat.recovery.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="csat_report_wizard_view"/>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem action="action_csat_recovery_report_wizard"
+              name="CSAT Recovery Report"
+              id="menu_csat_recovery_report_wizard"
+              parent="menu_monitoring_report_root"
+    />
+
+</odoo>

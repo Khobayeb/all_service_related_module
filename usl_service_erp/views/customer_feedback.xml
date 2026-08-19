@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="customer_feedback_tree_view" model="ir.ui.view">
+        <field name="name">csat.customer.feedback.list</field>
+        <field name="model">csat.customer.feedback</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="order_no"/>
+                <field name="so_id"/>
+                <field name="customer_name"/>
+                <field name="dealer_customer"/>
+                <field name="mobile_number"/>
+                <field name="service_type"/>
+                <field name="branch_name"/>
+                <field name="order_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="customer_feedback_form_view" model="ir.ui.view">
+        <field name="name">csat.customer.feedback.form</field>
+        <field name="model">csat.customer.feedback</field>
+        <field name="arch" type="xml">
+            <form string="Customer Feedback" class="oe_form_sheet_width_wider">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Customer Feedback</h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="so_id" string="SO Number" required="1"
+                                    options="{'no_create': True, 'no_create_edit': True}"/>
+                            <div>
+                                <button name="action_show_customer_feedback" type="object"
+                                        string="Load Data" class="btn-primary"/>
+                            </div>
+                        </group>
+                    </group>
+
+                    <field name="show_feedback" invisible="1"/>
+
+                    <div invisible="not show_feedback">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div style="min-width: 140px;"/>
+                            <h2 class="mb-0 text-center flex-grow-1">Customer Feedback Form</h2>
+                            <div style="min-width: 140px; text-align: right;">
+                                <button name="action_print_customer_feedback_report"
+                                        type="object"
+                                        string="Print Report"
+                                        class="btn-primary"/>
+                            </div>
+                        </div>
+
+                        <group>
+                            <group string="Customer Information">
+                                <field name="dealer_customer"/>
+                                <field name="company_name"/>
+                                <field name="customer_name"/>
+                                <field name="phone_number"/>
+                                <field name="mobile_number"/>
+                                <field name="email"/>
+                                <field name="address"/>
+                            </group>
+                            <group string="Service Information">
+                                <field name="order_no"/>
+                                <field name="order_date"/>
+                                <field name="purchase_date"/>
+                                <field name="delivery_date"/>
+                                <field name="log_by"/>
+                                <field name="service_type"/>
+                                <field name="branch_name"/>
+                            </group>
+                        </group>
+
+                        <separator string="Service Product Information"/>
+                        <field name="product_line_ids" nolabel="1" readonly="1">
+                            <list create="0" delete="0" edit="0">
+                                <field name="part_no"/>
+                                <field name="product_name"/>
+                                <field name="model"/>
+                                <field name="serial_no"/>
+                                <field name="warranty_status"/>
+                                <field name="expiry_date"/>
+                            </list>
+                        </field>
+
+                        <group>
+                            <group string="Product Failure Description">
+                                <field name="failure_description" nolabel="1" colspan="2"/>
+                            </group>
+                            <group string="Reasons">
+                                <field name="reasons" nolabel="1" colspan="2"/>
+                            </group>
+                        </group>
+
+                        <separator string="Claim Parts"/>
+                        <div class="p-3 mb-3"
+                             style="border: 1px solid #c9c9c9; border-radius: 6px; background: #f8f9fa;">
+                            <div class="row mb-2">
+                                <div class="col-md-4">
+                                    <label for="claim_customer_user" string="Customer/User"/>
+                                    <field name="claim_customer_user" nolabel="1"
+                                           placeholder="Enter Customer/User"
+                                           style="border: 1px solid #adb5bd; border-radius: 4px; padding: 6px 10px; background: #fff; width: 100%;"/>
+                                </div>
+                                <div class="col-md-8">
+                                    <label for="claim_issue_description" string="Issue Description"/>
+                                    <field name="claim_issue_description" nolabel="1"
+                                           placeholder="Enter Issue Description"
+                                           style="border: 1px solid #adb5bd; border-radius: 4px; padding: 6px 10px; background: #fff; width: 100%;"/>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <label for="claim_date" string="Date"/>
+                                    <field name="claim_date" nolabel="1"
+                                           placeholder="Select Date"
+                                           style="border: 1px solid #adb5bd; border-radius: 4px; padding: 6px 10px; background: #fff; width: 100%;"/>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="claim_ticket_number" string="Ticket Number"/>
+                                    <field name="claim_ticket_number" nolabel="1"
+                                           placeholder="Enter Ticket Number"
+                                           style="border: 1px solid #adb5bd; border-radius: 4px; padding: 6px 10px; background: #fff; width: 100%;"/>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="claim_order_number" string="Order Number"/>
+                                    <field name="claim_order_number" nolabel="1"
+                                           placeholder="Enter Order Number"
+                                           style="border: 1px solid #adb5bd; border-radius: 4px; padding: 6px 10px; background: #fff; width: 100%;"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <separator string="Consumption Part"/>
+                        <field name="consumption_line_ids" nolabel="1" readonly="1">
+                            <list create="0" delete="0" edit="0">
+                                <field name="part_no"/>
+                                <field name="product_id"/>
+                                <field name="allocated_lot"/>
+                                <field name="old_ct"/>
+                                <field name="consume_quantity"/>
+                            </list>
+                        </field>
+
+                        <separator string="Assign Details"/>
+                        <field name="assign_line_ids" nolabel="1" readonly="1">
+                            <list create="0" delete="0" edit="0">
+                                <field name="engineer_name"/>
+                                <field name="learner_id"/>
+                                <field name="status"/>
+                                <field name="assign_date"/>
+                                <field name="eng_delivery"/>
+                                <field name="day_count"/>
+                                <field name="qa_status"/>
+                                <field name="qa_result"/>
+                                <field name="qa_name"/>
+                            </list>
+                        </field>
+
+                        <separator string="Customer Feedback on Service Delivered"/>
+                        <field name="rating_informed" invisible="1"/>
+                        <field name="rating_attitude" invisible="1"/>
+                        <field name="rating_technical" invisible="1"/>
+                        <field name="rating_time" invisible="1"/>
+                        <field name="rating_ownership" invisible="1"/>
+                        <div class="p-3 mb-3"
+                             style="border: 1px solid #c9c9c9; border-radius: 6px; background: #f8f9fa;">
+                            <table class="table table-sm table-bordered mb-3 text-center"
+                                   style="background: #fff;">
+                                <thead>
+                                    <tr style="background: #f0f0f0;">
+                                        <th style="width: 40%; text-align: left;">Question</th>
+                                        <th style="width: 12%;">1<br/><small>Very Bad</small></th>
+                                        <th style="width: 12%;">2<br/><small>Bad</small></th>
+                                        <th style="width: 12%;">3<br/><small>Average</small></th>
+                                        <th style="width: 12%;">4<br/><small>Good</small></th>
+                                        <th style="width: 12%;">5<br/><small>Very Good</small></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="text-align: left;">Keeping informed during problem resolution</td>
+                                        <td><field name="rating_informed_cb_1" nolabel="1"/></td>
+                                        <td><field name="rating_informed_cb_2" nolabel="1"/></td>
+                                        <td><field name="rating_informed_cb_3" nolabel="1"/></td>
+                                        <td><field name="rating_informed_cb_4" nolabel="1"/></td>
+                                        <td><field name="rating_informed_cb_5" nolabel="1"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: left;">Attitude of Engineer</td>
+                                        <td><field name="rating_attitude_cb_1" nolabel="1"/></td>
+                                        <td><field name="rating_attitude_cb_2" nolabel="1"/></td>
+                                        <td><field name="rating_attitude_cb_3" nolabel="1"/></td>
+                                        <td><field name="rating_attitude_cb_4" nolabel="1"/></td>
+                                        <td><field name="rating_attitude_cb_5" nolabel="1"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: left;">Technical ability of engineer</td>
+                                        <td><field name="rating_technical_cb_1" nolabel="1"/></td>
+                                        <td><field name="rating_technical_cb_2" nolabel="1"/></td>
+                                        <td><field name="rating_technical_cb_3" nolabel="1"/></td>
+                                        <td><field name="rating_technical_cb_4" nolabel="1"/></td>
+                                        <td><field name="rating_technical_cb_5" nolabel="1"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: left;">Time taken to resolve/install/relocate</td>
+                                        <td><field name="rating_time_cb_1" nolabel="1"/></td>
+                                        <td><field name="rating_time_cb_2" nolabel="1"/></td>
+                                        <td><field name="rating_time_cb_3" nolabel="1"/></td>
+                                        <td><field name="rating_time_cb_4" nolabel="1"/></td>
+                                        <td><field name="rating_time_cb_5" nolabel="1"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: left;">Ownership</td>
+                                        <td><field name="rating_ownership_cb_1" nolabel="1"/></td>
+                                        <td><field name="rating_ownership_cb_2" nolabel="1"/></td>
+                                        <td><field name="rating_ownership_cb_3" nolabel="1"/></td>
+                                        <td><field name="rating_ownership_cb_4" nolabel="1"/></td>
+                                        <td><field name="rating_ownership_cb_5" nolabel="1"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <label for="feedback_email" string="Feedback Email"/>
+                                    <field name="feedback_email" nolabel="1"
+                                           placeholder="Enter feedback email"
+                                           style="border: 1px solid #adb5bd; border-radius: 4px; padding: 6px 10px; background: #fff; width: 100%;"/>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_customer_feedback_form" model="ir.actions.act_window">
+        <field name="name">Customer Feedback</field>
+        <field name="res_model">csat.customer.feedback</field>
+        <field name="view_mode">list,form</field>
+        <field name="target">current</field>
+        <field name="context">{}</field>
+        <field name="domain" eval="[]"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('customer_feedback_tree_view')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('customer_feedback_form_view')})]"/>
+    </record>
+
+    <record id="action_customer_feedback" model="ir.actions.act_window">
+        <field name="name">Customer Feedback</field>
+        <field name="res_model">csat.customer.feedback</field>
+        <field name="view_mode">list,form</field>
+        <field name="target">current</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('customer_feedback_tree_view')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('customer_feedback_form_view')})]"/>
+        <field name="help" eval="False"/>
+        <field name="domain" eval="[]"/>
+    </record>
+
+    <menuitem id="menu_customer_feedback"
+              name="Customer Feedback"
+              action="action_customer_feedback_form"
+              parent="csat_menu"
+              sequence="0"/>
+
+</odoo>

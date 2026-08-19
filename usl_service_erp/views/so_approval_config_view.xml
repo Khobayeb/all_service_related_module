@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_so_approval_config_tree" model="ir.ui.view">
+        <field name="name">so.approval.config.list</field>
+        <field name="model">so.approval.config</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="user_branch"/>
+                        <field name="active" widget="boolean_toggle"/>
+
+                    </group>
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+    <record id="view_so_approval_config_form" model="ir.ui.view">
+        <field name="name">so.approval.config.form</field>
+        <field name="model">so.approval.config</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="user_branch"/>
+                        <field name="user_name" widget="many2many">
+                            <list>
+                                <field name="name"/>
+                                <field name="login" string="Email"/>
+                                <field name="branch_id"/>
+                                <field name="operating_unit_ids" widget="many2many_tags" string="Allowed Departments"/>
+                            </list>
+                        </field>
+                        <field name="active" widget="boolean_toggle"/>
+                    </group>
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+    <record id="action_so_approval" model="ir.actions.act_window">
+        <field name="name">ServiceOrderApproval</field>
+        <field name="res_model">so.approval.config</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+
+            </p>
+        </field>
+    </record>
+
+
+    <menuitem
+            id="menu_so_approval_view"
+            parent="approval_main_menu"
+            name="Service Order Approval"
+            action="action_so_approval"
+            active="False"
+            sequence="10"/>
+
+</odoo>

@@ -1,0 +1,129 @@
+<odoo>
+
+     <record id="search_view_master_parts_claim_invoice_list" model="ir.ui.view">
+        <field name="name">master.claim.invoice.list</field>
+        <field name="model">master.claim.invoice</field>
+        <field name="arch" type="xml">
+            <search string="Parts Claim">
+                <field name="print_date"/>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="branch_id"/>
+                <field name="brand_id"/>
+                <field name="print_date"/>
+            </search>
+        </field>
+    </record>
+    <!-- ========================= -->
+    <!-- Tree (List) View          -->
+    <!-- ========================= -->
+    <record id="view_master_parts_claim_invoice_list" model="ir.ui.view">
+        <field name="name">master.claim.invoice.list</field>
+        <field name="model">master.claim.invoice</field>
+        <field name="arch" type="xml">
+            <list string="Master Parts Claim Invoices">
+                <field name="print_date"/>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="branch_id"/>
+                <field name="brand_id"/>
+                <field name="from_date"/>
+                <field name="to_date"/>
+                <field name="is_parts_invoice" invisible="is_parts_invoice == False"/>
+                <field name="is_labour_invoice" invisible="is_labour_invoice == False"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ========================= -->
+    <!-- Form View                 -->
+    <!-- ========================= -->
+    <record id="view_master_parts_claim_invoice_form" model="ir.ui.view">
+        <field name="name">master.claim.invoice.form</field>
+        <field name="model">master.claim.invoice</field>
+        <field name="arch" type="xml">
+            <form string="Master Parts Claim Invoice" create="true" edit="true">
+                <sheet>
+                    <header>
+                    <button name="action_print_master_invoice" string="Print Report" type="object" class="btn-default"/>
+                </header>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h2>
+                            <field name="name" readonly="1"/>
+                        </h2>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="branch_id" readonly="1"/>
+                            <field name="brand_id" widget="many2many_tags"/>
+                            <field name="claim_order_ids" widget="many2many_tags" options="{'no_create': True}" domain="[('partner_id', '=', partner_id),('branch_id', '=', branch_id),('brand_id', 'in', brand_id),('date', '&gt;=', from_date),('date', '&lt;=', to_date),('is_parts_claim', '=', True), ('name', 'ilike', 'PCO'), ('state', '=', 'posted')]"/>
+                            <field name="invoice_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="from_date"/>
+                            <field name="to_date"/>
+                            <field name="print_date" readonly="1"/>
+                            <field name="remarks"/>
+                            <field name="is_parts_invoice" invisible="1"/>
+                            <field name="is_labour_invoice" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                    <page string="Invoice Lines">
+                        <field name="invoice_line_ids">
+                            <list string="Invoice Lines" editable="bottom">
+                                <field name="product_id" readonly="1" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"
+                                           force_save="1"/>
+                                <field name="quantity" readonly="1" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"
+                                           force_save="1"/>
+                                <field name="price_unit"/>
+                                <field name="tax_ids" widget="many2many_tags" readonly="1" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"
+                                           force_save="1"/>
+                                <field name="subtotal" readonly="1" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"
+                                           force_save="1"/>
+                                <field name="total_price" readonly="1" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"
+                                           force_save="1"/>
+                                <field name="warranty_status" readonly="1" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"
+                                           force_save="1"/>
+<!--                                <field name="date"/>-->
+<!--                                <field name="claim_order_id"/>-->
+                            </list>
+                        </field>
+                    </page>
+                </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ========================= -->
+    <!-- Action                    -->
+    <!-- ========================= -->
+    <record id="action_master_parts_claim_invoice" model="ir.actions.act_window">
+        <field name="name">Master Parts Claim Invoices</field>
+        <field name="res_model">master.claim.invoice</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'default_is_parts_invoice':True}</field>
+        <field name="domain">[('name','ilike','MPCI')]</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+                (0, 0, {'view_mode': 'list', 'view_id': ref('view_master_parts_claim_invoice_list')}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('view_master_parts_claim_invoice_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first Master Claim Invoice
+            </p>
+        </field>
+    </record>
+
+    <!-- ========================= -->
+    <!-- Menu Items                -->
+    <!-- ========================= -->
+    <menuitem id="menu_master_parts_claim_invoice_root"
+              name="Master parts Invoice Print"
+              action="action_master_parts_claim_invoice"
+              parent="claim_management"
+              sequence="5"/>
+</odoo>

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_nsp_sales_return_tree" model="ir.ui.view">
+        <field name="name">nsp.sales.return.list</field>
+        <field name="model">nsp.sales.return</field>
+        <field name="arch" type="xml">
+            <list delete="0">
+                <field name="name" string="name"/>
+                <field name="state" string="state"/>
+            </list>
+        </field>
+    </record>
+    <record id="search_view_nsp_sales_return" model="ir.ui.view">
+        <field name="name">nsp.sales.return.list</field>
+        <field name="model">nsp.sales.return</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="state"/>
+                <field name="customer"/>
+                <field name="branch_id"/>
+                <field name="nsp_id"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_nsp_sales_return_form" model="ir.ui.view">
+        <field name="name">nsp.sales.return.form</field>
+        <field name="model">nsp.sales.return</field>
+        <field name="arch" type="xml">
+            <form delete="0">
+                <header>
+                    <button name="action_submit_for_approval" string="Submit For Approval" class="oe_highlight"
+                            type="object"
+                           invisible="state == 'submit_for_approval' or state == 'approved' or state == 'cancel'"/>
+                    <field name="nsp_approve" invisible="1"/>
+                    <button name="action_approval" string="Approve" class="oe_highlight"
+                            type="object"
+                            invisible="state == 'approved' or state == 'draft' or state == 'cancel' or nsp_approve == False"/>
+                    <button name="action_cancel" string="Cancel" type="object" confirm="Are you sure you want to Cancel?"
+                           invisible="state == 'approved' or state =='draft' or state == 'cancel' or nsp_approve == False"/>
+                    <button name="action_draft" string="Reset To Draft" groups="usl_service_erp.group_nsp_sales_return_reset_to_draft" state="cancel" type="object"/>
+                    <field name="state" widget="statusbar" nolabel="1"
+                           statusbar_visible="draft,submit_for_approval,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" invisible="created != True"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="nsp_id" string="NSP ID"/>
+                            <field name="customer"/>
+                            <field name="created" invisible="1"/>
+                            <field name="branch_id"/>
+                            <field name="destination_location" invisible="1"/>
+
+                        </group>
+                        <group>
+                            <field name="received_date"/>
+                            <field name="effective_date"/>
+                            <field name="reference_1"/>
+                            <field name="remark"/>
+                        </group>
+                    </group>
+                    <group>
+                        <notebook>
+                            <page string="Operations">
+                                <field name="nsp_sales_return_ids" force_save="1" required="1" invisible="state == 'processing'">
+                                    <list editable="bottom">
+                                        <field name="product" required="1" readonly="1" force_save="1"/>
+                                        <field name="demand" required="1"/>
+                                        <field name="done" column_invisible="parent.state in  ('draft', 'submit_for_approval', 'cancel')" readonly="1"/>
+                                        <field name="nsp_state" force_save="1" column_invisible="1"/>
+                                    </list>
+                                    <form>
+                                        <group>
+                                            <field name="product" required="1" readonly="1" force_save="1"/>
+                                            <field name="demand" required="1"/>
+                                            <field name="done" column_invisible="parent.state in ('draft', 'submit_for_approval', 'cancel')" readonly="1"/>
+                                            <field name="nsp_state" force_save="1" column_invisible="1"/>
+                                        </group>
+                                    </form>
+                                </field>
+                            </page>
+                        </notebook>
+                    </group>
+
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_nsp_sales_return" model="ir.actions.act_window">
+        <field name="name">NSP Sales Return</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">nsp.sales.return</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Nsp Sales Return
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+            id="nsp_sales_return"
+            name="NSP Sales Return"
+            action="action_nsp_sales_return"
+            parent="menu_task_manager"
+            sequence="30"/>
+</odoo>

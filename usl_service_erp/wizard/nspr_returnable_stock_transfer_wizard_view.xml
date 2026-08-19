@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_nspr_returnable_stock_transfer_wizard_form" model="ir.ui.view">
+        <field name="name">nspr.returnable.stock.transfer.wizard.form</field>
+        <field name="model">nspr.returnable.stock.transfer.wizard</field>
+        <field name="arch" type="xml">
+            <form string="NSPR Returnable Stock Transfer">
+                <group>
+                    <group>
+                        <field name="start_date"/>
+                        <field name="nspr_no" widget="many2many_tags"/>
+                        <field name="branch_id" options="{'no_create': True, 'no_open': True, 'no_create_edit': True}"/>
+                        <field name="nspr_no" widget="many2many_tags" options="{'no_create': True, 'no_open': True, 'no_create_edit': True}"/>
+                    </group>
+                    <group>
+                        <field name="end_date"/>
+                        <field name="company_id" options="{'no_create': True, 'no_open': True, 'no_create_edit': True}"/>
+<!--                        <field name="department_id" />-->
+                    </group>
+                </group>
+                <footer>
+                    <button name="print_excel_report" type="object" string="Print Excel Report" class="btn-primary"/>
+                    <button name="print_return_parts_transfer_excel" type="object"
+                            string="Print Return Parts Transfer" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_nspr_returnable_stock_transfer" model="ir.actions.act_window">
+        <field name="name">NSPR Returnable Stock Transfer</field>
+        <field name="res_model">nspr.returnable.stock.transfer.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_nspr_returnable_stock_transfer"
+              name="NSPR Returnable Stock Transfer"
+              parent="usl_service_erp.menu_nspr_report"
+              action="action_nspr_returnable_stock_transfer"
+              sequence="1"
+    />
+</odoo>

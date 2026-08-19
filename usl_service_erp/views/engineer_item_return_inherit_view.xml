@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--    <record id="action_engineer_item_return" model="ir.actions.act_window">-->
+    <!--        <field name="name">Engineer Item Return</field>-->
+    <!--        <field name="res_model">stock.picking</field>-->
+    <!--        <field name="view_mode">list,form</field>-->
+    <!--        <field name="context">{'default_item_return_custom':True}</field>-->
+    <!--        <field name="domain">[('item_return_custom','=',True)]</field>-->
+    <!--    </record>-->
+    <record id="action_engineer_item_return" model="ir.actions.act_window">
+        <field name="name">Engineer Item Return</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">stock.picking</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'default_item_return_custom':True}</field>
+        <field name="domain">[('item_return_custom','=',True)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                List Your First Engineer Item Return!
+            </p>
+        </field>
+    </record>
+    <menuitem id="engineer_item_return_menu"
+              name="Engineer Item Return"
+              action="action_engineer_item_return"
+              parent="requisition_main_menu"
+              sequence="30"/>
+</odoo>

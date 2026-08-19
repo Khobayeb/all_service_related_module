@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_parts_claim_order_form" model="ir.ui.view">
+        <field name="name">parts.claim.order.form</field>
+        <field name="model">parts.claim.order</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+<!--                    <button name="action_post" type="object" string="Confirm" state="submit_for_approval"-->
+<!--                            class="btn-primary"/>-->
+<!--                    <button name="action_submit_for_approval" type="object" string="Submit For Approval" state="draft"-->
+<!--                            class="btn-primary"/>-->
+<!--                    <button name="action_cancel" type="object" string="Cancel" state="draft,submit_for_approval"-->
+<!--                            class="btn-secondary"/>-->
+                    <button name="action_post" type="object" string="Confirm"
+                            class="btn-primary" invisible="state != 'submit_for_approval'"/>
+                    <button name="action_submit_for_approval" type="object" string="Submit For Approval"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            class="btn-secondary" invisible="state not in ('draft', 'submit_for_approval')"/>
+<!--                    <button name="create_claim_order" type="object" string="Create Claim Order" state="draft,submit_for_approval"-->
+<!--                            class="btn-secondary"/>-->
+                    <button name="reset_to_draft" type="object" string="Reset To Draft" state="cancel,posted"
+                            groups="usl_service_erp.group_parts_claim_reset_to_draft" class="btn-secondary"/>
+                    <button name="action_print_invoice" type="object" string="Print" state="posted"
+                            class="btn-secondary" icon="fa-print"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submit_for_approval,posted,cancel"/>
+
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_invoice" type="object" string="View Invoice"
+                                class="btn-secondary" icon="fa-external-link"
+                              invisible=" not invoice_id"/>
+                        <button name="action_view_delivery" type="object" string="Deliveries"
+                                class="btn-secondary" icon="fa-truck"
+                                invisible="delivery_count == 0">
+                            <field name="delivery_count" widget="statinfo" string="Deliveries"/>
+                        </button>
+
+<!--                        <button name="compute_claim_order" type="object" string="View Claim Order"-->
+<!--                                class="btn-secondary" icon="fa-external-link"/>-->
+                    </div>
+                    <group>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" invisible="name == '/'"/>
+                            </h1>
+                        </div>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="partner_id" readonly="state != 'draft'"/>
+                            <field name="from_date" readonly="state != 'draft'"/>
+                            <field name="to_date" readonly="state != 'draft'"/>
+                            <field name="is_parts_claim" invisible="1"/>
+                            <field name="claim_accounting_mode" widget="radio"
+                                   readonly="state == 'posted' or state == 'cancel'"/>
+                            <field name="invoice_id" invisible="1"/>
+                            <field name="brand_id" widget="many2many_tags"
+                                   readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="branch_id" readonly="state != 'draft'"/>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="remarks" readonly="state != 'draft'"/>
+                            <field name="departments" required="1" readonly="state != 'draft'"/>
+                            <field name="modification_approved" invisible="1"/>
+                            <field name="invoice_ids" invisible="1"/>
+                            <field name="modification_rejected" invisible="1"/>
+                            <field name="delivery_count" invisible="1"/>
+
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Order Lines">
+                            <field name="claim_order_line_ids" create="0"
+                                   context="{'form_view_ref': 'view_parts_claim_order_line_form'}">
+                                <list editable="bottom" delete="1">
+                                    <field name="product_id" force_save="1"/>
+                                    <field name="brand_id" force_save="1"/>
+                                    <field name="origin" force_save="1"/>
+                                    <field name="quantity" force_save="1"/>
+                                    <field name="branch_id" string="Origin Branch" force_save="1"/>
+                                    <field name="serial_no" force_save="1"/>
+                                    <field name="date" force_save="1"/>
+                                    <field name="unit_price" readonly="parent.state != 'draft'"/>
+                                    <field name="last_purchase_price"  force_save="1"/>
+                                    <field name="purchase_taxes"
+                                           readonly="parent.state != 'draft'"/>
+                                    <field name="move_id" column_invisible="1"/>
+                                    <field name="claim_id" column_invisible="1"/>
+                                    <field name="total_price" readonly="1" force_save="1"/>
+                                    <field name="unit_price_changed" column_invisible="1" force_save="1"/>
+                                    <field name="def_unit_price" column_invisible="1" force_save="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Modified Order Lines">
+                            <field name="changed_unit_price_claim_order_line_ids" create="0">
+                                <list editable="bottom" delete="1">
+                                    <field name="product_id" readonly="1" force_save="1"/>
+                                    <field name="brand_id" readonly="1" force_save="1"/>
+                                    <field name="origin" readonly="1" force_save="1"/>
+                                    <field name="quantity" readonly="1" force_save="1"/>
+                                    <field name="branch_id" string="Origin Branch" readonly="1" force_save="1"/>
+                                    <field name="serial_no" readonly="1" force_save="1"/>
+                                    <field name="date" readonly="1" force_save="1"/>
+                                    <!--                                    <field name="unit_price_changed" />-->
+                                    <field name="def_unit_price" string="Previous Unit Price"
+                                           readonly="parent.state != 'draft'"/>
+                                    <field name="unit_price" readonly="parent.state != 'draft'"/>
+                                    <field name="last_purchase_price" readonly="1" force_save="1"/>
+                                    <field name="purchase_taxes"
+                                           readonly="parent.state != 'draft'"/>
+                                    <field name="move_id" column_invisible="1"/>
+                                    <field name="claim_id" column_invisible="1"/>
+                                    <field name="total_price" readonly="1" force_save="1"/>
+                                    <field name="unit_price_changed" column_invisible="1" force_save="1"/>
+                                    <field name="def_unit_price" string="Previous Unit Price"
+                                          readonly="parent.state != 'draft'"/>
+                                </list>
+                            </field>
+                            <footer>
+                                <button name="action_approve_changes" type="object" string="Approve Changes"
+                                        groups="usl_service_erp.group_parts_claim_manager"
+                                        class="btn-primary"
+                                        invisible="modification_approved or modification_rejected"/>
+                                <button name="action_reject_changes" type="object" string="Reject Changes"
+                                        groups="usl_service_erp.group_parts_claim_manager"
+                                        class="btn-danger"
+                                        invisible="modification_approved or modification_rejected"/>
+                            </footer>
+                        </page>
+                    </notebook>
+                    <footer>
+                        <div class="pull-right">
+                            <label for="total_amt" string="Total Amount:"/>
+                            <field name="total_amt" readonly="1"/>
+                        </div>
+                    </footer>
+                </sheet>
+                <!-- Chatter -->
+                    <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_parts_claim_order_tree" model="ir.ui.view">
+        <field name="name">parts.claim.order.list</field>
+        <field name="model">parts.claim.order</field>
+        <field name="arch" type="xml">
+            <list delete="0">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="from_date"/>
+                <field name="to_date"/>
+                <field name="brand_id"/>
+                <field name="branch_id"/>
+                <field name="date"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+
+    <record id="action_parts_claim_order" model="ir.actions.act_window">
+        <field name="name">Parts Claim Order</field>
+        <field name="res_model">parts.claim.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'default_is_parts_claim':True}</field>
+        <field name="domain">[('name','ilike','PCO')]</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+                (0, 0, {'view_mode': 'list', 'view_id': ref('view_parts_claim_order_tree')}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('view_parts_claim_order_form')})]"/>
+    </record>
+
+    <menuitem id="parts_claim_order_menu"
+              name="Parts Claim Order"
+              action="action_parts_claim_order"
+              parent="claim_management"
+              sequence="4"/>
+</odoo>
+

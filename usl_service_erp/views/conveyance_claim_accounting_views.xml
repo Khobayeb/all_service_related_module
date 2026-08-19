@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Accounting: separate payment batch for approved conveyance claims. -->
+    <record id="conveyance_claim_accounting_tree" model="ir.ui.view">
+        <field name="name">conveyance.claim.accounting.list</field>
+        <field name="model">conveyance.claim.accounting</field>
+        <field name="priority" eval="99"/>
+        <field name="arch" type="xml">
+            <list duplicate="0" default_order="id desc" decoration-muted="state == 'cancel'">
+                <field name="name"/>
+                <field name="transaction_date"/>
+                <field name="branch_id" optional="show"
+                       options="{'no_open': True}"/>
+                <field name="operating_unit_id" optional="show"
+                       options="{'no_open': True}"/>
+                <field name="posted_by" optional="show"
+                       options="{'no_open': True}"/>
+                <field name="fair_amount"/>
+                <field name="linked_multi_claim_display" optional="show"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="search_view_conveyance_claim_accounting" model="ir.ui.view">
+        <field name="name">conveyance.claim.accounting.search</field>
+        <field name="model">conveyance.claim.accounting</field>
+        <field name="arch" type="xml">
+            <search string="Accounting Conveyance Claim">
+                <field name="name"/>
+                <field name="transaction_date"/>
+                <field name="branch_id"/>
+                <field name="linked_multi_claim_display"/>
+                <field name="state"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="conveyance_claim_accounting_form" model="ir.ui.view">
+        <field name="name">conveyance.claim.accounting.form</field>
+        <field name="model">conveyance.claim.accounting</field>
+        <field name="priority" eval="99"/>
+        <field name="arch" type="xml">
+            <form string="Conveyance Batch Payment" class="enlarge_width">
+                <header>
+                    <button string="Submit" type="object" name="action_submit_conveyance_accounting"
+                            class="oe_highlight"
+                            invisible="state != 'draft'"/>
+                    <button string="Paid" type="object" name="action_pay_conveyance_accounting"
+                            class="oe_highlight"
+                            invisible="state != 'approved'"/>
+                    <button string="Reset to Draft" type="object" name="action_reset_to_draft"
+                            class="btn-secondary"
+                            invisible="state != 'paid'"/>
+                    <button string="Cancel" type="object" name="action_cancel_claim"
+                            class="btn-secondary"
+                            invisible="state not in ('draft', 'approved')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved,paid"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object" name="action_view_journal_entry"
+                                icon="fa-book" invisible="journal_count == 0">
+                            <div class="o_form_field o_stat_info">
+                                <div>
+                                    <field name="journal_count"/>
+                                </div>
+                                <span class="o_stat_text">Journal Entry</span>
+                            </div>
+                        </button>
+                    </div>
+                    <h1 class="mt0">
+                        <field name="name" readonly="1"/>
+                    </h1>
+                    <group>
+                        <field name="fair_amount" readonly="1"/>
+                        <field name="transaction_date" readonly="state != 'draft'"/>
+                        <field name="show_mobile_banking_trx_column" invisible="1"/>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="posted_by" readonly="1"
+                                   options="{'no_open': True}"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"
+                                   readonly="state != 'draft'"/>
+                            <field name="branch_id"
+                                   options="{'no_create': True, 'no_create_edit': True, 'no_open': True}"
+                                   readonly="state != 'draft'"/>
+                            <field name="operating_unit_id" required="1"
+                                   readonly="state != 'draft'"
+                                   options="{'no_open': True}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Claim lines" name="claim_lines">
+                            <field name="line_ids"
+                                   readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="claim_id" column_invisible="1"/>
+                                    <field name="claim_person_id"/>
+                                    <field name="allowed_multi_claim_ids" column_invisible="1"/>
+                                    <field name="approved_multi_claim_ids"
+                                           widget="many2many_tags"
+                                           string="Approved Claims (CNVM)"
+                                           options="{'no_create': True}"/>
+                                    <field name="allowed_claim_ids" column_invisible="1"/>
+                                    <field name="approved_claim_ids" column_invisible="1"/>
+                                    <field name="journal_id"
+                                           domain="[('type', 'in', ('bank', 'cash', 'mobile_banking'))]"
+                                           options="{'no_create': True}"
+                                           required="1"/>
+                                    <field name="show_mobile_banking_trx" column_invisible="1"/>
+                                    <field name="mobile_banking_trx_no" string="Trx ID"
+                                           column_invisible="parent.show_mobile_banking_trx_column == False"
+                                           invisible="show_mobile_banking_trx == False"
+                                           required="show_mobile_banking_trx == True"/>
+                                    <field name="account_id"/>
+                                    <field name="amount" sum="Total" readonly="1"/>
+                                    <field name="remarks"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes &amp; attachments" name="notes_attachments">
+                            <div class="alert alert-info mb-3" role="alert"
+                                 invisible="has_linked_attachments or linked_claim_remarks">
+                                Select approved claim(s) on <b>Claim lines</b> to show their remarks and attachments here.
+                            </div>
+                            <group string="Remarks" invisible="not linked_claim_remarks">
+                                <field name="linked_claim_remarks" readonly="1" nolabel="1"/>
+                            </group>
+                            <group string="Attachments">
+                                <field name="linked_claim_attachment_ids"
+                                       widget="many2many_binary"
+                                       readonly="1"
+                                       nolabel="1"/>
+                            </group>
+                            <field name="has_linked_attachments" invisible="1"/>
+                        </page>
+                    </notebook>
+                    <field name="approval_privilege" invisible="1"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_conveyance_claim_accounting" model="ir.actions.act_window">
+        <field name="name">Conveyance Batch Payment</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">conveyance.claim.accounting</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="usl_service_erp.search_view_conveyance_claim_accounting"/>
+        <field name="context">{}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('usl_service_erp.conveyance_claim_accounting_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('usl_service_erp.conveyance_claim_accounting_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Register an accounting conveyance claim
+            </p>
+            <p>
+                Add claim lines, click <b>Submit</b>, then click <b>Paid</b> to post the journal.
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+            id="menu_conveyance_claim_accounting"
+            name="Conveyance Batch Payment"
+            action="action_conveyance_claim_accounting"
+            parent="account.menu_finance_entries"
+            sequence="01"
+            groups="account.group_account_readonly,account.group_account_invoice"
+    />
+
+    <record id="view_move_form_conveyance_mobile_trx" model="ir.ui.view">
+        <field name="name">account.move.form.conveyance.mobile.trx</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='journal_id']" position="after">
+                <field name="show_mobile_banking_trx_column" invisible="1"/>
+            </xpath>
+            <xpath expr="//page[@id='aml_tab']/field/list/field[@name='name']" position="after">
+                <field name="mobile_banking_trx_no" string="Trx ID"
+                       column_invisible="parent.show_mobile_banking_trx_column == False"
+                       invisible="not mobile_banking_trx_no"
+                       optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

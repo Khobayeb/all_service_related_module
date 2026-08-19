@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_courier_service_tree" model="ir.ui.view">
+        <field name="name">courier.service.list</field>
+        <field name="model">courier.service</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="address" />
+                <field name="contact_person"/>
+                <field name="mobile_no"/>
+                <field name="email"/>
+           </list>
+        </field>
+    </record>
+    <odoo>
+    <record id="seq_courier_service" model="ir.sequence">
+        <field name="name">Courier Service Sequence</field>
+        <field name="code">courier.service</field>
+        <field name="prefix">C</field>
+        <field name="padding">5</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+    </record>
+</odoo>
+    <record id="view_courier_service_form" model="ir.ui.view">
+        <field name="name">courier.service.form</field>
+        <field name="model">courier.service</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <h1>
+                            <field name="cn" readonly="1" class="oe_inline"/>
+                        </h1>
+                    </group>
+                    <group col="3">
+                        <group>
+                            <field name="name"/>
+                            <field name="address" />
+                            <field name="contact_person"/>
+                            <field name="mobile_no"/>
+                            <field name="email"/>
+                        </group>
+                    </group>
+                </sheet>
+                <!-- 👇 Add this section for chatter -->
+            <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_courier_service" model="ir.actions.act_window">
+        <field name="name">Courier Service</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">courier.service</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your courier!
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+            id="courier_service_menu"
+            name="Courier Details"
+            action="action_courier_service"
+            parent="configuration_main_menu"
+            sequence="-200"/>
+</odoo>

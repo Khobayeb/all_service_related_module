@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_engineer_dynamic_dashboard" model="ir.actions.client">
+            <field name="name">Dashboard</field>
+            <field name="tag">engineer_dashboard_tag</field>
+        </record>
+
+        <record id="action_service_manager_dynamic_dashboard" model="ir.actions.client">
+            <field name="name">Dashboard</field>
+            <field name="tag">service_manager_dashboard_tag</field>
+        </record>
+
+    <menuitem id="menu_service_manager_dashboard_main"
+              name="Service Manager Dashboard"
+              parent="menu_task_manager"
+              action="action_service_manager_dynamic_dashboard"
+              sequence="5"/>
+<!--              groups="usl_service_erp.group_service_manager"-->
+
+    <menuitem id="menu_engineer_dashboard_main"
+              name="Engineer Dashboard"
+              parent="menu_task_manager"
+              action="action_engineer_dynamic_dashboard"
+              sequence="10"/>
+    </data>
+</odoo>

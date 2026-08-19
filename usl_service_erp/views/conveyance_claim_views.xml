@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Single conveyance claim menu/action disabled; kept for legacy record views (accounting links). -->
+
+    <record id="conveyance_claim_tree" model="ir.ui.view">
+        <field name="name">conveyance.claim.list</field>
+        <field name="model">conveyance.claim</field>
+        <field name="priority" eval="10"/>
+        <field name="arch" type="xml">
+            <list duplicate="0" create="0">
+                <field name="name"/>
+                <field name="ref"/>
+                <field name="service_order_id"/>
+                <field name="from_loc"/>
+                <field name="to_loc"/>
+                <field name="claim_by"/>
+                <field name="fair_amount"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+    <record id="search_view_conveyance_claim" model="ir.ui.view">
+        <field name="name">conveyance.claim.list</field>
+        <field name="model">conveyance.claim</field>
+        <field name="arch" type="xml">
+            <search string="Conveyance Claim">
+                <field name="service_order_id" string="Service Order"/>
+                <field name="ref" string="Reference"/>
+            </search>
+        </field>
+    </record>
+    <record id="conveyance_claim_form" model="ir.ui.view">
+        <field name="name">conveyance.claim.form</field>
+        <field name="model">conveyance.claim</field>
+        <field name="priority" eval="10"/>
+        <field name="arch" type="xml">
+            <form duplicate="0" create="0">
+                <header>
+                    <button string="Approve" type="object" name="action_approve_claim" class="oe_highlight"
+                   invisible="approval_privilege == False"/>
+                    <button string="Cancel" type="object" name="action_cancel_claim" class="btn-secondary"
+                   invisible="approval_privilege == False"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending_approval,approved,paid"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button-box" style="height: 45px; text-align: right;">
+                        <button class="oe_stat_button" type="object" name="action_view_journal_entry"
+                                icon='fa-book' invisible="journal_count ==  0">
+                            <div class="o_form_field o_stat_info">
+                                <div>
+                                    <field name="journal_count"/>
+                                </div>
+                                <span class="o_stat_text">Journal Entry</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group string="Claim Information">
+                        <group>
+                            <field name="from_loc" readonly="1"/>
+                            <field name="to_loc" readonly="1"/>
+                            <field name="distance" readonly="1"/>
+                            <field name="fair_amount" />
+                            <field name="conveyance_attachment_ids" widget="many2many_binary" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="claim_by" readonly="1"/>
+                            <field name="ref" readonly="1"/>
+                            <field name="service_order_id" readonly="1"/>
+                            <field name="multi_claim_id" readonly="1"/>
+                            <field name="remarks" readonly="1"/>
+                            <field name="approval_privilege" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+<!--
+    <record id="action_conveyance_claim" model="ir.actions.act_window">
+        <field name="name">Conveyance Claims</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">conveyance.claim</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="usl_service_erp.search_view_conveyance_claim"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('usl_service_erp.conveyance_claim_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('usl_service_erp.conveyance_claim_form')})]"/>
+        <field name="context">{}</field>
+    </record>
+
+    <menuitem
+            id="conveyance_claim_menu"
+            name="Conveyance Claims"
+            action="action_conveyance_claim"
+            parent="menu_onsite_master"
+            sequence="10"
+    />
+-->
+</odoo>

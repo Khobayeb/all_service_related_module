@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_so_tat_report_form" model="ir.ui.view">
+        <field name="name">so.tat.report.form</field>
+        <field name="model">so.tat.report</field>
+        <field name="arch" type="xml">
+            <form string="Service Order Wise TAT Report">
+                <group>
+                    <group>
+                        <field name="start_date"/>
+<!--                        <field name="diff_item"/>-->
+
+                    </group>
+                    <group>
+                        <field name="end_date"/>
+                    </group>
+
+                </group>
+                <footer>
+                    <button string="Print Excel" type="object" name="print_excel_report" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_so_tat_report" model="ir.actions.act_window">
+        <field name="name">Service Order Wise TAT Report</field>
+        <field name="res_model">so.tat.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_so_tat_report" name="Service Order Wise TAT Report"
+              parent="menu_monitoring_report_root" action="action_so_tat_report" sequence="16"/>
+</odoo>

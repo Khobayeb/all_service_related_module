@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="solution_type_tree" model="ir.ui.view">
+        <field name="name">solution.type.list</field>
+        <field name="model">solution.type</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="description"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_solution_type" model="ir.actions.act_window">
+        <field name="name">Solution Type</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">solution.type</field>
+        <field name="view_mode">list</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first transection type !</p>
+        </field>
+    </record>
+
+    <menuitem
+            id="menu_solution_type"
+            parent="configuration_main_menu"
+            name="Solution Type"
+            action="action_solution_type"
+            sequence="11"/>
+</odoo>

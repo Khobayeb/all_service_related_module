@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+<!--        <record id="partner_tree_inherit" model="ir.ui.view">-->
+<!--            <field name="name">partner.tree.inherit</field>-->
+<!--            <field name="model">res.partner</field>-->
+<!--            <field name="inherit_id" ref="base.view_partner_tree"/>-->
+<!--            <field name="arch" type="xml">-->
+<!--                <field name="phone" position="after">-->
+<!--                    <field name="mobile"/>-->
+<!--                    <field name="bin_number"/>-->
+<!--                </field>-->
+<!--            </field>-->
+<!--        </record>-->
+
+        <record id="partner_form_inherit" model="ir.ui.view">
+            <field name="name">partner.form.inherit</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <field name="phone" position="after">
+                    <field name="is_create_permission" invisible="1"/>
+                </field>
+                <field name="category_id" position="attributes">
+<!--                    For create permission fo tags-->
+                    <attribute name="options">{'no_open': True, 'no_create': True, 'no_create_edit': True}</attribute>
+<!--                    <field name="category_id" widget="many2many_tags"  options='{"no_open": True,"no_create": 1, "no_create_edit": 1}'-->
+<!--                           readonly="not is_create_permission" required="1"/>-->
+                </field>
+                <field name="mobile" position="attributes">
+                    <attribute name="placeholder">e.g., 01500000000</attribute>
+                    <attribute name="required">1</attribute>
+                </field>
+            </field>
+        </record>
+
+
+        <record id="partner_category_form_inherit" model="ir.ui.view">
+            <field name="name">res.partner.category.form.inherit</field>
+            <field name="model">res.partner.category</field>
+            <field name="inherit_id" ref="base.view_partner_category_form"/>
+            <field name="arch" type="xml">
+                <field name="name" position="after">
+                     <field name="is_end_user" widget="boolean_toggle"/>
+                </field>
+            </field>
+        </record>
+    </data>
+</odoo>

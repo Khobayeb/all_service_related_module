@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_field_service_root"
+              name="Service Order"
+              web_icon="usl_service_erp,static/description/icon.png"
+              sequence="0"/>
+    <menuitem id="menu_field_service_master"
+              name="Service Order Management"
+              parent="menu_field_service_root"
+              sequence="0"/>
+
+    <!--    Item Receive Menu list-->
+    <menuitem id="menu_field_service_item_receive"
+              name="Order Receive"
+              parent="menu_field_service_master"
+              sequence="1"/>
+    <menuitem id="menu_field_service"
+              name="Service Order"
+              action="action_field_service"
+              parent="menu_field_service_item_receive"
+              sequence="0"/>
+    <menuitem id="menu_bulk_field_service"
+              name="Bulk Service Order"
+              parent="menu_field_service_item_receive"
+              action="action_bulk_field_service"
+              sequence="1"/>
+    <menuitem id="menu_order_receive"
+              name="Service Order item Receive"
+              action="action_order_receive"
+              parent="menu_field_service_item_receive"
+              sequence="2"/>
+
+   <!--    Service Order Transfer menu list-->
+    <menuitem id="so_transfer_parent_menu"
+              name="Transfer"
+              parent="menu_field_service_master"
+              sequence="2"/>
+
+    <!--    Item Delivery Menu list-->
+    <menuitem id="menu_service_order_item_delivery"
+              name="Order Delivery"
+              parent="menu_field_service_master"
+              sequence="3"/>
+    <menuitem id="service_order_delivery_menu"
+              name="Service Order Delivery"
+              parent="menu_service_order_item_delivery"
+              action="field_service_delivery_action"
+              sequence="0"/>
+    <!--              action="action_field_service_delivery"-->
+    <menuitem id="menu_service_order_closed_delivered"
+              name="Service Closed/Delivered"
+              action="action_service_order_delivered_closed"
+              parent="menu_service_order_item_delivery"
+              sequence="1"/>
+
+    <!--    Multi Engineer Assign menu list-->
+    <menuitem id="menu_multi_engineer_assign_list"
+              name="Engineer Assignment"
+              parent="menu_field_service_master"
+              sequence="4"/>
+    <menuitem id="multi_so_engineer_assign_menu"
+            name="Multi SO Engineer Assign"
+            action="action_multi_so_engineer_assign"
+            parent="menu_multi_engineer_assign_list"
+            sequence="0"/>
+
+     <!--    other operations menu list-->
+    <menuitem id="menu_other_operation_list"
+              name="Other Operation"
+              parent="menu_field_service_master"
+              sequence="5"/>
+    <menuitem id="menu_locked_service_orders"
+              name="Locked Service Orders"
+              action="action_locked_service_orders"
+              parent="menu_other_operation_list"
+              sequence="0"/>
+    <menuitem id="menu_so_reopen"
+              name="Reopen SO"
+              groups="group_service_order_reopen"
+              parent="menu_other_operation_list"
+              action="action_so_reopen" sequence="1"/>
+
+    <!--    QMS DATA Menu List-->
+    <menuitem id="menu_qms_list"
+              name="QMS"
+              parent="menu_field_service_master"
+              sequence="6"/>
+    <menuitem id="queue_management_system_data_id"
+              name="QMS Data"
+              action="action_queue_management_system"
+              parent="menu_qms_list" sequence="0"/>
+
+    <!--    Customers & Products menu list-->
+    <menuitem id="customers_and_products_menu"
+            name="Customers &amp; Products"
+            parent="menu_field_service_master"
+            sequence="7"/>
+    <menuitem id="field_service_data_menu"
+            name="Field Service Data"
+            action="action_field_service_data"
+            parent="customers_and_products_menu"
+            sequence="0"/>
+    <menuitem id="service_order_menu_customer"
+            name="Customers"
+            parent="customers_and_products_menu"
+            action="base.action_partner_form"
+            sequence="1"/>
+    <menuitem id="service_order_menu_product"
+            name="Products"
+            action="product.product_template_action"
+            parent="customers_and_products_menu"
+            sequence="2"/>
+
+    <menuitem id="menu_task_manager"
+              name="Task Manager"
+              parent="menu_field_service_root"
+              sequence="10"/>
+    <menuitem id="menu_qa_root"
+              name="QA"
+              parent="menu_field_service_root"
+              sequence="11"/>
+
+    <menuitem id="requisition_main_menu"
+              name="Requisition"
+              parent="menu_field_service_root"
+              sequence="12"/>
+
+    <menuitem id="menu_logistic_master"
+              name="Logistic Service"
+              parent="menu_field_service_root"
+              sequence="22"/>
+    <menuitem id="menu_onsite_master"
+              name="Onsite Service"
+              parent="menu_field_service_root"
+              sequence="23"
+              groups="usl_service_erp.group_onsite_engineer"/>
+
+    <menuitem id="claim_management"
+              name="Claim Management"
+              parent="menu_field_service_root"
+              sequence="25"/>
+    <menuitem id="csat_menu"
+              name="CSAT"
+              parent="menu_field_service_root"
+              sequence="27"/>
+
+    <menuitem id="configuration_main_menu"
+              name="Configuration"
+              parent="menu_field_service_root"
+              sequence="100"/>
+
+    <menuitem id="approval_main_menu"
+              name="Approval"
+              parent="configuration_main_menu"
+              sequence="101"/>
+    <menuitem id="non_serial_product_service_menu"
+              name="Replacement Product Service"
+              parent="menu_field_service_master"
+              sequence="40"/>
+    <menuitem id="monitoring_report_main_menu"
+              name="Monitoring Report"
+              parent="menu_field_service_root"
+              sequence="50"/>
+
+
+</odoo>

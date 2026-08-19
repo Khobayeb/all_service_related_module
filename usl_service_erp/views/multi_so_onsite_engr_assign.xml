@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="multi_so_onsite_engr_assign_form" model="ir.ui.view">
+        <field name="name">multi.so.onsite.engr.assign.form</field>
+        <field name="model">multi.so.onsite.engr.assign</field>
+        <field name="arch" type="xml">
+            <form delete="0">
+                <h3 style="text-align: center"></h3>
+                <h1 style="text-align: center">Assign Onsite Engineer</h1>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="allowed_users" widget="many2many_tags" invisible="1"/>
+                            <field name="branch_id" string="CSC" options="{'no_open':True, 'no_create':True}"/>
+                            <field name="pickup_district" readonly="branch_id == False"
+                                   options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                            <field name="user_id" invisible="show_bulk_assign != True"
+                                   domain="[('id', 'in', allowed_users)]" options="{'no_open':True, 'no_create':True}"/>
+                            <field name="show_bulk_assign" invisible="1"/>
+                            <field name="assign_for" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="company_id" readonly="1" required="1"
+                                   options='{"no_open": True, "no_create_edit": True, "no_create": True}'/>
+                            <field name="button_assign_trigger" style="display:none;" nolabel="1"/>
+                        </group>
+                        <div class="oe_left">
+                            <button name="action_assign_to_lines" type="object" string="Add Selected"
+                                    class="btn-primary" invisible="show_bulk_assign != True"
+                                    style="margin:-15px 0px; padding: 5px 9px; font-size: 13.5px;"/>
+                        </div>
+                    </group>
+                    <group>
+                        <notebook>
+                            <page string="Engineer Assignment">
+                                <button name="action_select_all" type="object" string=" Select All" icon="fa-check"
+                                        class="btn btn-outline-primary mb-2"/>
+                                <field name="assign_line_ids">
+                                    <list editable="bottom" create="0" delete="0">
+                                        <field name="selected"/>
+                                        <field name="so_id" readonly="1" force_save="1"/>
+                                        <field name="product_id" readonly="1" force_save="1"/>
+                                        <field name="customer_id" readonly="1" force_save="1"/>
+                                        <field name="order_time" readonly="1" force_save="1"/>
+                                        <field name="appx_delivery_date" readonly="1" force_save="1"/>
+                                        <field name="repair_status_id" readonly="1" force_save="1"/>
+                                        <field name="assign_for"/>
+                                        <field name="max_reach_time" readonly="selected == False" required="selected == True"/>
+                                        <field name="remarks"/>
+                                        <field name="priority" widget="priority" readonly="selected == False" required="selected == True"/>
+                                        <field name="onsite_engr_ids" widget="many2many_tags" domain="[('id', 'in', allowed_users)]"/>
+                                        <field name="allowed_users" invisible="1"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </group>
+                    <footer>
+                        <input type="button" onclick="assign()" value="Confirm" class="btn-primary oe_right"
+                               style="margin:-15px 0px; padding: 7px 20px; font-size: 13.5px;"/>
+                        <script type="text/javascript">
+                            function getRandomInt(max) {
+                            return Math.floor(Math.random() * Math.floor(max));
+                            }
+                            function assign(){
+                            var element = document.getElementsByName('button_assign_trigger');
+                            element[0].value = getRandomInt(1000)
+                            var event = new Event('change');
+                            element[0].dispatchEvent(event);
+                            }
+                        </script>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_multi_so_onsite_engr_assign" model="ir.actions.act_window">
+        <field name="name">Multi SO Onsite Engineer Assign</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">multi.so.onsite.engr.assign</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Assign Onsite Engineer!
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+            id="multi_so_onsite_engr_assign_menu"
+            name="Multi SO Onsite-Engr Assign"
+            action="action_multi_so_onsite_engr_assign"
+            parent="menu_onsite_master"
+            sequence="20"
+    groups="usl_service_erp.group_onsite_manager"/>
+</odoo>

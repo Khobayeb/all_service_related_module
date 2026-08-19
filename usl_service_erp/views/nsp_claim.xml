@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!--    <record id="view_sale_order_inherit_nspr_claim_tree" model="ir.ui.view">-->
+    <!--        <field name="name">sale.order.claim.nspr.inherit.tree</field>-->
+    <!--        <field name="model">sale.order</field>-->
+    <!--        <field name="inherit_id" ref="sale.view_order_tree"/>-->
+    <!--        <field name="arch" type="xml">-->
+    <!--            <tree></tree>-->
+    <!--        </field>-->
+    <!--    </record>-->
+
+    <record id="view_sale_order_inherit_nspr_claim_form" model="ir.ui.view">
+        <field name="name">sale.order.nspr.inherit.form</field>
+        <field name="model">sale.order</field>
+        <field name="priority">20</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_confirm']" position="attributes">
+                <attribute name="invisible">part_claim or state not in 'approved'</attribute>
+                <button name="action_submit_for_approval"
+                        string="Submit For Approval" type="object" class="oe_highlight"
+                        states="draft"
+                        data-hotkey="r"/>
+                <button name="action_approved"
+                        string="Approve" type="object" class="oe_highlight" groups="base.group_user"/>
+
+                <button name="action_confirm"
+                        string="Confirm" type="object" class="oe_highlight"
+                        states="approved"
+                        data-hotkey="a"/>
+            </xpath>
+            <xpath expr="/form/sheet//field[@name='partner_id']"
+                   position="attributes">
+                <attribute name="string">Customer
+                </attribute>
+            </xpath>
+            <xpath expr="/form/sheet//field[@name='partner_id']"
+                   position="after">
+                <field name="part_claim" invisible="1"/>
+
+                <field name="p_type"
+                       invisible="not part_claim" required="part_claim"/>
+                <field name="dept"
+                      invisible="part_claim == False or p_type in ('nsp',False)" required="part_claim and p_type == 'sp'"/>
+                <field name="from_date" invisible="not part_claim"/>
+                <field name="to_date" invisible="not part_claim"/>
+            </xpath>
+            <xpath expr="/form/sheet//field[@name='validity_date']"
+                   position="before">
+                <field name="branch_id" invisible="not part_claim"/>
+            </xpath>
+            <xpath expr="/form/sheet//field[@name='validity_date']"
+                   position="attributes">
+                <attribute name="invisible">part_claim == True</attribute>
+            </xpath>
+
+            <xpath expr="/form/sheet//field[@name='sale_order_template_id']"
+                   position="attributes">
+                <attribute name="invisible">part_claim == True</attribute>
+            </xpath>
+            <xpath expr="/form/sheet//field[@name='payment_term_id']"
+                   position="attributes">
+                <attribute name="invisible">part_claim == True</attribute>
+            </xpath>
+            <xpath expr="/form/sheet//field[@name='pricelist_id']"
+                   position="attributes">
+                <attribute name="invisible">part_claim == True</attribute>
+            </xpath>
+            <xpath expr="//group[@name='sale_header']/group[@name='order_details']/label[@for='pricelist_id']"
+                   position="attributes">
+                <attribute name="invisible">part_claim == True</attribute>
+            </xpath>
+            <xpath expr="//group[@name='sale_header']/group[@name='order_details']/div[@class='o_td_label']/label[@for='date_order']"
+                   position="attributes">
+                <attribute name="string">Claim Date
+                </attribute>
+                <attribute name="readonly">1
+                </attribute>
+            </xpath>
+            <xpath expr="//list/field[@name='product_id']" position="after">
+                <field name="consu_id" invisible="1"/>
+                <field name="nspr_id" invisible="1"/>
+                <field name="brand"
+                       column_invisible="parent.part_claim == False or parent.p_type != 'sp'"/>
+                <field name="service_order_id"
+                       column_invisible="parent.part_claim == False or parent.p_type != 'sp'"/>
+                <field name="bad_ct"
+                       column_invisible="parent.part_claim == False or parent.p_type != 'sp'"/>
+            </xpath>
+            <xpath expr="//field[@name='date_order']" position="after">
+                <field name="default_location_id" readonly="1" options="{'no_create':True,'no_open':True}"
+                       invisible="1"/>
+            </xpath>
+        </field>
+
+    </record>
+
+    <record id="action_part_claim" model="ir.actions.act_window">
+        <field name="name">Spare Parts Claim To Principle</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">list,form</field>
+        <!--         <field name="domain">[('name', 'ilike','SPC')]</field>-->
+        <!--        <field name="view_id" ref="account.view_move_form"/>-->
+        <field name="context">{'default_part_claim':True,'default_move_type': 'out_invoice'}</field>
+    </record>
+    <!--    <record id="action_part_claim1" model="ir.actions.act_window">-->
+    <!--        <field name="name">Spare Parts Claim invoice To Principle</field>-->
+    <!--        <field name="res_model">account.move</field>-->
+    <!--        <field name="view_mode">form</field>-->
+    <!--        &lt;!&ndash;         <field name="domain">[('name', 'ilike','SPC')]</field>&ndash;&gt;-->
+    <!--        &lt;!&ndash;        <field name="view_id" ref="account.view_move_form"/>&ndash;&gt;-->
+    <!--        <field name="context">{'default_part_claim_flag':True,'default_move_type': 'out_invoice'}</field>-->
+    <!--    </record>-->
+
+    <!--    <menuitem id="non_serial_product_claim_menu"-->
+    <!--              name="Spare Parts Claim To Principle"-->
+    <!--              action="action_part_claim"-->
+    <!--              parent="claim_management"-->
+    <!--              sequence="20"/>-->
+</odoo>
+        <!--<?xml version="1.0" encoding="utf-8" ?>-->
+        <!--<odoo>-->
+        <!--    <record id="view_sale_order_inherit_nspr_claim_form" model="ir.ui.view">-->
+        <!--        <field name="name">sale.order.claim.nspr.inherit.tree</field>-->
+        <!--        <field name="model">sale.order</field>-->
+        <!--        <field name="inherit_id" ref="sale.view_order_tree"/>-->
+        <!--        <field name="arch" type="xml">-->
+        <!--            <tree></tree>-->
+        <!--        </field>-->
+        <!--    </record>-->
+
+        <!--    <record id="view_sale_order_inherit_nspr_claim_form" model="ir.ui.view">-->
+        <!--        <field name="name">sale.order.nspr.inherit.form</field>-->
+        <!--        <field name="model">sale.order</field>-->
+        <!--        <field name="priority">20</field>-->
+        <!--        <field name="inherit_id" ref="sale.view_order_form"/>-->
+        <!--        <field name="arch" type="xml">-->
+        <!--&lt;!&ndash;            <xpath expr="//button[@name='action_confirm']" position="attributes">&ndash;&gt;-->
+        <!--&lt;!&ndash;                <attribute name="attrs">{'invisible': [('nspr_claim_flag', '=', True),('state','not in','approved')]}&ndash;&gt;-->
+        <!--&lt;!&ndash;                </attribute>&ndash;&gt;-->
+        <!--&lt;!&ndash;&lt;!&ndash;                <button name="action_submit_for_approval"&ndash;&gt;&ndash;&gt;-->
+        <!--&lt;!&ndash;&lt;!&ndash;                        string="Submit For Approval" type="object" class="oe_highlight"&ndash;&gt;&ndash;&gt;-->
+        <!--&lt;!&ndash;&lt;!&ndash;                        states="draft"&ndash;&gt;&ndash;&gt;-->
+        <!--&lt;!&ndash;&lt;!&ndash;                        data-hotkey="r"/>&ndash;&gt;&ndash;&gt;-->
+        <!--&lt;!&ndash;&lt;!&ndash;                <button name="action_approved"&ndash;&gt;&ndash;&gt;-->
+        <!--&lt;!&ndash;&lt;!&ndash;                        string="Approve" type="object" class="oe_highlight" groups="base.group_user"/>&ndash;&gt;&ndash;&gt;-->
+
+        <!--&lt;!&ndash;&lt;!&ndash;                <button name="action_confirm"&ndash;&gt;&ndash;&gt;-->
+        <!--&lt;!&ndash;&lt;!&ndash;                        string="Confirm" type="object" class="oe_highlight"&ndash;&gt;&ndash;&gt;-->
+        <!--&lt;!&ndash;&lt;!&ndash;                        states="approved"&ndash;&gt;&ndash;&gt;-->
+        <!--&lt;!&ndash;&lt;!&ndash;                        data-hotkey="a"/>&ndash;&gt;&ndash;&gt;-->
+        <!--&lt;!&ndash;            </xpath>&ndash;&gt;-->
+        <!--            <xpath expr="/form/sheet//field[@name='partner_id']"-->
+        <!--                   position="attributes">-->
+        <!--                <attribute name="string">Principle/Supplier-->
+        <!--                </attribute>-->
+        <!--            </xpath>-->
+        <!--            <xpath expr="/form/sheet//field[@name='partner_id']"-->
+        <!--                   position="after">-->
+        <!--                    <field name="nspr_claim_flag" invisible="1"/>-->
+        <!--                    <field name="p_type" attrs="{'invisible':[('nspr_claim_flag','=',False)],'required':[('nspr_claim_flag','=',True)]}"/>-->
+        <!--                    <field name="dept" attrs="{'invisible':['|',('nspr_claim_flag','=',False),('p_type','in',['nsp',False])],'required':[('nspr_claim_flag','=',True),('p_type','=','sp')]}"/>-->
+        <!--                    <field name="from_date" attrs="{'invisible':[('nspr_claim_flag','=',False)]}"/>-->
+        <!--                    <field name="to_date" attrs="{'invisible':[('nspr_claim_flag','=',False)]}"/>-->
+        <!--            </xpath>-->
+        <!--             <xpath expr="/form/sheet//field[@name='validity_date']"-->
+        <!--                   position="before">-->
+        <!--                <field name="branch_id" attrs="{'invisible':[('nspr_claim_flag','=',False)]}"/>-->
+        <!--            </xpath>-->
+        <!--            <xpath expr="/form/sheet//field[@name='validity_date']"-->
+        <!--                   position="attributes">-->
+        <!--                <attribute name="attrs">{'invisible': [('nspr_claim_flag', '=', True)]}-->
+        <!--                </attribute>-->
+        <!--            </xpath>-->
+
+        <!--             <xpath expr="/form/sheet//field[@name='sale_order_template_id']"-->
+        <!--                   position="attributes">-->
+        <!--                 <attribute name="attrs">{'invisible': [('nspr_claim_flag', '=', True)]}-->
+        <!--                </attribute>-->
+        <!--            </xpath>-->
+        <!--             <xpath expr="/form/sheet//field[@name='payment_term_id']"-->
+        <!--                   position="attributes">-->
+        <!--                 <attribute name="attrs">{'invisible': [('nspr_claim_flag', '=', True)]}-->
+        <!--                </attribute>-->
+        <!--            </xpath>-->
+        <!--            <xpath expr="/form/sheet//field[@name='pricelist_id']"-->
+        <!--                   position="attributes">-->
+        <!--                 <attribute name="attrs">{'invisible': [('nspr_claim_flag', '=', True)]}-->
+        <!--                </attribute>-->
+        <!--            </xpath>-->
+        <!--            <xpath expr="//group[@name='sale_header']/group[@name='order_details']/label[@for='pricelist_id']"-->
+        <!--                   position="attributes">-->
+        <!--                <attribute name="invisible">{'invisible': [('nspr_claim_flag', '=', True)]}-->
+        <!--                </attribute>-->
+        <!--            </xpath>-->
+        <!--            <xpath expr="//group[@name='sale_header']/group[@name='order_details']/div[@class='o_td_label']/label[@for='date_order']"-->
+        <!--                   position="attributes">-->
+        <!--                <attribute name="string">Claim Date-->
+        <!--                </attribute>-->
+        <!--            </xpath>-->
+        <!--            <xpath expr="//tree/field[@name='product_id']" position="after">-->
+        <!--                <field name="consu_id" invisible="1" />-->
+        <!--                <field name="nspr_id" invisible="1" />-->
+        <!--                <field name="brand" attrs="{'column_invisible':['|',('parent.nspr_claim_flag','=',False),('parent.p_type','!=','sp')]}"/>-->
+        <!--                <field name="service_order_id" attrs="{'column_invisible':['|',('parent.nspr_claim_flag','=',False),('parent.p_type','!=','sp')]}"/>-->
+
+        <!--            </xpath>-->
+        <!--            <xpath expr="//field[@name='date_order']" position="after">-->
+        <!--                <field name="default_location_id" options="{'no_create':True,'no_open':True}"/>-->
+        <!--            </xpath>-->
+        <!--        </field>-->
+
+        <!--    </record>-->
+
+        <!--    <record id="action_nspr_claim1" model="ir.actions.act_window">-->
+        <!--        <field name="name">Spare Parts Claim To Principle</field>-->
+        <!--        <field name="res_model">sale.order</field>-->
+        <!--        <field name="view_mode">tree,form</field>-->
+        <!--         <field name="domain">[('name', 'ilike','SPC')]</field>-->
+        <!--        &lt;!&ndash;        <field name="view_id" ref="account.view_move_form"/>&ndash;&gt;-->
+        <!--        <field name="context">{'default_nspr_claim_flag':True,'default_move_type': 'out_invoice'}</field>-->
+        <!--    </record>-->
+        <!--    <record id="action_part_claim1" model="ir.actions.act_window">-->
+        <!--        <field name="name">Spare Parts Claim invoice To Principle</field>-->
+        <!--        <field name="res_model">account.move</field>-->
+        <!--        <field name="view_mode">form</field>-->
+        <!--&lt;!&ndash;         <field name="domain">[('name', 'ilike','SPC')]</field>&ndash;&gt;-->
+        <!--        &lt;!&ndash;        <field name="view_id" ref="account.view_move_form"/>&ndash;&gt;-->
+        <!--        <field name="context">{'default_part_claim_flag':True,'default_move_type': 'out_invoice'}</field>-->
+        <!--    </record>-->
+
+        <!--    <menuitem id="non_serial_product_claim_menu"-->
+        <!--              name="Spare Parts Claim To Principle"-->
+        <!--              action="action_nspr_claim1"-->
+        <!--              parent="claim_management"-->
+        <!--              sequence="20"/>-->
+        <!--</odoo>-->
+        <!--<?xml version="1.0" encoding="utf-8" ?>-->
+        <!--<odoo>-->
+        <!--    <record id="view_sale_order_inherit_nspr_claim_form" model="ir.ui.view">-->
+        <!--        <field name="name">sale.order.claim.nspr.inherit.tree</field>-->
+        <!--        <field name="model">sale.order</field>-->
+        <!--        <field name="inherit_id" ref="sale.view_order_tree"/>-->
+        <!--        <field name="arch" type="xml">-->
+        <!--            <tree></tree>-->
+        <!--        </field>-->
+        <!--    </record>-->
+
+        <!--    <record id="view_sale_order_inherit_nspr_claim_form" model="ir.ui.view">-->
+        <!--        <field name="name">sale.order.nspr.inherit.form</field>-->
+        <!--        <field name="model">sale.order</field>-->
+        <!--        <field name="priority">20</field>-->
+        <!--        <field name="inherit_id" ref="sale.view_order_form"/>-->
+        <!--        <field name="arch" type="xml">-->
+        <!--            <xpath expr="/form/sheet//field[@name='validity_date']"-->
+        <!--                   position="attributes">-->
+        <!--                <attribute name="attrs">{'invisible': [('nspr_claim_flag', '=', True)]}-->
+        <!--                </attribute>-->
+        <!--            </xpath>-->
+        <!--            <xpath expr="/form/sheet//field[@name='validity_date']"-->
+        <!--                   position="before">-->
+        <!--                <field name="nspr_claim_flag" attrs="{'invisible':[('nspr_claim_flag','=',False)]}" />-->
+        <!--                <field name="branch_id" attrs="{'invisible':[('nspr_claim_flag','=',False)]}"/>-->
+        <!--            </xpath>-->
+        <!--             <xpath expr="/form/sheet//field[@name='partner_id']"-->
+        <!--                   position="after">-->
+
+
+        <!--                    <field name="from_date" attrs="{'invisible':[('nspr_claim_flag','=',False)]}"/>-->
+        <!--                    <field name="to_date" attrs="{'invisible':[('nspr_claim_flag','=',False)]}"/>-->
+        <!--&lt;!&ndash;                    <field name="per_unit_cost" atrs="{'invisible':[('nspr_claim_flag','=',False)]}"/>&ndash;&gt;-->
+
+
+        <!--            </xpath>-->
+        <!--             <xpath expr="/form/sheet//field[@name='sale_order_template_id']"-->
+        <!--                   position="attributes">-->
+        <!--                 <attribute name="attrs">{'invisible': [('nspr_claim_flag', '=', True)]}-->
+        <!--                </attribute>-->
+        <!--            </xpath>-->
+        <!--             <xpath expr="/form/sheet//field[@name='payment_term_id']"-->
+        <!--                   position="attributes">-->
+        <!--                 <attribute name="attrs">{'invisible': [('nspr_claim_flag', '=', True)]}-->
+        <!--                </attribute>-->
+        <!--            </xpath>-->
+        <!--            <xpath expr="/form/sheet//field[@name='pricelist_id']"-->
+        <!--                   position="attributes">-->
+        <!--                 <attribute name="attrs">{'invisible': [('nspr_claim_flag', '=', True)]}-->
+        <!--                </attribute>-->
+        <!--            </xpath>-->
+        <!--            <xpath expr="//tree/field[@name='product_id']" position="after">-->
+        <!--                <field name="nspr_id" invisible="1" />-->
+
+        <!--            </xpath>-->
+        <!--        </field>-->
+
+        <!--    </record>-->
+
+        <!--    <record id="action_nspr_claim1" model="ir.actions.act_window">-->
+        <!--        <field name="name">Replacement Product Claim</field>-->
+        <!--        <field name="res_model">sale.order</field>-->
+        <!--        <field name="view_mode">tree,form</field>-->
+        <!--         <field name="domain">[('name', 'ilike','NSPC')]</field>-->
+        <!--        &lt;!&ndash;        <field name="view_id" ref="account.view_move_form"/>&ndash;&gt;-->
+        <!--        <field name="context">{'default_nspr_claim_flag':True,'default_move_type': 'out_invoice'}</field>-->
+
+
+        <!--    </record>-->
+
+        <!--    <menuitem id="non_serial_product_claim_menu"-->
+        <!--              name="Replacement Product Claim"-->
+        <!--              action="action_nspr_claim1"-->
+        <!--              parent="non_serial_product_service_menu"-->
+        <!--              sequence="20"/>-->
+        <!--</odoo>-->

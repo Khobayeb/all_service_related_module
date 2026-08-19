@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="service_order_delivery_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="doc" t-value="doc.with_context(lang=lang)"/>
+                <t t-set="o" t-value="doc"/>
+
+<!--                <t t-call="web.basic_layout">-->
+                <t t-call="web.external_layout">
+                    <div class="page" style="padding-top: 8px;">
+                        <t t-if="not company">
+                            <t t-if="company_id">
+                                <t t-set="company" t-value="company_id"/>
+                            </t>
+                            <t t-elif="o and 'company_id' in o and o.company_id.sudo()">
+                                <t t-set="company" t-value="o.company_id.sudo()"/>
+                            </t>
+                            <t t-else="else">
+                                <t t-set="company" t-value="res_company"/>
+                            </t>
+                        </t>
+                        <div style="text-align: center; font-weight: bold;"></div>
+
+                        <h5 class="font-weight-bold align" style="text-align: center; margin-top: 70px;">Service Order Delivery</h5>
+
+                        <br/>
+
+                        <div style="text-align:right;" class="col-12 mb-3">
+                            <div>
+                                <img t-att-src="'/report/barcode/?type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('Code128', o.name, 600, 100)"
+                                     style="width:300px;height:30px;clear:right;margin-right:5px;"/>
+                            </div>
+                            <span style="margin-right:60px;font-size:12px;letter-spacing:15px;" t-field="o.name"/>
+                        </div>
+                        <div class="row">
+                            <div class="col-8">
+                                <div>
+                                    <strong>Delivery No :</strong>
+                                    <span t-field="o.name"/>
+                                </div>
+                                <div>
+                                    <strong>Delivery Date :</strong>
+                                    <span t-field="o.scheduled_date"/>
+                                </div>
+                                <div>
+                                    <strong>Dealer :</strong>
+                                    <span t-field="o.retail"/>
+                                </div>
+                                <div>
+                                    <strong>Customer :</strong>
+                                    <span t-field="o.partner_id.name"/>
+                                </div>
+                                 <div>
+                                    <strong>Customer Phone :</strong>
+                                    <span t-esc="o.partner_id.mobile or o.partner_id.phone or ''"/>
+                                </div>
+                                <div>
+                                    <strong>Address :</strong>
+                                    <span t-field="o.partner_id.contact_address"/>
+                                </div>
+                                 <div>
+                                    <strong>Remarks :</strong>
+                                    <span t-field="o.remark"/>
+                                </div>
+
+                            </div>
+                            <div class="col-4">
+                                <div>
+                                    <strong>Delivery By :</strong>
+                                    <span t-field="o.picking_created_user.partner_id.name"/>
+                                </div>
+                                <div>
+                                    <strong>From Branch :</strong>
+                                    <span t-field="o.branch_id"/>
+                                </div>
+
+                            </div>
+                        </div>
+                        <br/>
+                        <div class="row">
+                            <div class="col-12">
+                                <table style="width: 100%; border-collapse: collapse; border: 1px solid black; font-family: Arial, sans-serif; font-size: 12px; text-align: center;">
+                                    <thead>
+                                        <tr>
+                                            <th rowspan="2" style="border: 1px solid black; padding: 5px;">SL</th>
+                                            <th rowspan="2" style="border: 1px solid black; padding: 5px;">Service Order
+                                                No
+                                            </th>
+                                            <th rowspan="2" style="border: 1px solid black; padding: 5px;">Item
+                                                Description
+                                            </th>
+                                            <th colspan="2" style="border: 1px solid black; padding: 5px;">IMEI/Serial
+                                                No
+                                            </th>
+                                            <th rowspan="2" style="border: 1px solid black; padding: 5px;">Qty.</th>
+                                        </tr>
+                                        <tr>
+                                            <th style="border: 1px solid black; padding: 5px;">Old</th>
+                                            <th style="border: 1px solid black; padding: 5px;">New</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-set="i" t-value="0"/>
+                                        <t t-foreach="o.move_ids_without_package" t-as="m">
+                                            <t t-set="i" t-value="i+1"/>
+                                            <tr>
+                                                <td style="border: 1px solid black; padding: 5px;">
+                                                    <t t-esc="i"/>
+                                                </td>
+                                                <td style="border: 1px solid black; padding: 5px;">
+                                                    <span t-field="m.so_reference"/>
+                                                </td>
+                                                <td style="border: 1px solid black; padding: 5px; text-align: left;">
+                                                    <span t-field="m.product_id"/>
+                                                </td>
+                                                <td style="border: 1px solid black; padding: 5px;">
+                                                    <span t-field="m.imei_no"/>
+                                                </td>
+                                                <td style="border: 1px solid black; padding: 5px;">
+                                                    <t t-set="cons_line_product"
+                                                       t-value="o.env['so.item.consumption'].search([
+                                                       ('so_id', '=', m.so_reference.id),
+                                                       ('product_id', '=', m.product_id.id),
+                                                       ('consumed_status', 'in', ['consumed', 'reconsumed'])
+                                                   ])"/>
+
+                                                    <t t-set="cons_line_so"
+                                                       t-value="o.env['so.item.consumption'].search([
+                                                       ('so_id', '=', m.so_reference.id),
+                                                       ('consumed_status', 'in', ['consumed', 'reconsumed'])
+                                                   ])"/>
+
+                                                    <t t-set="lines"
+                                                       t-value="cons_line_product if cons_line_product else cons_line_so"/>
+
+                                                    <span t-esc="', '.join([
+                                                        (l.allocated_lot.name if l.allocated_lot else l.new_serial or '')
+                                                        for l in lines
+                                                    ])"/>
+                                                </td>
+                                                <!--                                                <td style="border: 1px solid black; padding: 5px;">-->
+                                                <!--                                                    <t t-set="cons_line_product"-->
+                                                <!--                                                       t-value="o.env['so.item.consumption'].search([('so_id', '=', m.so_reference.id), ('product_id', '=', m.product_id.id), ('consumed_status', 'in', ['consumed', 'reconsumed'])])"/>-->
+                                                <!--                                                    <t t-set="cons_line_so"-->
+                                                <!--                                                       t-value="o.env['so.item.consumption'].search([('so_id', '=', m.so_reference.id), ('consumed_status', 'in', ['consumed', 'reconsumed'])])"/>-->
+                                                <!--                                                    <span t-esc="', '.join((cons_line_product.mapped('allocated_lot') if cons_line_product else cons_line_so.mapped('allocated_lot')).mapped('name'))"/>-->
+                                                <!--                                                </td>-->
+                                                <td style="border: 1px solid black; padding: 5px;">
+                                                    <span t-field="m.product_uom_qty"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <br/>
+                        <div class="row" style="margin-top: 40px; font-size: 13px;">
+                            <div class="col-6" style="text-align: left;">
+                                <div style="min-height: 32px;"></div>
+                                <hr style="width: 52%; max-width: 240px; margin: 0 0 6px 0; border: 0; border-top: 4px solid #000000 !important;"/>
+                                <strong>Received with good condition by</strong>
+                            </div>
+                            <div class="col-6" style="text-align: right;">
+                                <div style="min-height: 32px;"></div>
+                                <hr style="width: 52%; max-width: 240px; margin: 0 0 6px 0; margin-left: auto; border: 0; border-top: 4px solid #000000 !important;"/>
+                                <strong>Authorized Signature and Company Stamp</strong>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+
+</odoo>

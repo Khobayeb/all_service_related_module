@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="inherit_batch_payment_form_view_for_SO" model="ir.ui.view">
+        <field name="name">batch_payment_inherit_view_for_SO</field>
+        <field name="model">batch.payment</field>
+        <field name="inherit_id" ref="usl_cheque_management_light.view_batch_payment_form_cheque"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='branch_id']" position="after">
+                <field name="service_order_id" readonly="1" invisible="is_from_field_service == False" store="1"/>
+                <field name="bulk_service_order_id" invisible="1"/>
+                <field name="is_from_field_service" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

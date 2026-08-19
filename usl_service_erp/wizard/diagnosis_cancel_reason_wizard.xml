@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_diagnosis_cancel_reason_form" model="ir.ui.view">
+            <field name="name">diagnosis.cancel.reason.form</field>
+            <field name="model">diagnosis.cancel.reason</field>
+            <field name="arch" type="xml">
+                <form>
+
+                    <div>
+                        <label for="reason" string="Reason" />
+                        <field name="reason" nolabel="1" required="1"/>
+                    </div>
+                    <field name="order_id" invisible="1"/>
+                    <field name="diagnosis_id" invisible="1"/>
+
+                    <footer>
+                        <button name="action_confirm" string="Confirm" class="btn btn-primary" type="object"/>
+                        <button string="Cancel" special="cancel" data-hotkey="z"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+    </data>
+</odoo>

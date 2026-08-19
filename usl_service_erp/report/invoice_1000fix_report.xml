@@ -1,0 +1,1107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Paperformat tuned for the new invoice layout -->
+    <record id="paperformat_invoice_1000fix" model="report.paperformat">
+        <field name="name">Invoice 1000Fix (A4 Portrait)</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <!-- IMPORTANT: header/footer are extracted by Odoo using these CSS classes.
+             Keep generous margins so header/footer never overlap the body. -->
+        <field name="margin_top">40</field>
+        <!-- Extra footer height: signature space above hr -->
+        <field name="margin_bottom">85</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">25</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <!-- ========= Shared layout (matches screenshot structure) ========= -->
+    <template id="invoice_1000fix_layout">
+        <t t-if="not o" t-set="o" t-value="doc"/>
+        <t t-if="not company">
+            <t t-if="company_id">
+                <t t-set="company" t-value="company_id"/>
+            </t>
+            <t t-elif="o and 'company_id' in o and o.company_id.sudo()">
+                <t t-set="company" t-value="o.company_id.sudo()"/>
+            </t>
+            <t t-else="">
+                <t t-set="company" t-value="res_company"/>
+            </t>
+        </t>
+
+        <style>
+            /* Remove ALL table borders for this report only */
+            .inv1000fix_root table,
+            .inv1000fix_root thead,
+            .inv1000fix_root tbody,
+            .inv1000fix_root tfoot,
+            .inv1000fix_root tr,
+            .inv1000fix_root th,
+            .inv1000fix_root td {
+            border: 0 !important;
+            outline: 0 !important;
+            box-shadow: none !important;
+            }
+            /* Keep Odoo report CSS from adding unwanted borders */
+            .inv1000fix_noborder, .inv1000fix_noborder * {
+            border: 0 !important;
+            box-shadow: none !important;
+            }
+        </style>
+
+        <!-- Header (clean like sample) -->
+        <div class="header inv1000fix_root" style="font-size: 12px; line-height: 1.2;">
+            <!-- Header section with logo on left and contact details on right - same as table layout -->
+            <div style="width:100%; margin-bottom: 4px; display: table;">
+                <!-- Left side: Logo and company info -->
+                <div style="display: table-cell; width:65%; vertical-align: top;">
+                    <img alt="logo" t-if="company.logo" t-att-src="image_data_uri(company.logo)"
+                         style="max-height:55px; width:auto;"/>
+                    <div style="font-weight:700; font-size: 14px; margin-top: 2px;" t-field="company.name"/>
+                    <div style="line-height: 1.2;">
+                        <t t-if="company.report_header">
+                            <span style="text-align:middle;" t-field="company.report_header"/>
+                        </t>
+                        <t t-else="">
+                            <t t-if="company.street">
+                                <span t-field="company.street"/>
+                            </t>
+                            <t t-if="company.street2">,
+                                <span t-field="company.street2"/>
+                            </t>
+                            <t t-if="company.city">,
+                                <span t-field="company.city"/>
+                            </t>
+                            <t t-if="company.state_id">,
+                                <span t-field="company.state_id"/>
+                            </t>
+                            <t t-if="company.country_id">,
+                                <span t-field="company.country_id"/>
+                            </t>
+                        </t>
+                    </div>
+                </div>
+
+                <!-- Right side: Contact details -->
+                <div style="display: table-cell; width:35%; vertical-align: top;">
+                    <!-- Phone -->
+                    <div style="display: table; width:100%; margin-bottom: 2px;">
+                        <div style="display: table-row;">
+                            <div style="display: table-cell; width:55px;">
+                                <strong>Phone</strong>
+                            </div>
+                            <div style="display: table-cell; width:10px;">:</div>
+                            <div style="display: table-cell;">
+                                <span t-field="company.phone"/>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Mobile -->
+                    <div style="display: table; width:100%; margin-bottom: 2px;">
+                        <div style="display: table-row;">
+                            <div style="display: table-cell; width:55px;">
+                                <strong>Mobile</strong>
+                            </div>
+                            <div style="display: table-cell; width:10px;">:</div>
+                            <div style="display: table-cell;">
+                                <span t-field="company.mobile"/>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Email -->
+                    <div style="display: table; width:100%; margin-bottom: 2px;">
+                        <div style="display: table-row;">
+                            <div style="display: table-cell; width:55px;">
+                                <strong>Email</strong>
+                            </div>
+                            <div style="display: table-cell; width:10px;">:</div>
+                            <div style="display: table-cell;">
+                                <span t-field="company.email"/>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Web -->
+                    <div style="display: table; width:100%; margin-bottom: 2px;">
+                        <div style="display: table-row;">
+                            <div style="display: table-cell; width:55px;">
+                                <strong>Web</strong>
+                            </div>
+                            <div style="display: table-cell; width:10px;">:</div>
+                            <div style="display: table-cell;">
+                                <span t-field="company.website"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="width:100%; margin-top:4px;">
+                <div style="float:left;font-size: 14px;">
+                    <strong>BIN : 001821833-0401</strong>
+                </div>
+                <div style="float:right;font-size: 14px;">
+                    <strong>MUSHAK - 6.3</strong>
+                </div>
+            </div>
+            <div style="clear:both;"></div>
+            <div style="border-top: 2px solid #000; margin-top: 6px;"></div>
+            <br></br>
+
+        </div>
+
+        <!-- Body -->
+        <div class="article o_report_layout_standard inv1000fix_root">
+            <t t-out="0"/>
+        </div>
+
+        <!-- Signature: blank band → short mark line only (not full column width) → caption below. -->
+        <div class="footer o_standard_footer inv1000fix_root" style="font-size: 11px;">
+            <div class="row" style="margin-top: 0;">
+                <div class="col-6" style="text-align: left;">
+                    <div style="min-height: 32px;"/>
+                    <hr style="width: 52%; max-width: 240px; margin: 0 0 6px 0; border: 0; border-top: 4px solid #000000 !important;"/>
+                    <strong>Received with good condition by</strong>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <div style="margin-top: 6px;">
+                        <strong>Unclaimed Product Policy:</strong>
+                        <ul style="margin: 4px 0; padding-left: 18px;">
+                            <li>If any product is not collected within 90 (ninety) days from the date of repair completion, it will be considered abandoned.</li>
+                            <li>In such cases, 1000FiX reserves the full right to dispose of, scrap, or otherwise handle the item at its sole discretion.</li>
+                            <li>1000FiX shall bear no further responsibility or liability for any such unclaimed items.</li>
+                        </ul>
+
+                        <strong>This policy is designed to ensure:</strong>
+                        <ul style="margin: 4px 0; padding-left: 18px;">
+                            <li>Smooth and efficient service operations</li>
+                            <li>Proper inventory management</li>
+                            <li>Continued delivery of high-standard customer service</li>
+                        </ul>
+                    </div>
+<!--                    <div style="margin-top: 6px;">-->
+<!--                        <strong>Warranty Void Reasons:</strong>-->
+<!--                        <ol style="margin: 0; padding-left: 18px;">-->
+<!--                            <li>Goods sold and once received or accepted by the customers are not returnable. Warranty-->
+<!--                                will void of all products if sticker is removed.-->
+<!--                            </li>-->
+<!--                            <li>Fall In Water.</li>-->
+<!--                            <li>If Broken.</li>-->
+<!--                        </ol>-->
+<!--                    </div>-->
+                </div>
+                <div class="col-6" style="text-align: right;">
+                    <div style="min-height: 32px;"/>
+                    <hr style="width: 52%; max-width: 240px; margin: 0 0 6px 0; margin-left: auto; border: 0; border-top: 4px solid #000000 !important;"/>
+                    <strong>Authorized Signature and Company Stamp</strong>
+                </div>
+                <br/>
+                <br/>
+                <br/>
+            </div>
+
+            <div style="width:100%; margin-top:6px; padding-top:4px; font-size:12px;">
+
+                <!-- LEFT SIDE -->
+                <div style="width:33%; float:left; text-align:left;">
+                    <strong>Print Date &amp; Time:</strong>
+                    <span t-out="context_timestamp(datetime.datetime.now()).strftime('%d-%b-%Y %I:%M:%S %p')"/>
+                </div>
+
+                <!-- CENTER -->
+                <div style="width:34%; float:left; text-align:center;">
+                    <strong>Powered By:</strong>
+                    Unisoft Systems Limited
+                </div>
+
+                <!-- RIGHT SIDE -->
+                <div style="width:33%; float:right; text-align:right;">
+                    <strong>Page No:</strong>
+                    <span class="page"/>
+                    of
+                    <span class="topage"/>
+                </div>
+
+                <div style="clear:both;"></div>
+
+            </div>
+        </div>
+    </template>
+
+    <!-- ========= Shared document body ========= -->
+    <template id="invoice_1000fix_document_body">
+        <t t-set="is_service" t-value="doc.service_invoice_flag"/>
+
+        <div class="page" style="font-size: 18px;">
+            <div style="text-align:center; margin-top: 6px;">
+                <div style="font-weight:700; font-size: 18px; text-decoration: underline;">
+                    <t t-if="is_service">Service Invoice</t>
+                    <t t-else="">Sales Invoice</t>
+                </div>
+            </div>
+
+            <div style="text-align:center;font-size: 14px;text-decoration: underline;">
+                <strong>TFSL/SI/RT-006</strong>
+            </div>
+
+            <div style="text-align:center; font-size: 12px; margin-top: 2px;">
+                <t t-if="doc.state == 'posted'">(Approved)</t>
+            </div>
+
+
+            <!-- Body info (reverted): keep data, remove only borders/box lines -->
+            <div style="width:100%; font-size:12px; margin-top:8px;">
+
+                <!-- LEFT SIDE -->
+                <div style="width:60%; float:left;">
+
+                    <div>
+                        <strong>Service Invoice No</strong>
+                        :
+                        <span t-field="doc.name"/>
+                    </div>
+                    <div>
+                        <strong>Sales Date</strong>
+                        :
+                        <span t-field="doc.invoice_date"/>
+                    </div>
+                    <div>
+                        <strong>Due Date</strong>
+                        :
+                        <span t-field="doc.invoice_date_due"/>
+                    </div>
+
+                    <div>
+                        <strong>Ref No</strong>
+                        :
+                        <t t-if="doc.payment_reference">
+                            <span t-field="doc.payment_reference"/>
+                        </t>
+                        <t t-elif="doc.ref">
+                            <span t-field="doc.ref"/>
+                        </t>
+                        <t t-elif="doc.so_number">
+                            <span t-field="doc.so_number"/>
+                        </t>
+                    </div>
+
+                    <div>
+                        <strong>Customer Name</strong>
+                        :
+                        <span t-field="doc.partner_id"/>
+                    </div>
+
+                    <div>
+                        <strong>Address</strong>
+                        :
+                        <span t-esc="doc.partner_id.contact_address or ''"/>
+                    </div>
+
+                    <div t-if="is_service">
+                        <strong>Service Item</strong>
+                        :
+                        <t t-if="doc.service_item">
+                            <span t-field="doc.service_item"/>
+                        </t>
+                    </div>
+
+                    <div>
+                        <strong>Remarks</strong>
+                        :
+                        <t t-if="doc.remarks">
+                            <span style="display: inline-block; max-width: 85%; vertical-align: top; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word;" t-esc="doc.remarks"/>
+                        </t>
+<!--                        <t t-elif="doc.narration">-->
+<!--                            <span style="display: inline-block; max-width: 85%; vertical-align: top; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word;" t-esc="doc.narration"/>-->
+<!--                        </t>-->
+<!--                        <t t-elif="doc.invoice_origin">-->
+<!--                            <span style="display: inline-block; max-width: 85%; vertical-align: top; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word;" t-field="doc.invoice_origin"/>-->
+<!--                        </t>-->
+                    </div>
+
+                </div>
+
+
+                <!-- RIGHT SIDE -->
+                <div style="width:40%; float:right;">
+
+                    <div>
+                        <strong>Sales Person</strong>
+                        :
+                        <span t-field="doc.user_id"/>
+                    </div>
+
+                    <div t-if="is_service">
+                        <strong>Service order no</strong>
+                        :
+                        <t t-if="doc.so_number">
+                            <span t-field="doc.so_number"/>
+                        </t>
+                    </div>
+                    <div t-else="">
+                        <!-- Sales invoice: chalan = outgoing delivery picking name(s) from linked sale order(s) -->
+                        <t t-set="chalan_sale_orders" t-value="doc.invoice_line_ids.sale_line_ids.order_id"/>
+                        <t t-if="not chalan_sale_orders and doc.invoice_origin">
+                            <t t-set="chalan_sale_orders" t-value="doc.env['sale.order'].search([('name', '=', doc.invoice_origin.strip())])"/>
+                        </t>
+                        <t t-set="chalan_pickings" t-value="chalan_sale_orders.picking_ids.filtered_domain([('picking_type_id.code', '=', 'outgoing'), ('state', '!=', 'cancel')]).sorted('id')"/>
+                        <t t-set="chalan_names_text" t-value="', '.join(chalan_pickings.mapped('name'))"/>
+                        <strong>Chalan No</strong>
+                        :
+                        <t t-if="chalan_names_text">
+                            <span t-esc="chalan_names_text"/>
+                        </t>
+                    </div>
+
+                    <div>
+                        <strong>Currency</strong>
+                        :
+                        <span t-esc="doc.currency_id.name if doc.currency_id else ''"/>
+                    </div>
+
+                    <div>
+                        <strong>Offering Currency</strong>
+                        :
+                        <span t-esc="doc.currency_id.name if doc.currency_id else ''"/>
+                    </div>
+
+                    <div>
+                        <strong>Offering Currency Rate</strong>
+                        :
+                        <t t-if="doc.today_usd_rate">
+                            <span t-esc="doc.today_usd_rate"/>
+                        </t>
+                        <t t-else="">1.00</t>
+                    </div>
+
+                    <div>
+                        <strong>Branch Name</strong>
+                        :
+                        <span t-field="doc.branch_id"/>
+                    </div>
+
+                </div>
+
+                <div style="clear:both;"></div>
+
+            </div>
+
+
+            <!-- Items table (robust lines).
+                 1) Try invoice_line_ids.
+                 2) If empty, fallback to line_ids that are not excluded from invoice tab. -->
+
+            <!-- Items table (Invoice Lines tab first; fallback to invoice-tab move lines) -->
+            <t t-set="inv_lines" t-value="doc.invoice_line_ids"/>
+            <t t-set="total_item_qty" t-value="sum(l.quantity for l in inv_lines) if inv_lines else 0.0"/>
+
+            <!--            <table class="inv1000fix_items" style="margin-top: 10px; font-size: 12px;">-->
+            <table style="width:100%; margin-top: 10px;  border-collapse: collapse; font-size: 12px;">
+                <thead>
+                    <tr>
+                        <th style="width:5%; text-align:center;">SL</th>
+                        <th style="width:45%; text-align:left; padding-left: .5em;">Item Name</th>
+                        <th style="width:10%; text-align:right; padding-right: .5em;">Item Qty</th>
+                        <th style="width:10%; text-align:right; padding-right: .5em;">Unit Price</th>
+                        <th style="width:10%; text-align:right; padding-right: .5em;">Amount</th>
+<!--                        <th style="width:10%; text-align:right;">Total</th>-->
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-if="inv_lines">
+                        <t t-foreach="inv_lines" t-as="l">
+                            <t>
+                                <tr>
+                                    <td style="text-align:center;">
+                                        <t t-esc="l_index + 1"/>
+                                    </td>
+                                    <td style="width:45%; text-align:left; padding-left: .5em;">
+                                        <t t-if="l.product_id">
+                                            <span t-field="l.product_id"/>
+                                            <t t-if="l.name and l.name != l.product_id.display_name">
+                                                <span>-</span>
+                                                <span t-field="l.name"/>
+                                            </t>
+                                        </t>
+                                        <t t-else="">
+                                            <span t-field="l.name"/>
+                                        </t>
+                                    </td>
+                                    <td style="text-align:right; padding-right: .5em;">
+                                        <span t-field="l.quantity"/>
+                                    </td>
+                                    <td style="text-align:right; padding-right: .5em;">
+                                        <span t-field="l.price_unit" t-options='{"widget": "float", "precision": 2}'/>
+                                    </td>
+                                    <td style="text-align:right; padding-right: .5em;">
+                                        <span t-field="l.price_subtotal"
+                                              t-options='{"widget": "float", "precision": 2}'/>
+                                    </td>
+<!--                                    <td style="text-align:right;">-->
+<!--                                        <t t-if="l.price_total">-->
+<!--                                            <span t-field="l.price_total"-->
+<!--                                                  t-options='{"widget": "float", "precision": 2}'/>-->
+<!--                                        </t>-->
+<!--                                        <t t-else="">-->
+<!--                                            <span t-field="l.price_subtotal"-->
+<!--                                                  t-options='{"widget": "float", "precision": 2}'/>-->
+<!--                                        </t>-->
+<!--                                    </td>-->
+                                </tr>
+                            </t>
+                        </t>
+                    </t>
+                    <t t-else="">
+                        <tr>
+                            <td colspan="6" style="text-align:center; padding:10px;">
+                                No items found for this invoice.
+                            </td>
+                        </tr>
+                    </t>
+                </tbody>
+            </table>
+
+            <t t-set="paid_amount" t-value="doc.amount_total - doc.amount_residual"/>
+            <div style="width:100%; margin-top:6px; font-size:12px;">
+
+                <!-- LEFT SIDE -->
+                <div style="width:75%; float:left; text-align:right; padding-right:10px;">
+                    <span style="font-weight: bold;">Total Item:</span>
+                    <span t-esc="total_item_qty"/>
+                </div>
+<!--                <div style="width:50%; float:left; text-align:right; padding-right:10px;">-->
+<!--                    <strong>Total Item:</strong>-->
+<!--                    <span t-esc="total_item_qty"/>-->
+<!--                </div>-->
+
+                <!-- RIGHT SIDE -->
+
+
+                <div style="width:25%; float:right; text-align:right;">
+
+    <!-- If VAT exists -->
+    <t t-if="doc.amount_tax and doc.amount_tax > 0">
+
+        <div style="padding-right: .5em">
+            <span style="font-weight: bold;">Subtotal Amount:</span>
+            <span t-field="doc.amount_untaxed"
+                  t-options='{"widget": "float", "precision": 2}'/>
+        </div>
+
+        <div style="padding-right: .5em">
+            <span style="font-weight: bold;">VAT Amount:</span>
+            <span t-field="doc.amount_tax"
+                  t-options='{"widget": "float", "precision": 2}'/>
+        </div>
+
+<!--        <div>-->
+<!--            <span style="font-weight: bold;">Total Amount:</span>-->
+<!--            <span t-field="doc.amount_total"-->
+<!--                  t-options='{"widget": "float", "precision": 2}'/>-->
+<!--        </div>-->
+
+    </t>
+
+    <!-- If no VAT -->
+    <t t-else="">
+        <div style="padding-right: .5em">
+            <span style="font-weight: bold;">Total Amount:</span>
+            <span t-field="doc.amount_untaxed"
+                  t-options='{"widget": "float", "precision": 2}'/>
+        </div>
+    </t>
+
+</div>
+<!--                <div style="width:25%; float:right; text-align:right;">-->
+
+<!--    &lt;!&ndash; Show only if VAT exists &ndash;&gt;-->
+<!--    <t t-if="doc.amount_tax and doc.amount_tax &gt; 0">-->
+<!--        <div>-->
+<!--            <span style="font-weight: bold;">Subtotal Amount:</span>-->
+<!--            <span t-field="doc.amount_untaxed"-->
+<!--                  t-options='{"widget": "float", "precision": 2}'/>-->
+<!--        </div>-->
+<!--        <div>-->
+<!--            <span style="font-weight: bold;">VAT Amount:</span>-->
+<!--            <span t-field="doc.amount_tax"-->
+<!--                  t-options='{"widget": "float", "precision": 2}'/>-->
+<!--        </div>-->
+<!--    </t>-->
+
+<!--    &lt;!&ndash; Always visible &ndash;&gt;-->
+<!--                   <div>-->
+<!--            <span style="font-weight: bold;">Total Amount:</span>-->
+<!--            <span t-field="doc.amount_untaxed"-->
+<!--                  t-options='{"widget": "float", "precision": 2}'/>-->
+<!--        </div>-->
+<!--&lt;!&ndash;    <div>&ndash;&gt;-->
+<!--&lt;!&ndash;        <span style="font-weight: bold;">Total Amount:</span>&ndash;&gt;-->
+<!--&lt;!&ndash;        <span t-field="doc.amount_total"&ndash;&gt;-->
+<!--&lt;!&ndash;              t-options='{"widget": "float", "precision": 2}'/>&ndash;&gt;-->
+<!--&lt;!&ndash;    </div>&ndash;&gt;-->
+
+<!--</div>-->
+<!--                <div style="width:50%; float:right; text-align:right;">-->
+<!--                    <div>-->
+<!--                        <span style="font-weight: bold;">Subtotal Amount:</span>-->
+<!--                        <span t-field="doc.amount_untaxed" t-options='{"widget": "float", "precision": 2}'/>-->
+<!--                    </div>-->
+<!--                    <div>-->
+<!--                        <span style="font-weight: bold;">VAT Amount:</span>-->
+<!--                        <span t-field="doc.amount_tax" t-options='{"widget": "float", "precision": 2}'/>-->
+<!--                    </div>-->
+<!--                    <div>-->
+<!--                        <span style="font-weight: bold;">Total Amount:</span>-->
+<!--                        <span t-field="doc.amount_total" t-options='{"widget": "float", "precision": 2}'/>-->
+<!--                    </div>-->
+<!--                </div>-->
+
+
+
+                <!-- RIGHT SIDE -->
+
+<!--                <div style="width:50%; float:right; text-align:right;">-->
+<!--                    <div>-->
+<!--                        <strong>Invoice Total:</strong>-->
+<!--                        <span t-field="doc.amount_total" t-options='{"widget": "float", "precision": 2}'/>-->
+<!--                    </div>-->
+<!--                    &lt;!&ndash;                <div><strong>Paid Amount:</strong>&ndash;&gt;-->
+<!--                    &lt;!&ndash;                    <span t-esc="paid_amount" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>&ndash;&gt;-->
+<!--                    &lt;!&ndash;                </div>&ndash;&gt;-->
+<!--                </div>-->
+
+                <div style="clear:both;"></div>
+            </div>
+
+
+            <div style="text-align:right; font-size: 12px; margin-top: 6px;">====================</div>
+
+            <div style="width:100%; font-size:12px; margin-top:2px;">
+
+                <!-- LEFT SIDE -->
+                <div style="width:60%; float:left; text-align:left;">
+                    <strong>In Word :</strong>
+                    <t t-if="doc.currency_id">
+<!--                        <span t-esc="doc.currency_id.amount_to_text(doc.amount_total)"/>-->
+                         <span t-esc="doc.currency_id.amount_to_text(doc.amount_total).replace('And', '')"/>
+                    </t>
+                    <span>only</span>
+                </div>
+
+                <!-- RIGHT SIDE -->
+                <div style="width:40%; float:right; text-align:right; margin-top:6px; padding-right: .5em">
+                    <strong>Grand Total:</strong>
+                    <span style="display:inline-block; min-width:120px; border-bottom:2px solid #000; text-align:right;">
+                        <span t-field="doc.amount_total" t-options='{"widget": "float", "precision": 2}'/>
+                    </span>
+                </div>
+
+                <div style="clear:both;"></div>
+            </div>
+        </div>
+    </template>
+
+    <!-- ========= Shared document body with USD amount ========= -->
+    <template id="invoice_1000fix_document_body_with_usd_amount">
+        <t t-set="is_service" t-value="doc.service_invoice_flag"/>
+
+        <div class="page" style="font-size: 18px;">
+            <div style="text-align:center; margin-top: 6px;">
+                <div style="font-weight:700; font-size: 18px; text-decoration: underline;">
+                    <t t-if="is_service">Service Invoice</t>
+                    <t t-else="">Sales Invoice</t>
+                </div>
+            </div>
+
+            <div style="text-align:center;font-size: 14px;text-decoration: underline;">
+                <strong>TFSL/SI/RT-006</strong>
+            </div>
+
+            <div style="text-align:center; font-size: 12px; margin-top: 2px;">
+                <t t-if="doc.state == 'posted'">(Approved)</t>
+            </div>
+
+
+            <!-- Body info (reverted): keep data, remove only borders/box lines -->
+            <div style="width:100%; font-size:12px; margin-top:8px;">
+
+                <!-- LEFT SIDE -->
+                <div style="width:60%; float:left;">
+
+                    <div>
+                        <strong>Service Invoice No</strong>
+                        :
+                        <span t-field="doc.name"/>
+                    </div>
+                    <div>
+                        <strong>Sales Date</strong>
+                        :
+                        <span t-field="doc.invoice_date"/>
+                    </div>
+                    <div>
+                        <strong>Due Date</strong>
+                        :
+                        <span t-field="doc.invoice_date_due"/>
+                    </div>
+
+                    <div>
+                        <strong>Ref No</strong>
+                        :
+                        <t t-if="doc.payment_reference">
+                            <span t-field="doc.payment_reference"/>
+                        </t>
+                        <t t-elif="doc.ref">
+                            <span t-field="doc.ref"/>
+                        </t>
+                        <t t-elif="doc.so_number">
+                            <span t-field="doc.so_number"/>
+                        </t>
+                    </div>
+
+                    <div>
+                        <strong>Customer Name</strong>
+                        :
+                        <span t-field="doc.partner_id"/>
+                    </div>
+
+                    <div>
+                        <strong>Address</strong>
+                        :
+                        <span t-esc="doc.partner_id.contact_address or ''"/>
+                    </div>
+
+                    <div t-if="is_service">
+                        <strong>Service Item</strong>
+                        :
+                        <t t-if="doc.service_item">
+                            <span t-field="doc.service_item"/>
+                        </t>
+                    </div>
+
+                    <div>
+                        <strong>Remarks</strong>
+                        :
+                        <t t-if="doc.remarks">
+                            <span style="display: inline-block; max-width: 85%; vertical-align: top; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word;" t-esc="doc.remarks"/>
+                        </t>
+<!--                        <t t-elif="doc.narration">-->
+<!--                            <span style="display: inline-block; max-width: 85%; vertical-align: top; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word;" t-esc="doc.narration"/>-->
+<!--                        </t>-->
+<!--                        <t t-elif="doc.invoice_origin">-->
+<!--                            <span style="display: inline-block; max-width: 85%; vertical-align: top; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word;" t-field="doc.invoice_origin"/>-->
+<!--                        </t>-->
+                    </div>
+
+                </div>
+
+
+                <!-- RIGHT SIDE -->
+                <div style="width:40%; float:right;">
+
+                    <div>
+                        <strong>Sales Person</strong>
+                        :
+                        <span t-field="doc.user_id"/>
+                    </div>
+
+                    <div t-if="is_service">
+                        <strong>Service order no</strong>
+                        :
+                        <t t-if="doc.so_number">
+                            <span t-field="doc.so_number"/>
+                        </t>
+                    </div>
+                    <div t-else="">
+                        <!-- Sales invoice: chalan = outgoing delivery picking name(s) from linked sale order(s) -->
+                        <t t-set="chalan_sale_orders" t-value="doc.invoice_line_ids.sale_line_ids.order_id"/>
+                        <t t-if="not chalan_sale_orders and doc.invoice_origin">
+                            <t t-set="chalan_sale_orders" t-value="doc.env['sale.order'].search([('name', '=', doc.invoice_origin.strip())])"/>
+                        </t>
+                        <t t-set="chalan_pickings" t-value="chalan_sale_orders.picking_ids.filtered_domain([('picking_type_id.code', '=', 'outgoing'), ('state', '!=', 'cancel')]).sorted('id')"/>
+                        <t t-set="chalan_names_text" t-value="', '.join(chalan_pickings.mapped('name'))"/>
+                        <strong>Chalan No</strong>
+                        :
+                        <t t-if="chalan_names_text">
+                            <span t-esc="chalan_names_text"/>
+                        </t>
+                    </div>
+
+                    <div>
+                        <strong>Currency</strong>
+                        :
+                        <span t-esc="doc.currency_id.name if doc.currency_id else ''"/>
+                    </div>
+
+                    <div>
+                        <strong>Offering Currency</strong>
+                        :
+                        <span t-esc="doc.currency_id.name if doc.currency_id else ''"/>
+                    </div>
+
+                    <div>
+                        <strong>Offering Currency Rate</strong>
+                        :
+                        <t t-if="doc.today_usd_rate">
+                            <span t-esc="doc.today_usd_rate"/>
+                        </t>
+                        <t t-else="">1.00</t>
+                    </div>
+
+                    <div>
+                        <strong>Branch Name</strong>
+                        :
+                        <span t-field="doc.branch_id"/>
+                    </div>
+
+                </div>
+
+                <div style="clear:both;"></div>
+
+            </div>
+
+
+            <!-- Items table (robust lines).
+                 1) Try invoice_line_ids.
+                 2) If empty, fallback to line_ids that are not excluded from invoice tab. -->
+
+            <!-- Items table (Invoice Lines tab first; fallback to invoice-tab move lines) -->
+            <t t-set="inv_lines" t-value="doc.invoice_line_ids"/>
+            <t t-set="total_item_qty" t-value="sum(l.quantity for l in inv_lines) if inv_lines else 0.0"/>
+
+            <!--            <table class="inv1000fix_items" style="margin-top: 10px; font-size: 12px;">-->
+            <table style="width:100%; margin-top: 10px;  border-collapse: collapse; font-size: 12px;">
+                <thead>
+                    <tr>
+                        <th style="width:5%; text-align:center;">SL</th>
+                        <th style="width:40%; text-align:left; padding-left: .5em;">Item Name</th>
+                        <th style="width:10%; text-align:right; padding-right: .5em">Item Qty</th>
+                        <th style="width:10%; text-align:right; padding-right: .5em">Unit Price</th>
+                        <th style="width:10%; text-align:right; padding-right: .5em">Amount</th>
+                        <th style="width:10%; text-align:right; padding-right: .5em">USD Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-if="inv_lines">
+                        <t t-foreach="inv_lines" t-as="l">
+                            <t>
+                                <tr>
+                                    <td style="text-align:center;">
+                                        <t t-esc="l_index + 1"/>
+                                    </td>
+                                    <td style="padding-left: .5em;">
+                                        <t t-if="l.product_id">
+                                            <span t-field="l.product_id"/>
+                                            <t t-if="l.name and l.name != l.product_id.display_name">
+                                                <span>-</span>
+                                                <span t-field="l.name"/>
+                                            </t>
+                                        </t>
+                                        <t t-else="">
+                                            <span t-field="l.name"/>
+                                        </t>
+                                    </td>
+                                    <td style="text-align:right; padding-right: .5em;">
+                                        <span t-field="l.quantity"/>
+                                    </td>
+                                    <td style="text-align:right;">
+                                        <span t-field="l.price_unit" t-options='{"widget": "float", "precision": 2}'/>
+                                    </td>
+                                    <td style="text-align:right; padding-right: .5em">
+                                        <span t-field="l.price_subtotal"
+                                              t-options='{"widget": "float", "precision": 2}'/>
+                                    </td>
+                                    <td style="text-align:right; padding-right: .5em">
+                                        <t t-if="doc.today_usd_rate and doc.today_usd_rate > 0">
+                                            <span t-esc="l.price_subtotal / doc.today_usd_rate"
+                                                  t-options='{"widget": "float", "precision": 2}'/>
+                                        </t>
+                                        <t t-else="">
+                                            <span t-esc="l.price_subtotal"
+                                                  t-options='{"widget": "float", "precision": 2}'/>
+                                        </t>
+                                    </td>
+                                </tr>
+                            </t>
+                        </t>
+                    </t>
+                    <t t-else="">
+                        <tr>
+                            <td colspan="6" style="text-align:center; padding:10px;">
+                                No items found for this invoice.
+                            </td>
+                        </tr>
+                    </t>
+                </tbody>
+            </table>
+
+            <t t-set="paid_amount" t-value="doc.amount_total - doc.amount_residual"/>
+            <div style="width:100%; margin-top:6px; font-size:12px;">
+
+                <!-- LEFT SIDE -->
+                <div style="width:75%; float:left; text-align:right; padding-right:10px;">
+                    <span style="font-weight: bold;">Total Item:</span>
+                    <span t-esc="total_item_qty"/>
+                </div>
+<!--                <div style="width:50%; float:left; text-align:right; padding-right:10px;">-->
+<!--                    <strong>Total Item:</strong>-->
+<!--                    <span t-esc="total_item_qty"/>-->
+<!--                </div>-->
+
+                <!-- RIGHT SIDE -->
+
+
+                <div style="width:25%; float:right; text-align:right;">
+
+    <!-- If VAT exists -->
+    <t t-if="doc.amount_tax and doc.amount_tax > 0">
+
+        <div style="padding-right: .5em;">
+            <span style="font-weight: bold;">Subtotal Amount(BDT):</span>
+            <span t-field="doc.amount_untaxed"
+                  t-options='{"widget": "float", "precision": 2}'/>
+        </div>
+
+        <div style="padding-right: .5em;">
+            <span style="font-weight: bold;">VAT Amount(BDT):</span>
+            <span t-field="doc.amount_tax"
+                  t-options='{"widget": "float", "precision": 2}'/>
+        </div>
+
+<!--        <div>-->
+<!--            <span style="font-weight: bold;">Total Amount:</span>-->
+<!--            <span t-field="doc.amount_total"-->
+<!--                  t-options='{"widget": "float", "precision": 2}'/>-->
+<!--        </div>-->
+
+    </t>
+
+    <!-- If no VAT -->
+    <t t-else="">
+        <div style="padding-right: .5em;">
+            <span style="font-weight: bold;">Total Amount(BDT):</span>
+            <span t-field="doc.amount_untaxed"
+                  t-options='{"widget": "float", "precision": 2}'/>
+        </div>
+    </t>
+
+</div>
+<!--                <div style="width:25%; float:right; text-align:right;">-->
+
+<!--    &lt;!&ndash; Show only if VAT exists &ndash;&gt;-->
+<!--    <t t-if="doc.amount_tax and doc.amount_tax &gt; 0">-->
+<!--        <div>-->
+<!--            <span style="font-weight: bold;">Subtotal Amount:</span>-->
+<!--            <span t-field="doc.amount_untaxed"-->
+<!--                  t-options='{"widget": "float", "precision": 2}'/>-->
+<!--        </div>-->
+<!--        <div>-->
+<!--            <span style="font-weight: bold;">VAT Amount:</span>-->
+<!--            <span t-field="doc.amount_tax"-->
+<!--                  t-options='{"widget": "float", "precision": 2}'/>-->
+<!--        </div>-->
+<!--    </t>-->
+
+<!--    &lt;!&ndash; Always visible &ndash;&gt;-->
+<!--                   <div>-->
+<!--            <span style="font-weight: bold;">Total Amount:</span>-->
+<!--            <span t-field="doc.amount_untaxed"-->
+<!--                  t-options='{"widget": "float", "precision": 2}'/>-->
+<!--        </div>-->
+<!--&lt;!&ndash;    <div>&ndash;&gt;-->
+<!--&lt;!&ndash;        <span style="font-weight: bold;">Total Amount:</span>&ndash;&gt;-->
+<!--&lt;!&ndash;        <span t-field="doc.amount_total"&ndash;&gt;-->
+<!--&lt;!&ndash;              t-options='{"widget": "float", "precision": 2}'/>&ndash;&gt;-->
+<!--&lt;!&ndash;    </div>&ndash;&gt;-->
+
+<!--</div>-->
+<!--                <div style="width:50%; float:right; text-align:right;">-->
+<!--                    <div>-->
+<!--                        <span style="font-weight: bold;">Subtotal Amount:</span>-->
+<!--                        <span t-field="doc.amount_untaxed" t-options='{"widget": "float", "precision": 2}'/>-->
+<!--                    </div>-->
+<!--                    <div>-->
+<!--                        <span style="font-weight: bold;">VAT Amount:</span>-->
+<!--                        <span t-field="doc.amount_tax" t-options='{"widget": "float", "precision": 2}'/>-->
+<!--                    </div>-->
+<!--                    <div>-->
+<!--                        <span style="font-weight: bold;">Total Amount:</span>-->
+<!--                        <span t-field="doc.amount_total" t-options='{"widget": "float", "precision": 2}'/>-->
+<!--                    </div>-->
+<!--                </div>-->
+
+
+
+                <!-- RIGHT SIDE -->
+
+<!--                <div style="width:50%; float:right; text-align:right;">-->
+<!--                    <div>-->
+<!--                        <strong>Invoice Total:</strong>-->
+<!--                        <span t-field="doc.amount_total" t-options='{"widget": "float", "precision": 2}'/>-->
+<!--                    </div>-->
+<!--                    &lt;!&ndash;                <div><strong>Paid Amount:</strong>&ndash;&gt;-->
+<!--                    &lt;!&ndash;                    <span t-esc="paid_amount" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>&ndash;&gt;-->
+<!--                    &lt;!&ndash;                </div>&ndash;&gt;-->
+<!--                </div>-->
+
+                <div style="clear:both;"></div>
+            </div>
+
+
+            <div style="text-align:right; font-size: 12px; margin-top: 6px;">====================</div>
+
+            <div style="width:100%; font-size:12px; margin-top:2px;">
+
+                <!-- LEFT SIDE -->
+                <div style="width:60%; float:left; text-align:left;">
+                    <strong>In Word :</strong>
+                    <t t-if="doc.currency_id">
+<!--                        <span t-esc="doc.currency_id.amount_to_text(doc.amount_total)"/>-->
+                         <span t-esc="doc.currency_id.amount_to_text(doc.amount_total).replace('And', '')"/>
+                    </t>
+                    <span>only</span>
+                </div>
+
+                <!-- RIGHT SIDE -->
+                <div style="width:40%; float:right; text-align:right; margin-top:6px; padding-right: .5em;">
+                    <strong>Grand Total(BDT):</strong>
+                    <span style="display:inline-block; min-width:120px; border-bottom:2px solid #000; text-align:right;">
+                        <span t-field="doc.amount_total" t-options='{"widget": "float", "precision": 2}'/>
+                    </span>
+                </div>
+
+                <div style="clear:both;"></div>
+            </div>
+
+            <!-- USD Totals (shown only when today_usd_rate > 0) -->
+            <t t-if="doc.today_usd_rate and doc.today_usd_rate > 1">
+
+                <div style="width:100%; margin-top:6px; font-size:12px;">
+                <div style="width:25%; float:right; text-align:right;">
+
+                <!-- If VAT exists -->
+                <t t-if="doc.amount_tax and doc.amount_tax > 0">
+
+                    <div style="padding-left: .5em;">
+                        <span style="font-weight: bold;">Subtotal Amount(USD):</span>
+                        <span t-esc="doc.amount_untaxed / doc.today_usd_rate"
+                              t-options='{"widget": "float", "precision": 2}'/>
+                    </div>
+
+                    <div style="padding-left: .5em;">
+                        <span style="font-weight: bold;">VAT Amount(USD):</span>
+                        <span t-esc="doc.amount_tax / doc.today_usd_rate"
+                              t-options='{"widget": "float", "precision": 2}'/>
+                    </div>
+
+                </t>
+
+                <!-- If no VAT -->
+                <t t-else="">
+                    <div style="padding-left: .5em;">
+                        <span style="font-weight: bold;">Total Amount(USD):</span>
+                        <span t-esc="doc.amount_untaxed / doc.today_usd_rate"
+                              t-options='{"widget": "float", "precision": 2}'/>
+                    </div>
+                </t>
+
+            </div>
+                <div style="clear:both;"></div>
+            </div>
+                <div style="text-align:right; font-size: 12px; margin-top: 6px;">====================</div>
+
+            <div style="width:100%; font-size:12px; margin-top:2px;">
+
+                <!-- LEFT SIDE -->
+                <div style="width:60%; float:left; text-align:left;">
+                    <strong>In Word :</strong>
+                    <t t-if="doc.currency_id">
+<!--                        <span t-esc="doc.currency_id.amount_to_text(doc.amount_total)"/>-->
+                         <span t-esc="doc.currency_id.amount_to_text(doc.amount_total / doc.today_usd_rate).replace('And', '')"/>
+                    </t>
+                    <span>only</span>
+                </div>
+
+                <!-- RIGHT SIDE -->
+                <div style="width:40%; float:right; text-align:right; margin-top:6px padding-left: .5em;">
+                    <strong>Grand Total(USD):</strong>
+                    <span style="display:inline-block; min-width:120px; border-bottom:2px solid #000; text-align:right;">
+                        <span t-esc="doc.amount_total / doc.today_usd_rate" t-options='{"widget": "float", "precision": 2}'/>
+                    </span>
+                </div>
+
+                <div style="clear:both;"></div>
+            </div>
+            </t>
+
+        </div>
+    </template>
+
+    <!-- ========= Sales Invoice PDF ========= -->
+    <template id="report_sales_invoice_1000fix">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="doc" t-value="doc.with_context(lang=lang)"/>
+                <t t-call="usl_service_erp.invoice_1000fix_layout">
+                    <t t-if="doc.today_usd_rate>1">
+                        <t t-call="usl_service_erp.invoice_1000fix_document_body_with_usd_amount"/>
+                    </t>
+                    <t t-else="">
+                        <t t-call="usl_service_erp.invoice_1000fix_document_body"/>
+                    </t>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- ========= Service Invoice PDF ========= -->
+    <template id="report_service_invoice_1000fix">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="doc" t-value="doc.with_context(lang=lang)"/>
+                <t t-call="usl_service_erp.invoice_1000fix_layout">
+                    <t t-if="doc.today_usd_rate and doc.today_usd_rate > 1">
+                        <t t-call="usl_service_erp.invoice_1000fix_document_body_with_usd_amount"/>
+                    </t>
+                    <t t-else="">
+                        <t t-call="usl_service_erp.invoice_1000fix_document_body"/>
+                    </t>
+
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- ========= Report Actions (two buttons) ========= -->
+    <record id="action_report_sales_invoice_1000fix" model="ir.actions.report">
+        <field name="name">Sales Invoice (1000Fix)</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">usl_service_erp.report_sales_invoice_1000fix</field>
+        <field name="report_file">usl_service_erp.report_sales_invoice_1000fix</field>
+        <field name="binding_model_id" ref="model_account_move"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="paperformat_invoice_1000fix"/>
+        <field name="domain">[('move_type', '=', 'out_invoice'), ('service_invoice_flag', '=', False)]</field>
+        <field name="print_report_name">'Sales Invoice - %s' % (object.name)</field>
+    </record>
+
+    <record id="action_report_service_invoice_1000fix" model="ir.actions.report">
+        <field name="name">Service Invoice (1000Fix)</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">usl_service_erp.report_service_invoice_1000fix</field>
+        <field name="report_file">usl_service_erp.report_service_invoice_1000fix</field>
+        <field name="binding_model_id" ref="model_account_move"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="paperformat_invoice_1000fix"/>
+        <field name="domain">[('move_type', '=', 'out_invoice'), ('service_invoice_flag', '=', True)]</field>
+        <field name="print_report_name">'Service Invoice - %s' % (object.name)</field>
+    </record>
+
+</odoo>
+

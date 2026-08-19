@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="user_create_restriction_form_inherit" model="ir.ui.view">
+        <field name="name">user.create.restriction.form.inherit</field>
+        <field name="model">user.create.restriction</field>
+        <field name="inherit_id" ref="usl_restriction_setup.view_user_creation_restriction_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet//group[2]//group[2]" position="inside">
+                <field name="is_given_partner_category"/>
+            </xpath>
+             <xpath expr="//sheet//group[3]//group[1]" position="after">
+                 <group>
+                     <field name="user_ids" widget="many2many_tags"/>
+                 </group>
+            </xpath>
+<!--            <field name="category_id" position="replace">-->
+<!--                <field name="category_id" widget="many2many_tags"-->
+<!--                       attrs="{'readonly': [('is_create_permission', '=', False)]}"/>-->
+<!--            </field>-->
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_invoice_move_tree" model="ir.ui.view">
+        <field name="name">account.move.inherit</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_invoice_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="so_number"/>
+                <field name="service_invoice_flag" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="inherit_account_move_view_inherit" model="ir.ui.view">
+        <field name="name">account.move.inherit.view</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="invoice_approval_management.account_move_inherit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='show_approve_button']" position="after">
+                <field name="service_invoice_flag" invisible="1"/>
+            </xpath>
+            <xpath expr="/form/header/field[@name='state_without_approval']" position="attributes">
+                <attribute name="invisible">service_invoice_flag == True or show_submitapproval_button == True</attribute>
+            </xpath>
+
+            <xpath expr="//button[@name='action_post'][2]" position="attributes">
+                <attribute name="invisible">state not in ('draft','waiting_for_approval') or show_submitapproval_button == True</attribute>
+<!--                or service_invoice_flag == True-->
+            </xpath>
+        </field>
+    </record>
+
+
+    <record id="view_invoice_move_form" model="ir.ui.view">
+        <field name="name">account.move.inherit</field>
+        <field name="model">account.move</field>
+        <field name="priority" eval="10"/>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+
+<!--            <xpath expr="/form/header/field[@name='state']" position="replace">-->
+<!--                <field name="state" widget="statusbar" attrs="{'invisible':[True]}"/>-->
+
+<!--                <field name="service_state" widget="statusbar"-->
+<!--                       statusbar_visible="draft,submitted_for_approval,posted"-->
+<!--                       attrs="{'invisible':[True]}"/>-->
+<!--            </xpath>-->
+
+            <xpath expr="//header//button[@name='button_cancel'][2]" position="attributes">
+                <attribute name="invisible">service_invoice_flag == True</attribute>
+            </xpath>
+
+
+            <xpath expr="//header" position="inside">
+
+                <button name="action_submit_for_approval" string="Submit For Approval" type="object"
+                        class="oe_highlight"
+                        invisible="1"/>
+
+                <button name="action_post" string="Approve" type="object"
+                        class='oe_highlight'
+                        invisible="iv1_approve == False or is_process_state == False"/>
+                <button name="action_cancel" string="Cancel" type="object"
+                        invisible="1"/>
+
+                <!--                <button name="action_sens_sms" string="Send SMS" type="object"-->
+                <!--                        class='oe_highlight'/>-->
+
+                <!--                <button name="action_sens_email" string="Send Email" type="object"-->
+                <!--                        class='oe_highlight'/>-->
+            </xpath>
+
+
+            <!--            <xpath expr="//button[@name='action_post']" position="before">-->
+            <!--                <button name="action_submit_for_approval"-->
+            <!--                        string="Submit For Approval" type="object" class="oe_highlight"-->
+            <!--                        service_states="draft"-->
+            <!--                        data-hotkey="r"/>-->
+            <!--                &lt;!&ndash;                <button name="action_approved"&ndash;&gt;-->
+            <!--                &lt;!&ndash;                        string="Approve" type="object" class="oe_highlight"&ndash;&gt;-->
+            <!--                &lt;!&ndash;                        service_states="submitted_for_approval"&ndash;&gt;-->
+            <!--                &lt;!&ndash;                        data-hotkey="a"/>&ndash;&gt;-->
+
+            <!--                -->
+            <!--                <button name="action_approved"-->
+            <!--                        string="Approve" type="object" class="oe_highlight" groups="base.group_user"-->
+            <!--                        attrs="{'invisible': ['|','|','|',('iv1_approve', '=', False), ('service_state','=','draft'), ('service_state','=','approved'), ('service_state','=','posted')]}"/>-->
+
+            <!--                <button name="action_post"-->
+            <!--                        string="Confirm" type="object" class="oe_highlight"-->
+            <!--                        service_states="approved"-->
+            <!--                        data-hotkey="a"/>-->
+            <!--            </xpath>-->
+            <xpath expr="//div[hasclass('o_td_label')]" position="before">
+                <field name="so_number" invisible="service_invoice_flag == False"/>
+                <field name="service_invoice_flag" invisible="1"/>
+                <field name="iv1_approve" invisible="1"/>
+                <field name="is_process_state" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='invoice_date']" position="after">
+                <field name="service_item" invisible="service_invoice_flag == False"/>
+                <label string="Discount" for="discount_with_range" groups="product.group_discount_per_so_line" invisible="service_invoice_flag == False"/>
+                <div class="row" groups="product.group_discount_per_so_line" invisible="service_invoice_flag == False" readonly="state != 'draft'">
+                    <div class="col-6">
+                        <field name="discount_with_range" nolabel="1" style="width:120px;height:auto;" readonly="state != 'draft'"/>
+                        <span>৳</span>
+                    </div>
+                    <div class="col-6">
+                        <field name="discount_with_percentage" nolabel="1" style="width:120px;height:auto;" readonly="state != 'draft'"/>
+                        <span>%%</span>
+                    </div>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="order_date" invisible="service_invoice_flag == False"/>
+                <field name="service_type" invisible="service_invoice_flag == False"/>
+            </xpath>
+            <xpath expr="//field[@name='invoice_date']" position="after">
+                <field name="communication_media" invisible="service_invoice_flag == False"/>
+                <field name="repair_status" invisible="service_invoice_flag == False"/>
+                 <field name="today_usd_rate" readonly="1"/>
+            </xpath>
+            <xpath expr="//field[@name='payment_reference']" position="after">
+                <!--                <field name="remarks" attrs="{'invisible':[('service_invoice_flag','=',False)]}"/>-->
+                <field name="ing_id" invisible="1"/>
+            </xpath>
+            <field name="payment_reference" invisible="service_invoice_flag == True"/>
+            <xpath expr="//form" position="attributes">
+                <attribute name="create">false</attribute>
+            </xpath>
+
+            <xpath expr="//group[@id='header_left_group']/label[@for='partner_id'][1]"
+                   position="attributes"><attribute name="string">Customer</attribute>
+            </xpath>
+
+            <!--            <xpath expr="//field[@name='partner_id']" position="attributes">-->
+            <!--                <attribute name="string">Customer</attribute>-->
+            <!--            </xpath>-->
+        </field>
+    </record>
+
+    <record id="action_so_move_out_invoice" model="ir.actions.act_window">
+        <field name="name">Service Invoices</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'default_service_invoice_flag':True, 'default_move_type': 'out_invoice'}</field>
+        <field name="domain">[('so_number', '!=',False),('name','!=','/')]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new Service Invoice
+            </p>
+        </field>
+    </record>
+
+    <record id="account.action_move_out_invoice_type" model="ir.actions.act_window">
+        <field name="name">Invoices</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="account.view_move_tree"/>
+        <field name="domain">[('move_type', '=', 'out_invoice'), ('service_invoice_flag', '=', False), ('so_number', '=', False)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create New invoice entry
+            </p>
+            <p>
+                A invoice entry consists of several invoice items, each of
+                which is either a debit or a credit transaction.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="service_invoice" name="Service Invoices" action="action_so_move_out_invoice"
+              parent="account.menu_finance_receivables"
+              sequence="2"/>
+</odoo>

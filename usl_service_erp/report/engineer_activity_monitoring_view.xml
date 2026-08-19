@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="view_engineer_activity_monitoring_form" model="ir.ui.view">
+        <field name="name">Engineer Activity Monitoring</field>
+        <field name="model">engineer.activity.monitoring</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Engineer Activity Monitoring">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="from_date"/>
+                            <field name="to_date"/>
+                            <field name="branch_id"/>
+                            <field name="project"/>
+                        </group>
+                        <group>
+                            <field name="warranty_status"/>
+                            <field name="status"/>
+                            <field name="item"/>
+                            <field name="engineer"/>
+
+                        </group>
+                    </group>
+                    <group>
+                        <notebook>
+                            <page string="Service Order Invoice Monitoring">
+                                <field name="engineer_activity_monitor_ids" readonly="True"
+                                       style="width:1050px; overflow-x: scroll;">
+                                    <list editable="bottom" class="custom_class">
+
+                                        <field name="so_order_no"/>
+                                        <field name="product_id"/>
+                                        <field name="service_department_id"/>
+                                        <field name="so_order_date"/>
+                                        <field name="assigned_by"/>
+                                        <field name="engineer_id"/>
+                                        <field name="assigned_date"/>
+                                        <field name="status"/>
+                                        <field name="delivery_date"/>
+                                        <field name="warranty_status"/>
+                                        <field name="branch"/>
+
+
+                                    </list>
+
+                                </field>
+                            </page>
+                        </notebook>
+
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_engineer_activity_monitoring" model="ir.actions.act_window">
+        <field name="name">Engineer Activity Monitoring</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">engineer.activity.monitoring</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_engineer_activity_monitoring_form"/>
+        <field name="target">current</field>
+    </record>
+<!--    <menuitem id="action_engineer_activity_monitoring_data_menu"-->
+<!--              name="Engineer Activity Monitoring"-->
+<!--              parent="monitoring_report_main_menu"-->
+<!--              action="action_engineer_activity_monitoring"-->
+<!--              sequence="60"/>-->
+</odoo>

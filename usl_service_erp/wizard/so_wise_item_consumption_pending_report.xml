@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<odoo>
+
+    <record id="so_item_consumption_pending_report_form" model="ir.ui.view">
+        <field name="name">SO Wise Item Consumption pending Report Form</field>
+        <field name="model">so.consumption.pending.report</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="service_order_id" widget="many2many_tags" options="{'no_create': True, 'no_open': True, 'no_create_edit': True}"/>
+                    </group>
+                    <group>
+                        <field name="date_to"/>
+                        <field name="company_id" options="{'no_create': True, 'no_open': True, 'no_create_edit': True}"/>
+                    </group>
+                </group>
+
+                <footer>
+                    <button name="action_print_excel_report" type="object" string="Print Excel" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_so_item_consumption_pending_report" model="ir.actions.act_window">
+        <field name="name">SO Wise Item Consumption pending Report</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">so.consumption.pending.report</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="so_item_consumption_pending_report_form"/>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_so_item_consumption_pending_report"
+              name="SO Wise Item Consumption pending Report"
+              parent="menu_monitoring_report_root"
+              action="action_so_item_consumption_pending_report"
+              sequence="101"/>
+
+</odoo>

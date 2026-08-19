@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_so_reopen_wizard_form" model="ir.ui.view">
+            <field name="name">reopen.so.wizard.form</field>
+            <field name="model">reopen.so.wizard</field>
+            <field name="arch" type="xml">
+                <form>
+
+
+                    <div class="row">
+                        <div class="col-6">
+                            <label for="reason" string="Reopen Reason" />
+                            <field name="reason" nolabel="1" required="1"/>
+                        </div>
+                        <div class="col-6">
+                            <label for="roleback_repair_status" string="Rollback Repair Status" />
+                            <field name="roleback_repair_status" nolabel="1"/>
+                        </div>
+                    </div>
+                    <field name="service_order_id" invisible="1"/>
+                    <field name="visible_invoice" invisible="1"/>
+                    <div invisible="visible_invoice == True">
+                        <label for="is_cancel_invoice"/><span><field name="is_cancel_invoice" nolabel="1" widget="boolean_toggle"/></span>
+                    </div>
+
+
+                    <footer>
+                        <button name="action_confirm_reopen" string="Yes" class="btn btn-primary" type="object"/>
+                        <button string="No" class="btn btn-danger" special="cancel" data-hotkey="z"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+    </data>
+</odoo>

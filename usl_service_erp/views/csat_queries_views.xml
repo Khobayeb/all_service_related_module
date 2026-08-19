@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="csat_queries_tree" model="ir.ui.view">
+        <field name="name">csat.queries.list</field>
+        <field name="model">csat.queries</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="query"/>
+                <field name="department_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="csat_queries_form" model="ir.ui.view">
+        <field name="name">csat.queries.form</field>
+        <field name="model">csat.queries</field>
+        <field name="arch" type="xml">
+            <form duplicate="0">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="query" required="1" placeholder="Add your Query..." style="width:200%;"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="department_ids" required="1" widget="many2many_tags"/>
+                        </group>
+                        <group>
+                        </group>
+                    </group>
+                </sheet>
+               <chatter/>
+<!--                <div class="oe_chatter">-->
+<!--                    <field name="message_follower_ids" widget="mail_followers"/>-->
+<!--                    <field name="activity_ids" widget="mail_activity"/>-->
+<!--                    <field name="message_ids" widget="mail_thread"/>-->
+<!--                </div>-->
+            </form>
+        </field>
+    </record>
+
+    <record id="action_csat_queries" model="ir.actions.act_window">
+        <field name="name">CSAT Queries</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">csat.queries</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{}</field>
+    </record>
+
+    <menuitem
+            id="menu_csat_queries"
+            name="CSAT Queries"
+            action="action_csat_queries"
+            parent="configuration_main_menu"
+    />
+</odoo>

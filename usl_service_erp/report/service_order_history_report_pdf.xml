@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_service_order_history_pdf" model="ir.actions.report">
+        <field name="name">Service Order History Report</field>
+        <field name="model">field.service</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">usl_service_erp.report_service_order_history_pdf</field>
+        <field name="report_file">usl_service_erp.report_service_order_history_pdf</field>
+        <field name="paperformat_id" ref="usl_service_erp.paperformat_report_details"/>
+        <field name="print_report_name">'Service Order History - %s' % (object.order_no)</field>
+    </record>
+
+    <template id="report_service_order_history_pdf">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-set="doc" t-value="doc.with_context(lang=lang)"/>
+                    <div class="page" style="font-size: 12px;">
+                        <t t-call="usl_service_erp.weblearns_layout"/>
+
+                        <style>
+                            .soh-box { border: 1px solid #000; padding: 8px; margin: 8px 0; }
+                            .soh-title { font-weight: 700; border-bottom: 1px solid #000; padding-bottom: 4px; margin-bottom: 6px; }
+                            .soh-kv td { padding: 2px 6px; vertical-align: top; }
+                            .soh-kv td.lbl { width: 22%; font-weight: 600; }
+                            .soh-table { width: 100%; border-collapse: collapse; }
+                            .soh-table th, .soh-table td { border: 1px solid #000; padding: 4px 6px; }
+                            .soh-muted { color: #666; }
+                        </style>
+
+                        <div class="text-center" style="margin: 6px 0 10px;">
+                            <h3 style="margin: 0;">Service Order History Report</h3>
+                        </div>
+
+                        <!-- SO Details -->
+                        <div class="soh-box">
+                            <div class="soh-title">SO Details</div>
+                            <table class="soh-kv" style="width: 100%;">
+                                <tr>
+                                    <td class="lbl">Order No</td><td><span t-field="doc.order_no"/></td>
+                                    <td class="lbl">Branch</td><td><span t-field="doc.branch_name"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="lbl">IMEI/Serial</td><td><span t-field="doc.imei_no"/></td>
+                                    <td class="lbl">Product</td><td><span t-field="doc.product_id"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="lbl">Customer</td><td><span t-field="doc.customer_id"/></td>
+                                    <td class="lbl">Dealer/Retail</td><td><span t-field="doc.retail"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="lbl">Service Type</td><td><span t-field="doc.service_type"/></td>
+                                    <td class="lbl">Communication</td><td><span t-field="doc.communication_media"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="lbl">Order Date</td><td><span t-field="doc.order_date"/></td>
+                                    <td class="lbl">POP Date</td><td><span t-field="doc.p_date"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="lbl">Warranty Status</td><td><span t-field="doc.warranty_status"/></td>
+                                    <td class="lbl">Invoice No</td><td><span t-field="doc.invoice"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="lbl">Department</td><td><span t-field="doc.departments"/></td>
+                                    <td class="lbl">Repair Status</td><td><span t-field="doc.repair_status1"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="lbl">Receive Date</td><td><span t-field="doc.product_receive_date"/></td>
+                                    <td class="lbl">Delivery Date</td><td><span t-field="doc.delivery_date"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="lbl">Possible Delivery</td><td><span t-field="doc.p_delivery_date"/></td>
+                                    <td class="lbl">Box No</td><td><span t-esc="doc.box_no or ''"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="lbl">Remark</td>
+                                    <td colspan="3" style="white-space: pre-wrap;">
+                                        <span t-field="doc.remark"/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- Problem Details -->
+                        <div class="soh-box">
+                            <div class="soh-title">Problem Details</div>
+                            <table class="soh-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 6%;">SLN</th>
+                                        <th>Symptoms</th>
+                                        <th>Reason</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-if="doc.symptoms_lines_ids">
+                                        <tr t-foreach="doc.symptoms_lines_ids" t-as="pl">
+                                            <td class="text-center"><span t-esc="pl.sl_no or ''"/></td>
+                                            <td><span t-field="pl.symptoms"/></td>
+                                            <td><span t-field="pl.reason"/></td>
+                                        </tr>
+                                    </t>
+                                    <t t-else="">
+                                        <tr><td colspan="3" class="text-center soh-muted">No problem details found.</td></tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Transfer Details -->
+                        <t t-set="pickings"
+                           t-value="doc.env['stock.picking'].sudo().search(['|', ('service_ids', 'in', [doc.id]), ('service_order_id', '=', doc.id)], order='scheduled_date asc, id asc')"/>
+                        <div class="soh-box">
+                            <div class="soh-title">Transfer Details</div>
+                            <table class="soh-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 12%;">Transfer</th>
+                                        <th style="width: 12%;">Type</th>
+                                        <th style="width: 12%;">State</th>
+                                        <th>From Branch</th>
+                                        <th>To Branch</th>
+                                        <th style="width: 18%;">Scheduled Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-if="pickings">
+                                        <tr t-foreach="pickings" t-as="p">
+                                            <td><span t-field="p.name"/></td>
+                                            <td><span t-esc="p.picking_type_code or ''"/></td>
+                                            <td><span t-field="p.state"/></td>
+                                            <td><span t-esc="p._fields.get('branch_id') and (p.branch_id.display_name or '') or ''"/></td>
+                                            <td><span t-esc="p._fields.get('transfer_to_branch') and (p.transfer_to_branch.display_name or '') or ''"/></td>
+                                            <td><span t-field="p.scheduled_date"/></td>
+                                        </tr>
+                                    </t>
+                                    <t t-else="">
+                                        <tr><td colspan="6" class="text-center soh-muted">No transfer details found.</td></tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Engineer Assign Details -->
+                        <t t-set="assign_details"
+                           t-value="doc.env['assign.engineer.details'].sudo().search([('order_id', '=', doc.id)], order='id asc')"/>
+                        <div class="soh-box">
+                            <div class="soh-title">Engineer Assign Details</div>
+                            <table class="soh-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 12%;">Assign No</th>
+                                        <th style="width: 18%;">Assign Date</th>
+                                        <th>Symptom</th>
+                                        <th>Engineer</th>
+                                        <th style="width: 16%;">Assign For</th>
+                                        <th style="width: 16%;">Status</th>
+                                        <th>Remark</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-if="assign_details">
+                                        <t t-foreach="assign_details" t-as="ad">
+                                            <tr t-foreach="ad.assign_engineer_lines_ids" t-as="al">
+                                                <td><span t-field="ad.assign_no"/></td>
+                                                <td><span t-field="al.assign_date"/></td>
+                                                <td><span t-field="al.symptom_id"/></td>
+                                                <td><span t-field="al.engineer_name"/></td>
+                                                <td><span t-esc="al.assign_for or ''"/></td>
+                                                <td><span t-field="al.assign_status2"/></td>
+                                                <td><span t-esc="al.remarks or ''"/></td>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                    <t t-else="">
+                                        <tr><td colspan="7" class="text-center soh-muted">No engineer assignment found.</td></tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Diagnosis Details and Bill -->
+                        <t t-set="diagnosis"
+                           t-value="doc.env['diagnosis.repair'].sudo().search([('order_id', '=', doc.id)], order='id asc')"/>
+                        <t t-set="invoices"
+                           t-value="doc.env['account.move'].sudo().search([('so_number', '=', doc.id)], order='invoice_date desc, id desc')"/>
+                        <div class="soh-box">
+                            <div class="soh-title">Diagnosis Details and Bill</div>
+
+                            <div style="margin-bottom: 8px;">
+                                <div style="font-weight: 600; margin-bottom: 4px;">Diagnosis</div>
+                                <table class="soh-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Symptom</th>
+                                            <th>Engineer</th>
+                                            <th style="width: 14%;">Status</th>
+                                            <th>Possible Solution</th>
+                                            <th>Observation</th>
+                                            <th>Part</th>
+                                            <th style="width: 10%;">Srv Charge</th>
+                                            <th style="width: 12%;">Cust Confirm</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-if="diagnosis">
+                                            <t t-foreach="diagnosis" t-as="d">
+                                                <tr t-foreach="d.diagnosis_repair_lines_ids" t-as="dl">
+                                                    <td><span t-field="dl.symptoms"/></td>
+                                                    <td><span t-field="dl.engineer"/></td>
+                                                    <td><span t-esc="dl.diagnosis_status or ''"/></td>
+                                                    <td>
+                                                        <span t-esc="', '.join(dl.possible_solution.mapped('possible_solution')) if dl.possible_solution else ''"/>
+                                                    </td>
+                                                    <td><span t-esc="dl.engineer_observation.display_name if dl.engineer_observation else ''"/></td>
+                                                    <td><span t-field="dl.part"/></td>
+                                                    <td class="text-right"><span t-esc="dl.service_charge or 0.0"/></td>
+                                                    <td><span t-esc="dl.customer_confirmation or ''"/></td>
+                                                </tr>
+                                            </t>
+                                        </t>
+                                        <t t-else="">
+                                            <tr><td colspan="8" class="text-center soh-muted">No diagnosis details found.</td></tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div>
+                                <div style="font-weight: 600; margin-bottom: 4px;">Bill / Invoice</div>
+                                <table class="soh-table">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 20%;">Invoice</th>
+                                            <th style="width: 16%;">Date</th>
+                                            <th style="width: 16%;">State</th>
+                                            <th class="text-right" style="width: 16%;">Total</th>
+                                            <th>Customer</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-if="invoices">
+                                            <tr t-foreach="invoices" t-as="inv">
+                                                <td><span t-field="inv.name"/></td>
+                                                <td><span t-field="inv.invoice_date"/></td>
+                                                <td><span t-field="inv.state"/></td>
+                                                <td class="text-right"><span t-field="inv.amount_total"/></td>
+                                                <td><span t-field="inv.partner_id"/></td>
+                                            </tr>
+                                        </t>
+                                        <t t-else="">
+                                            <tr><td colspan="5" class="text-center soh-muted">No invoice found.</td></tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <t t-set="total_srv_charge"
+                               t-value="sum(d.diagnosis_repair_lines_ids.mapped('service_charge')) if diagnosis else 0.0"/>
+                        </div>
+
+                        <!-- Consumption Details -->
+                        <t t-set="consumptions"
+                           t-value="doc.env['so.item.consumption'].sudo().search([('so_id', '=', doc.id), ('consume_quantity', '>', 0)], order='id asc')"/>
+                        <t t-set="total_unit_price"
+                           t-value="sum(consumptions.mapped('unit_price')) if consumptions else 0.0"/>
+                        <t t-set="total_srv_plus_unit"
+                           t-value="(total_srv_charge or 0.0) + (total_unit_price or 0.0)"/>
+                        <div class="soh-box">
+                            <div class="soh-title">Consumption Details</div>
+                            <table class="soh-table">
+                                <thead>
+                                    <tr>
+                                        <th>Part</th>
+                                         <th style="width: 10%;">New Serial</th>
+                                        <th style="width: 10%;">Qty</th>
+                                        <th style="width: 14%;">Stock Type</th>
+                                        <th style="width: 16%;">Status</th>
+                                        <th style="width: 12%;">Unit Price</th>
+                                        <th>Lots</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-if="consumptions">
+                                        <tr t-foreach="consumptions" t-as="c">
+                                            <td><span t-field="c.product_id"/></td>
+                                            <td><span t-field="c.new_serial"/></td>
+                                            <td class="text-right"><span t-esc="c.consume_quantity or 0.0"/></td>
+                                            <td><span t-esc="dict(c._fields['stock_type'].selection).get(c.stock_type) if c.stock_type else ''"/></td>
+                                            <td><span t-esc="dict(c._fields['consumed_status'].selection).get(c.consumed_status) if c.consumed_status else ''"/></td>
+                                            <td class="text-right"><span t-esc="c.unit_price or 0.0"/></td>
+                                            <td><span t-esc="', '.join(c.allocated_lot.mapped('name')) if c.allocated_lot else ''"/></td>
+                                        </tr>
+                                    </t>
+                                    <t t-else="">
+                                        <tr><td colspan="7" class="text-center soh-muted">No consumption found.</td></tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- QC Details -->
+                        <t t-set="qas"
+                           t-value="doc.env['quality.assurance'].sudo().search([('order_id', '=', doc.id)], order='id desc')"/>
+                        <div class="soh-box">
+                            <div class="soh-title">QC Details</div>
+                            <t t-if="qas">
+                                <t t-foreach="qas" t-as="qa">
+                                    <div class="soh-box" style="margin: 0 0 8px;">
+                                        <div style="font-weight: 700; margin-bottom: 6px;">
+                                            QC No: <span t-field="qa.name"/>
+                                            <span class="soh-muted" style="margin-left: 10px;">
+                                                Status: <span t-field="qa.repair_status_id"/>
+                                            </span>
+                                        </div>
+                                        <t t-if="qa.qc_remark">
+                                            <div style="margin-bottom: 6px;">
+                                                <strong>QC Remark:</strong>
+                                                <span t-esc="qa.qc_remark"/>
+                                            </div>
+                                        </t>
+
+                                        <div style="font-weight: 600; margin: 6px 0 4px;">QC Check List</div>
+                                        <table class="soh-table">
+                                            <thead>
+                                                <tr>
+                                                    <th style="width: 10%;">SL</th>
+                                                    <th>Description</th>
+                                                    <th style="width: 14%;">Checked</th>
+                                                    <th>Remark</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <t t-if="qa.qc_category_lines">
+                                                    <tr t-foreach="qa.qc_category_lines" t-as="qcl">
+                                                        <td class="text-center"><span t-esc="qcl.sl_no or ''"/></td>
+                                                        <td><span t-esc="qcl.description1 or ''"/></td>
+                                                        <td class="text-center"><span t-esc="'Yes' if qcl.checked else 'No'"/></td>
+                                                        <td><span t-esc="qcl.qc_line_remark or ''"/></td>
+                                                    </tr>
+                                                </t>
+                                                <t t-else="">
+                                                    <tr><td colspan="4" class="text-center soh-muted">No QC checklist found.</td></tr>
+                                                </t>
+                                            </tbody>
+                                        </table>
+
+                                        <div style="font-weight: 600; margin: 10px 0 4px;">QC Line Result</div>
+                                        <table class="soh-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Symptom</th>
+                                                    <th style="width: 16%;">QA Status</th>
+                                                    <th>Comments</th>
+                                                    <th style="width: 18%;">QA Delivery Date</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <t t-if="qa.qa_details_ids">
+                                                    <tr t-foreach="qa.qa_details_ids" t-as="qd">
+                                                        <td><span t-field="qd.symptoms"/></td>
+                                                        <td><span t-esc="qd.qa_status or ''"/></td>
+                                                        <td><span t-esc="qd.qa_comments or ''"/></td>
+                                                        <td><span t-field="qd.qa_delivery_date"/></td>
+                                                    </tr>
+                                                </t>
+                                                <t t-else="">
+                                                    <tr><td colspan="4" class="text-center soh-muted">No QC details lines found.</td></tr>
+                                                </t>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </t>
+                            </t>
+                            <t t-else="">
+                                <div class="soh-muted">No QC data found.</div>
+                            </t>
+                        </div>
+
+                        <!-- Final Total (no box) -->
+                        <div style="text-align: right; margin-top: 10px; font-size: 13px;">
+                            <strong>Total = </strong>
+                            <strong><span t-esc="total_srv_plus_unit"/></strong>
+                        </div>
+                    
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
+

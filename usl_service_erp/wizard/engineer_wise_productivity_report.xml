@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_engineer_wise_productivity_report_form" model="ir.ui.view">
+        <field name="name">engineer.wise.productivity.report.form</field>
+        <field name="model">engineer.wise.productivity.report</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="start_date" required="1"/>
+                        <field name="department_id" widget="many2many_tags" options="{'no_open': True, 'no_create': True}"/>
+                        <field name="engineer_id" widget="many2many_tags" options="{'no_open': True, 'no_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="end_date" required="1"/>
+                        <field name="default_engineer_ids" invisible="1"/>
+                        <field name="branch_id" options="{'no_create': True, 'no_open': True, 'no_create_edit': True}"/>
+                        <field name="company_id" options="{'no_create': True, 'no_open': True, 'no_create_edit': True}"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="print_excel_report" type="object" string="Print Excel Report" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_engineer_wise_productivity_report" model="ir.actions.act_window">
+        <field name="name">Engineer Wise Productivity Report</field>
+        <field name="res_model">engineer.wise.productivity.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_engineer_wise_productivity_report"
+              name="Engineer Wise Productivity Report"
+              parent="menu_monitoring_report_root"
+              action="action_engineer_wise_productivity_report"
+              sequence="90"/>
+</odoo>
+

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_item_consumption_approval_config_tree" model="ir.ui.view">
+        <field name="name">item.consumption.approval.config.list</field>
+        <field name="model">item.consumption.approval</field>
+        <field name="arch" type="xml">
+            <form >
+                <sheet>
+                    <group>
+                        <field name="user_branch"/>
+                        <field name="active" widget="boolean_toggle"/>
+                        <field name="company_id"/>
+                    </group>
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+    <record id="view_item_consumption_approval_config_form" model="ir.ui.view">
+        <field name="name">item.consumption.approval.config.form</field>
+        <field name="model">item.consumption.approval</field>
+        <field name="arch" type="xml">
+            <form >
+                <sheet>
+                    <group>
+                        <field name="company_id" readonly="1"
+                                   options='{"no_open": True, "no_create_edit": True, "no_create": True}'/>
+                        <field name="user_branch" options='{"no_open": True, "no_create_edit": True, "no_create": True}'/>
+                        <field name="user_name"   widget="many2many">
+                            <list>
+                                <field name="name"/>
+                                <field name="login" string="Email"/>
+                                <field name="branch_id"/>
+                                <field name="operating_unit_ids" widget="many2many_tags" string="Allowed Departments"/>
+                            </list>
+                        </field>
+                        <field name="active" widget="boolean_toggle"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_item_consumption_approval" model="ir.actions.act_window">
+        <field name="name">Item Consumption Approval</field>
+        <field name="res_model">item.consumption.approval</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+
+            </p>
+        </field>
+    </record>
+
+
+    <menuitem
+            id="menu_item_consumption_approval_view"
+            parent="approval_main_menu"
+            name="Item Consumption Approval"
+            action="action_item_consumption_approval"
+            sequence="21"/>
+
+</odoo>

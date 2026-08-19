@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <template id="survey_fill_header_custom" inherit_id="survey.survey_fill_header">
+            <xpath expr="//div[contains(@class, 'o_survey_nav')]//h1" position="after">
+                <t t-if="so_id">
+                    <div class="d-flex justify-content-between mt-3">
+                        <div class="left-details w-150">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th colspan="2" class="text-center" style="background: none;">
+                                            <h5 style="color:#00BFFF;">
+                                                <strong>Service Order Details</strong>
+                                            </h5>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th style="text-align: left;">Branch Name:</th>
+                                        <td>
+                                            <t t-esc="so_id.branch_name.name"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th style="text-align: left;">Order Date:</th>
+                                        <td>
+                                            <t t-esc="so_id.order_date"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th style="text-align: left;">Service Type:</th>
+                                        <td>
+                                            <t t-esc="so_id.service_type.name"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th style="text-align: left;">Order Number:</th>
+                                        <td>
+                                            <t t-esc="so_id.order_no"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th style="text-align: left;">Serial/IMEI:</th>
+                                        <td>
+                                            <t t-esc="so_id.imei_no"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th style="text-align: left;">Product:</th>
+                                        <td>
+                                            <t t-esc="so_id.product_id.name"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th style="text-align: left;">Warranty Status:</th>
+                                        <td>
+                                            <t t-esc="so_id.warranty_status.name"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th style="text-align: left;">Department:</th>
+                                        <td>
+                                            <t t-esc="so_id.departments.name"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="right-details w-50 text-right">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th colspan="2" class="text-center" style="background: none;">
+                                            <h5 style="color:#00BFFF;">
+                                                <strong>Customer Details</strong>
+                                            </h5>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th style="text-align: left;">Customer Name:</th>
+                                        <td>
+                                            <t t-esc="so_id.customer_id.name"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th style="text-align: left;">Email:</th>
+                                        <td>
+                                            <t t-esc="so_id.customer_id.email"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th style="text-align: left;">Mobile:</th>
+                                        <td>
+                                            <t t-esc="so_id.customer_id.mobile"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th style="text-align: left;">Phone:</th>
+                                        <td>
+                                            <t t-esc="so_id.customer_id.phone"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </t>
+            </xpath>
+        </template>
+
+        <template id="custom_survey_fill_form_done" inherit_id="survey.survey_fill_form_done">
+            <xpath expr="//div[@class='col']/div" position="attributes">
+                <attribute name="style">display: none;</attribute>
+            </xpath>
+            <xpath expr="//div[@class='o_survey_finished mt32 mb32']/h1" position="replace">
+                <h3>Survey Done!</h3>
+            </xpath>
+        </template>
+
+        <template id="custom_survey_button_retake" inherit_id="survey.survey_button_retake">
+            <xpath expr="//div" position="attributes">
+                <attribute name="style">display: none;</attribute>
+            </xpath>
+        </template>
+
+        <record id="inherit_survey_form_view" model="ir.ui.view">
+            <field name="name">survey.survey.view.form.inherit</field>
+            <field name="model">survey.survey</field>
+            <field name="inherit_id" ref="survey.survey_survey_view_form"/>
+            <field name="arch" type="xml">
+                <field name="user_id" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </field>
+                <field name="user_id" position="after">
+                    <field name="for_spec_dept"/>
+                    <field name="department_id"
+                           invisible="for_spec_dept == False" required="for_spec_dept == True"/>
+                </field>
+                <xpath expr="//field[@name='question_and_page_ids']//list//field[@name='question_type']"
+                       position="after">
+                    <field name="is_overall_rating"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="survey_user_input_view_tree_inherit" model="ir.ui.view">
+            <field name="name">survey.user_input.list.inherit</field>
+            <field name="model">survey.user_input</field>
+            <field name="inherit_id" ref="survey.survey_user_input_view_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='state']" position="after">
+                    <button name="action_reopen" type="object" string=" Reopen" class="btn-primary"
+                            icon="fa-external-link" invisible="state == 'done'"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="inherit_survey_user_input_form_view" model="ir.ui.view">
+            <field name="name">survey.user_input.view.form.inherit</field>
+            <field name="model">survey.user_input</field>
+            <field name="inherit_id" ref="survey.survey_user_input_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='user_input_line_ids']/list" position="attributes">
+                    <attribute name="create">false</attribute>
+                    <attribute name="delete">false</attribute>
+                </xpath>
+                <xpath expr="//field[@name='user_input_line_ids']" position="attributes">
+                    <attribute name="readonly">1</attribute>
+                </xpath>
+                <xpath expr="//field[@name='deadline']" position="after">
+                    <field name="overall_rating" readonly="1"/>
+                    <field name="customer_id" readonly="1"/>
+                    <field name="c_mobile" readonly="1"/>
+                    <field name="c_phone" readonly="1"/>
+                    <field name="c_email" readonly="1"/>
+                </xpath>
+                <xpath expr="//field[@name='deadline']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//field[@name='partner_id']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//field[@name='email']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//field[@name='test_entry']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//button[@name='action_print_answers']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//button[@name='action_print_answers']" position="after">
+                    <button name="action_reopen" type="object" string="Reopen" class="oe_highlight"
+                            invisible="state == 'done'"/>
+                </xpath>
+                <field name="access_token" position="after">
+                    <field name="so_id" readonly="1"/>
+                    <field name="is_dissatisfied" invisible="1"/>
+                </field>
+                <field name="page_id" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </field>
+                <field name="answer_type" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </field>
+                <field name="skipped" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </field>
+                <field name="answer_is_correct" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </field>
+                <field name="answer_score" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </field>
+                <field name="skipped" position="after">
+                    <field name="answer_char" string="Answer"/>
+                </field>
+                <!--                <field name="suggested_answer_id" position="replace">-->
+                <!--                    <field name="answer_char" string="Answer"/>-->
+                <!--                </field>-->
+                <xpath expr="//sheet" position="inside">
+                    <notebook>
+                        <page string="CSAT Recovery" invisible="is_dissatisfied == False">
+                            <group>
+                                <group>
+                                    <field name="recovery_status"
+                                           options="{'no_open': True, 'no_create': True}"/>
+                                    <field name="feedback_tat"/>
+                                    <field name="action_taken"/>
+                                    <field name="sqa_verification"/>
+                                </group>
+                                <group>
+                                    <field name="feedback_date" readonly="1" force_save="1"/>
+                                    <field name="reason"/>
+                                    <field name="recovery_feedback"/>
+                                    <field name="recovery_remarks"/>
+                                    <field name="csc_remarks"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="inherit_survey_user_input_tree_view" model="ir.ui.view">
+            <field name="name">survey.user_input.view.list.inherit</field>
+            <field name="model">survey.user_input</field>
+            <field name="inherit_id" ref="survey.survey_user_input_view_tree"/>
+            <field name="arch" type="xml">
+                <field name="survey_id" position="after">
+                    <field name="so_id"/>
+                </field>
+                <field name="partner_id" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </field>
+                <field name="deadline" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </field>
+                <field name="email" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </field>
+                <field name="attempts_number" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </field>
+                <field name="scoring_success" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </field>
+                <field name="scoring_percentage" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </field>
+            </field>
+        </record>
+        <record id="inherit_survey_question_form" model="ir.ui.view">
+            <field name="name">survey.question.form.inherit</field>
+            <field name="model">survey.question</field>
+            <field name="inherit_id" ref="survey.survey_question_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='question_type']" position="before">
+                    <field name="is_overall_rating"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>
+
+

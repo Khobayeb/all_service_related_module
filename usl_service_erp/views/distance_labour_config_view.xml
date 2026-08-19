@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <record id="view_distance_labour_config_tree" model="ir.ui.view">
+            <field name="name">distance.labour.config.list</field>
+            <field name="model">distance.labour.config</field>
+            <field name="arch" type="xml">
+                <list string="Distance Labour Configurations">
+                    <field name="start_distance"/>
+                    <field name="end_distance"/>
+                    <field name="amount"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_distance_labour_config_form" model="ir.ui.view">
+            <field name="name">distance.labour.config.form</field>
+            <field name="model">distance.labour.config</field>
+            <field name="arch" type="xml">
+                <form string="Distance Labour Configuration">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="start_distance" required="1"/>
+                                <field name="end_distance" required="1"/>
+                                <field name="amount" required="1"/>
+                                <field name="service_item" widget="many2many_tags" required="1"/>
+                                <field name="company_id" required="1"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_distance_labour_config" model="ir.actions.act_window">
+            <field name="name">Distance Labour Configurations</field>
+            <field name="res_model">distance.labour.config</field>
+            <field name="view_mode">list,form</field>
+            <field name="view_id" ref="view_distance_labour_config_tree"/>
+        </record>
+
+        <menuitem id="menu_distance_labour_config" name="Distance Labour Config"
+                  parent="configuration_main_menu" action="action_distance_labour_config"/>
+
+    </data>
+</odoo>

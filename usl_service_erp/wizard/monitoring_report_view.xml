@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<odoo>
+
+
+    <record id="view_monitoring_report_form" model="ir.ui.view">
+        <field name="name">Customer Monitoring Report</field>
+        <field name="model">monitoring.report.wizard</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Print Monitoring Report">
+                <group>
+                    <group>
+                        <field name="so_numbers" widget="many2many_tags" options="{'no_create': True, 'no_open': True, 'no_create_edit': True}"/>
+<!--                        <field name="monitor_type"/>-->
+                    </group>
+                </group>
+                <group>
+                    <group>
+                        <field name="company_id"
+                               options="{'no_open': True, 'no_create': True, 'no_create_edit': True}"/>
+                    </group>
+                    <group>
+                        <field name="customer_ids" widget="many2many_tags"
+                               options="{'no_create': True, 'no_open': True}"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_print_excel_report" type="object" string="Print Excel" class="btn-primary"/>
+                    <button name="action_print_service_order_history_pdf" type="object" string="Print SO History (PDF)" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_report_monitoring" model="ir.actions.act_window">
+        <field name="name">Service Order History Report</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">monitoring.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_monitoring_report_form"/>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="menu_monitoring_report_root"
+              name="Reporting"
+              parent="menu_field_service_root"
+              sequence="40"/>
+
+    <menuitem id="menu_monitoring_report"
+              name="Service Order History Report"
+              parent="menu_monitoring_report_root"
+              action="action_report_monitoring"
+              sequence="100"/>
+
+</odoo>

@@ -1,0 +1,296 @@
+<odoo>
+    <record id="view_field_service_monitoring_data_tree" model="ir.ui.view">
+        <field name="name">field.service.monitoring.data.list</field>
+        <field name="model">field.service.monitoring.data</field>
+        <field name="arch" type="xml">
+            <list>
+                                <field name="so_number"/>
+                <field name="imei_no"/>
+                <field name="new_imei_no" invisible="1"/>
+                <field name="customer"/>
+                <field name="email"/>
+                <field name="retailer"/>
+                <field name="mobile"/>
+                <field name="brand"/>
+                <field name="product"/>
+                <field name="cost_center"/>
+                <field name="warranty_status"/>
+                <field name="service_order_date"/>
+                <field name="state"/>
+                <field name="so_date"/>
+                <field name="so_created_by"/>
+                <field name="service_type"/>
+                <field name="repair_status"/>
+                <field name="item_receive_branch"/>
+                <field name="item_receive_status"/>
+                <field name="product_receive_date"/>
+                <field name="assign_by_dr"/>
+                <field name="assign_eng_dr"/>
+                <field name="assign_date_dr"/>
+                <field name="assign_by_dr_delay"/>
+                <field name="assign_by_qa"/>
+                <field name="assign_eng_qa"/>
+                <field name="assign_date_qa"/>
+                <field name="assign_by_opc"/>
+                <field name="assign_eng_opc"/>
+                <field name="assign_date_opc"/>
+                <field name="consumption_item"/>
+                <field name="eng_observation"/>
+                <field name="eng_repair_time"/>
+                <field name="repair_tat"/>
+                <field name="repair_time"/>
+                <field name="assign_status"/>
+                <field name="qa_status"/>
+                <field name="remarks"/>
+                <field name="qa_comment"/>
+                <field name="rbt_no"/>
+                <field name="transfer_to_branch"/>
+                <field name="tbr_by"/>
+                <field name="rbt_date"/>
+                <field name="branch_transfer_delay"/>
+                <field name="dest_type"/>
+                <field name="dept"/>
+                <field name="tin_transit_day"/>
+                <field name="delivery_no"/>
+                <field name="delivery_by"/>
+                <field name="delivery_date"/>
+                <field name="delivery_delay"/>
+                <field name="delivery_tat"/>
+                <field name="inv_name"/>
+                <field name="invoice_date"/>
+                <field name="inv_remarks"/>
+                <field name="bill_amount"/>
+                <field name="claim_no"/>
+                <field name="principal_claim_no"/>
+                <field name="part_claim_no"/>
+                <field name="claim_create_no"/>
+                <field name="claim_date"/>
+                <field name="principle"/>
+                <field name="claim_by"/>
+                <field name="receive_by"/>
+                <field name="claim_receive_date"/>
+                <field name="claim_receive_create_date"/>
+                <field name="claim_tat"/>
+                <field name="pending_day"/>
+                <field name="brand_name"/>
+                <field name="warranty_expiry_date_p"/>
+                <field name="warranty_expiry_date_l"/>
+                <field name="expected_deliver_date"/>
+                <field name="description"/>
+                <field name="so_number" string="SO No"/>
+                <field name="customer" string="Customer Name"/>
+                <field name="retailer" string="Dealer Name"/>
+                <field name="product" string="Item Name"/>
+                <field name="imei_no" string="Serial No"/>
+                <field name="consumption_item" string="Consumption Item Name"/>
+                <field name="consumption_old_serial" string="Old Serial No"/>
+                <field name="consumption_new_serial" string="New Serial No"/>
+                <field name="consumption_lot" string="Consumption Lot"/>
+                <field name="repair_status" string="Repair Status"/>
+                <field name="service_order_date" string="Service Order Date"/>
+                <field name="warranty_start" string="Warranty Start"/>
+                <field name="warranty_end" string="Warranty End"/>
+                <field name="item_receive_branch" string="Branch"/>
+                <field name="receive_by" string="Receive By"/>
+                <field name="delivery_date" string="Delivery Date"/>
+                <field name="delivery_no" string="Delivery No"/>
+                <field name="delivery_by" string="Delivery By"/>
+                <field name="transfer_no_date" string="Transfer No &amp; Date"/>
+                <field name="transfer_receive_no" string="Transfer Receive No"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_field_service_monitoring_data_form" model="ir.ui.view">
+        <field name="name">field.service.monitoring.data.form</field>
+        <field name="model">field.service.monitoring.data</field>
+        <field name="arch" type="xml">
+            <form>
+                <group string="Service Order Information">
+                    <group>
+                       <field name="so_number" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                        <field name="product" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                        <field name="brand" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                        <field name="brand_name" invisible="1"/>
+                        <field name="service_type" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                        <field name="receive_by" invisible="1"/>
+                        <field name="so_created_by" invisible="1"/>
+                        <field name="cost_center" invisible="1"/>
+                        <field name="item_receive_branch" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                        <field name="repair_status" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                        <field name="pending_day"/>
+                        <field name="description"/>
+                    </group>
+                    <group>
+                        <field name="service_order_date"/>
+                        <field name="expected_deliver_date"/>
+                        <field name="so_date" invisible="1"/>
+                        <field name="imei_no"/>
+                        <field name="new_imei_no" invisible="1"/>
+                        <field name="dept" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}" invisible="1"/>
+                        <field name="department" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                        <field name="warranty_status" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                        <field name="warranty_start" string="Warranty Start"/>
+                        <field name="warranty_end" string="Warranty End"/>
+                        <field name="item_receive_status"/>
+                        <field name="state" invisible="1"/>
+                        <field name="warranty_expiry_date_p"/>
+                        <field name="warranty_expiry_date_l"/>
+                    </group>
+                </group>
+                <group string="Customer Information">
+                    <group>
+                        <field name="customer" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                        <field name="retailer" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                    </group>
+                    <group>
+                        <field name="email"/>
+                        <field name="mobile"/>
+                    </group>
+                </group>
+                <group string="Assigning Information for Diagnosis and Repair">
+                    <group>
+                        <field name="assign_eng_dr" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                        <field name="assign_by_dr" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                    </group>
+                    <group>
+                        <field name="assign_date_dr"/>
+                        <field name="remarks"/>
+                    </group>
+                </group>
+                <group string="Transfer Information">
+                    <group>
+                        <field name="transfer_to_branch" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                        <field name="branch_transfer_delay"/>
+                        <field name="rbt_no"/>
+                        <field name="tbr_by" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                    </group>
+                    <group>
+                        <field name="transfer_no_date" string="Transfer No &amp; Date"/>
+                        <field name="transfer_receive_no" string="Transfer Receive No"/>
+                        <field name="rbt_date"/>
+                        <field name="dest_type"/>
+                    </group>
+                </group>
+                <group string="Diagnosis and Repair Information">
+                    <group>
+                        <field name="assign_eng_dr" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                        <field name="eng_observation" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                        <field name="eng_repair_time" invisible="1"/>
+                        <field name="repair_duration"/>
+                        <field name="repair_time"/>
+                    </group>
+                    <group>
+                        <field name="assign_date_dr" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                        <field name="assign_by_dr" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                        <field name="repair_tat"/>
+                        <field name="assign_by_dr_delay"/>
+                    </group>
+                </group>
+                <group string="Consumption Information">
+                    <group>
+                        <field name="consumption_item" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                        <field name="consumption_lot" string="Consumption Lot"/>
+                    </group>
+                    <group>
+                        <field name="consumption_old_serial" string="Old Serial No"/>
+                        <field name="consumption_new_serial" string="New Serial No"/>
+                    </group>
+                </group>
+                <group string="QA Information">
+                    <group>
+                        <field name="assign_eng_qa" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                        <field name="assign_by_qa" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                    </group>
+                    <group>
+                        <field name="assign_date_qa"/>
+                        <field name="qa_status" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                        <field name="qa_comment"/>
+                    </group>
+                </group>
+                <group string="Delivery Information">
+                    <group>
+                        <field name="delivery_no" string="Delivery No"/>
+                        <field name="delivery_by" string="Delivery By" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                        <field name="delivery_tat"/>
+                    </group>
+                    <group>
+                        <field name="delivery_date" string="Delivery Date"/>
+                        <field name="delivery_delay"/>
+                    </group>
+                </group>
+                <group string="Invoice Information">
+                    <group>
+                        <field name="inv_name"/>
+                        <field name="bill_amount"/>
+                    </group>
+                    <group>
+                        <field name="invoice_date"/>
+                        <field name="inv_remarks"/>
+                    </group>
+                </group>
+                <group string="Parts Claim">
+                    <group>
+                        <field name="part_claim_no"/>
+                        <field name="principal_claim_no"/>
+                    </group>
+                    <group>
+                        <field name="principle" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                        <field name="claim_create_no"/>
+                    </group>
+                </group>
+                <group string="Labour Claim">
+                    <group>
+                        <field name="claim_no"/>
+                        <field name="claim_by" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                        <field name="claim_receive_create_date"/>
+                    </group>
+                    <group>
+                        <field name="claim_date"/>
+                        <field name="claim_receive_date"/>
+                        <field name="claim_tat"/>
+                    </group>
+                </group>
+                <group>
+                <field name="product_receive_date" invisible="1"/>
+                <field name="assign_by_opc" invisible="1"/>
+                <field name="assign_eng_opc" invisible="1"/>
+                <field name="assign_date_opc" invisible="1"/>
+                <field name="assign_status" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                <field name="tin_transit_day"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_field_service_data_search" model="ir.ui.view">
+        <field name="name">field.service.monitoring.data.search</field>
+        <field name="model">field.service.monitoring.data</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="so_number" string="SO No"/>
+                <field name="imei_no" string="Serial No"/>
+                <field name="consumption_old_serial" string="Old Serial No"/>
+                <field name="customer" string="Customer Name"/>
+                <field name="consumption_new_serial" string="New Serial No"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_report_monitoring_data" model="ir.actions.act_window">
+        <field name="name">RMA/Serial Search</field>
+<!--         <field name="name">Field Service Monitoring Data</field>-->
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">field.service.monitoring.data</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_field_service_data_search"/>
+        <field name="target">current</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face"></p>
+        </field>
+    </record>
+    <menuitem id="report_monitoring_data_menu"
+              name="RMA/Serial Search"
+              parent="monitoring_report_main_menu"
+              action="action_report_monitoring_data"
+              sequence="50"/>
+</odoo>

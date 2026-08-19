@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="view_engineer_wise_sor_form" model="ir.ui.view">
+        <field name="name">Engineer Wise SOR Form</field>
+        <field name="model">engineer.wise.sor</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="start_date"/>
+                        <field name="engineer_id" widget="many2many_tags" options="{'no_create':True, 'no_open':True}"/>
+                        <field name="branch_id" options="{'no_create': True, 'no_open': True, 'no_create_edit': True}"/>
+                    </group>
+                    <group>
+                        <field name="end_date"/>
+                        <field name="company_id" readonly="1" options="{'no_create': True, 'no_open': True, 'no_create_edit': True}"/>
+                    </group>
+                </group>
+
+                <footer>
+                    <button name="action_print_excel_report" type="object" string="Print Excel" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_engineer_wise_report" model="ir.actions.act_window">
+        <field name="name">Engineer WIse SOR Report</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">engineer.wise.sor</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_engineer_wise_sor_form"/>
+        <field name="target">new</field>
+    </record>
+
+
+
+<!--    <menuitem id="menu_engineer_wise_sor_report"-->
+<!--              name="Engineer WIse SOR Report"-->
+<!--              parent="menu_monitoring_report_root"-->
+<!--              action="action_engineer_wise_report"-->
+<!--              sequence="100"/>-->
+
+</odoo>

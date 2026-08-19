@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="pickup_delivery_board_tree_view" model="ir.ui.view">
+        <field name="name">pickup.delivery.board.list</field>
+        <field name="model">pickup.delivery.board</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0">
+                <field name="name"/>
+                <field name="job_type"/>
+                <field name="service_order"/>
+                <field name="assigner_user_id"/>
+                <field name="logistic_user_id"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'delivered'"
+                       decoration-warning="state == 'in_progress'"
+                       decoration-danger="state == 'cancelled'"
+                       decoration-info="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="pickup_delivery_board_form_view" model="ir.ui.view">
+        <field name="name">pickup.delivery.board.form</field>
+        <field name="model">pickup.delivery.board</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0">
+                <header>
+                    <button string="Start" type="object" name="btn_start" class="btn-primary"
+                           invisible="state != 'draft' or job_type != 'pickup'"/>
+                    <button string="Verify Customer" type="object" name="btn_verify" class="btn-primary"
+                           invisible="not show_btn_verify"/>
+                    <button string="Request for Handover" type="object" name="btn_rfh" class="btn-primary"
+                            invisible="state != 'picked' or job_type != 'pickup'"/>
+                    <button string="Request Pickup" type="object" name="btn_pick_req" class="btn-primary"
+                            invisible="state != 'draft' or show_pick_req_btn == False"/>
+                    <button string="Validate Pickup" type="object" name="btn_validate_pick" class="btn-primary"
+                            invisible="not show_validate_pick"/>
+                    <button string="Reset To Draft" type="object" name="btn_reset"
+                            invisible="state == 'draft'"
+                            groups="usl_service_erp.group_pickup_manager"/>
+                    <button string="Cancel" type="object" name="btn_cancel"
+                            invisible="state in ('cancelled','delivered')"
+                            groups="usl_service_erp.group_pickup_manager"/>
+                    <field name="state_a" widget="statusbar"
+                           statusbar_visible="draft,in_progress,picked,handover_requested,delivered"
+                           invisible="job_type != 'pickup'"/>
+                    <field name="state_b" widget="statusbar"
+                           statusbar_visible="draft,requested_pickup,picked,delivered"
+                           invisible="job_type != 'delivery'"/>
+                    <field name="state" invisible="1"/>
+                    <field name="show_btn_verify" invisible="1"/>
+                    <field name="show_pick_req_btn" invisible="1"/>
+                    <field name="show_validate_pick" invisible="1"/>
+                    <field name="single_request" invisible="1"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h2>
+                            <field name="priority" widget="priority" style="pointer-events: none;" readonly="1"/>
+                        </h2>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="logistic_attachment_ids" string="Attachment"
+                                   widget="many2many_binary"/>
+                            <field name="pman_remarks"/>
+                        </group>
+                        <group>
+                            <field name="distance" readonly="state == 'delivered'"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Customer Information">
+                            <field name="customer_id" readonly="1"
+                                   options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                            <field name="phone" readonly="1"/>
+                            <field name="mobile" readonly="1"/>
+                            <field name="email" readonly="1"/>
+                        </group>
+                        <group string="Address">
+                            <field name="pickup_street" readonly="1"/>
+                            <field name="pickup_area" readonly="1"
+                                   options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                            <field name="pickup_district" readonly="1"
+                                   options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                            <field name="pickup_country" readonly="1"
+                                   options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                        </group>
+                    </group>
+                    <group string="Order Information">
+                        <group>
+                            <field name="service_order" readonly="1"
+                                   options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                            <field name="job_type" readonly="1"/>
+                            <field name="product_id" readonly="1" invisible="single_request"
+                                   options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                            <field name="product_group_id" readonly="1"
+                                   invisible="not single_request"
+                                   options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                            <field name="qty" readonly="1" invisible="not single_request"/>
+                            <field name="service_remarks" readonly="1"
+                                   options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                            <field name="max_pickup_time" readonly="1"/>
+                            <field name="eta" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="schedule_date" readonly="1"/>
+                            <field name="assign_date" readonly="1"/>
+                            <field name="assigner_user_id" readonly="1"
+                                   options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                            <field name="remarks" readonly="1"/>
+                            <field name="reschedule_reason" readonly="1"/>
+                            <field name="cancel_reason" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+<!--                <div class="oe_chatter">-->
+<!--                    <field name="message_follower_ids" widget="mail_followers"/>-->
+<!--                    <field name="activity_ids" widget="mail_activity"/>-->
+<!--                    <field name="message_ids" widget="mail_thread"/>-->
+<!--                </div>-->
+            </form>
+        </field>
+    </record>
+
+    <record id="pickup_delivery_board_kanban" model="ir.ui.view">
+        <field name="name">pickup.delivery.board.kanban</field>
+        <field name="model">pickup.delivery.board</field>
+        <field name="arch" type="xml">
+            <kanban create="0" default_group_by="job_type" records_draggable='false' default_order="assign_date desc, priority desc, job_type desc">
+                <field name="show_pick_req_btn" invisible="1"/>
+                <field name="single_request" invisible="1"/>
+                <field name="job_type" readonly="1"/>
+                <templates>
+                    <t t-name="card">
+                        <div t-attf-class="oe_kanban_global_click">
+                            <div class="col-12">
+                                <span class="float-right" style="font-size: 15px;">
+                                    <field name="state" widget="label_selection"
+                                           options="{'classes': {'draft': 'info',
+                                                                 'delivered': 'success',
+                                                                 'in_progress': 'warning',
+                                                                 'cancelled': 'danger'}}"/>
+                                </span>
+                            </div>
+                            <div class="oe_kanban_details">
+                                <strong class="o_kanban_record_title">
+                                    <h4>
+                                        <field name="name"/>
+                                    </h4>
+                                </strong>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <ul style="padding-left: 0px;">
+<!--                                            <p style="font-size: 12px;">-->
+<!--                                                <strong>Priority:</strong>-->
+<!--                                                <field name="priority" widget="priority" readonly="1"/>-->
+<!--                                            </p>-->
+                                            <p style="font-size: 12px;">
+                                                <strong>Service Order:</strong>
+                                                <field name="service_order"/>
+                                            </p>
+                                            <p style="font-size: 12px;">
+                                                <strong>Customer:</strong>
+                                                <field name="customer_id"/>
+                                            </p>
+                                            <p style="font-size: 12px;">
+                                                <strong>Mobile No:</strong>
+                                                <field name="mobile"/>
+                                            </p>
+                                            <p style="font-size: 12px;">
+                                                <strong>Location:</strong>
+                                                <field name="pickup_area"/>
+                                            </p>
+                                        </ul>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <ul style="padding-left: 0px;">
+                                            <!--                                            <p style="font-size: 12px;">-->
+                                            <!--                                                <strong>Job Type:</strong>-->
+                                            <!--                                                <field name="job_type"/>-->
+                                            <!--                                            </p>-->
+                                            <p style="font-size: 12px;">
+                                                <strong>Priority:</strong>
+                                                <field name="priority" widget="priority" readonly="1"/>
+                                            </p>
+                                            <p style="font-size: 12px;">
+                                                <strong>Schedule Date:</strong>
+                                                <field name="schedule_date"/>
+                                            </p>
+<!--                                            <p style="font-size: 12px;">-->
+<!--                                                <strong>Assign Date:</strong>-->
+<!--                                                <field name="assign_date"/>-->
+<!--                                            </p>-->
+<!--                                            <p style="font-size: 12px;">-->
+<!--                                                <strong>Assigned By:</strong>-->
+<!--                                                <field name="assigner_user_id"/>-->
+<!--                                            </p>-->
+                                            <p style="font-size: 12px;">
+                                                <strong>Max. Pickup Time:</strong>
+                                                <field name="formatted_max_pickup_time"/>
+                                            </p>
+                                            <p style="font-size: 12px;">
+                                                <strong>ETA:</strong>
+                                                <field name="eta"/>
+                                            </p>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div invisible="single_request">
+                                    <p style="font-size: 12px;">
+                                        <strong>Product:</strong>
+                                        <field name="product_id"/>
+                                    </p>
+                                </div>
+                                <div invisible="not single_request">
+                                    <p style="font-size: 12px;">
+                                        <strong>Product (Group):</strong>
+                                        <field name="product_group_id"/>
+                                    </p>
+                                    <p style="font-size: 12px;">
+                                        <strong>Quantity:</strong>
+                                        <field name="qty"/>
+                                    </p>
+                                </div>
+                                <div class="row mt-3">
+                                    <div class="col-md-4 text-center">
+                                        <button name="btn_start_kanban" type="object"
+                                                invisible="state != 'draft' or job_type != 'pickup'"
+                                                class="btn btn-success">Start
+                                        </button>
+                                        <button name="btn_pick_req_kanban" type="object"
+                                                style="font-size: 12px; padding: 5px 3px;"
+                                                invisible="state != 'draft' or show_pick_req_btn == False"
+                                                class="btn btn-success">Req. Pickup
+                                        </button>
+                                    </div>
+                                    <div class="col-md-4 text-center">
+                                        <button name="btn_eta_kanban" type="object" class="btn btn-info"
+                                                invisible="state not in ('draft','in_progress')">
+                                            <t t-if="record.eta.raw_value">
+                                                Reschedule
+                                            </t>
+                                            <t t-else="">
+                                                ETA
+                                            </t>
+                                        </button>
+                                    </div>
+<!--                                    <div class="col-md-4 text-center">-->
+<!--                                        <button name="btn_cancel_kanban" type="object"-->
+<!--                                                invisible="state in ('cancelled','delivered')"-->
+<!--                                                groups="usl_service_erp.group_pickup_manager"-->
+<!--                                                class="btn btn-danger">Cancel-->
+<!--                                        </button>-->
+<!--                                    </div>-->
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="pickup_delivery_board_filter_view" model="ir.ui.view">
+        <field name="name">pickup.delivery.board.search</field>
+        <field name="model">pickup.delivery.board</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="job_type"/>
+                <field name="state"/>
+                <field name="service_order"/>
+                <field name="assigner_user_id"/>
+                <field name="logistic_user_id"/>
+                <field name="name"/>
+                <filter string="Pickup Jobs" name="pickup_jobs" domain="[('job_type', '=', 'pickup')]"
+                        help="Show only Pickup jobs"/>
+                <filter string="Delivery Jobs" name="pickup_jobs" domain="[('job_type', '=', 'delivery')]"
+                        help="Show only Delivery jobs"/>
+                <filter string="Draft" name="draft_jobs" domain="[('state', '=', 'draft')]"
+                        help="Show only jobs in draft"/>
+                <filter string="In Progress" name="in_progress_jobs" domain="[('state', '=', 'in_progress')]"
+                        help="Show only jobs in progress"/>
+                <filter string="Delivered" name="delivered_jobs" domain="[('state', '=', 'delivered')]"
+                        help="Show only delivered jobs"/>
+                <filter string="Cancelled" name="cancelled_jobs" domain="[('state', '=', 'cancelled')]"
+                        help="Show only cancelled jobs"/>
+                <filter string="Not Delivered" name="not_delivered_jobs"
+                        domain="[('state', '!=', 'delivered')]"
+                        help="Show only jobs that are not delivered"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_pickup_delivery_board" model="ir.actions.act_window">
+        <field name="name">Pickup &amp; Delivery Board</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">pickup.delivery.board</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="pickup_delivery_board_filter_view"/>
+        <field name="domain">[]</field>
+        <field name="context">{'search_default_not_delivered_jobs': 1}</field>
+    </record>
+
+    <menuitem id="menu_pickup_delivery_board"
+              action="action_pickup_delivery_board"
+              name="My Tasks (Pickup &amp; Delivery)"
+              parent="menu_logistic_master"
+              sequence="30"/>
+
+</odoo>

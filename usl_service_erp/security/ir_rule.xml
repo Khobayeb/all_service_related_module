@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!--    <record id="price_query_chat_own_rule" model="ir.rule">-->
+<!--        <field name="name">Own Document Viewer Rule</field>-->
+<!--        <field name="model_id" ref="model_price_query_chat"/>-->
+<!--        <field name="domain_force">[('created_by', '=', uid)]</field>-->
+<!--        <field name="groups" eval="[(4, ref('usl_service_er.group_own_document_viewer'))]"/>-->
+<!--    </record>-->
+
+<!--    <record id="price_query_chat_all_rule" model="ir.rule">-->
+<!--        <field name="name">All Document Viewer Rule</field>-->
+<!--        <field name="model_id" ref="model_price_query_chat"/>-->
+<!--        <field name="domain_force">[(1, '=', 1)]</field>-->
+<!--        <field name="groups" eval="[(4, ref('usl_service_er.group_all_document_viewer'))]"/>-->
+<!--    </record>-->
+
+    <record id="ir_rule_service_order_own_document" model="ir.rule">
+        <field name="name">Service Order Rules: Own Document</field>
+        <field name="model_id" ref="model_field_service"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('usl_service_erp.group_own_document'))]"/>
+    </record>
+    <record id="ir_rule_service_order_all_document" model="ir.rule">
+        <field name="name">Service Order Rules: All Document</field>
+        <field name="model_id" ref="model_field_service"/>
+        <field name="domain_force">[]</field>
+        <field name="groups" eval="[(4, ref('usl_service_erp.group_service_order_all_doc'))]"/>
+    </record>
+
+        <record id="price_query_chat_rule_own_records" model="ir.rule">
+            <field name="name">Price Query Chat: Only Owner and Group Members Can See</field>
+            <field name="model_id" ref="model_price_query_chat"/>
+            <field name="domain_force">[('created_by', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('usl_service_erp.group_own_document_viewer'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+    <record id="price_query_chat_rule_all_records" model="ir.rule">
+            <field name="name">Price Query Chat: Can See all records</field>
+            <field name="model_id" ref="model_price_query_chat"/>
+            <field name="domain_force">[]</field>
+            <field name="groups" eval="[(4, ref('usl_service_erp.group_all_document_viewer'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+    <record id="ir_rule_conveyance_claim_multi_own" model="ir.rule">
+        <field name="name">Conveyance Claim Multi: Own Documents</field>
+        <field name="model_id" ref="model_conveyance_claim_multi"/>
+        <field name="domain_force">[('claim_by', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('usl_service_erp.group_conveyance_multi_own_viewer'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="ir_rule_conveyance_claim_multi_admin" model="ir.rule">
+        <field name="name">Conveyance Claim Multi: All Documents</field>
+        <field name="model_id" ref="model_conveyance_claim_multi"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('usl_service_erp.group_conveyance_multi_admin_viewer'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="ir_rule_conveyance_claim_multi_line_own" model="ir.rule">
+        <field name="name">Conveyance Claim Multi Line: Own Documents</field>
+        <field name="model_id" ref="model_conveyance_claim_multi_line"/>
+        <field name="domain_force">[('multi_claim_id.claim_by', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('usl_service_erp.group_conveyance_multi_own_viewer'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="ir_rule_conveyance_claim_multi_line_admin" model="ir.rule">
+        <field name="name">Conveyance Claim Multi Line: All Documents</field>
+        <field name="model_id" ref="model_conveyance_claim_multi_line"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('usl_service_erp.group_conveyance_multi_admin_viewer'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+</odoo>
+
+        <!--access.service.order.receive.delivery.report,access_service_order_receive_delivery_report,model_service_order_receive_delivery_report,base.group_user,1,1,1,1-->
+

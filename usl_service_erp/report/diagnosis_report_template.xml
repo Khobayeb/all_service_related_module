@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<template id="diagnosis_report_template">
+    <t t-call="web.basic_layout">
+        <t t-foreach="docs" t-as="o">
+
+            <!-- HEADER -->
+            <div style="text-align:center;">
+                <h3 style="font-weight:bold;">Diagnosis Report</h3>
+            </div>
+            <br/>
+            <br/>
+
+            <div class="row" style="font-size:13px; margin-bottom:10px;">
+                <div class="col-6">
+                    <p><strong>Service Order:</strong> <span t-field="o.order_id"/></p>
+                    <p><strong>Department:</strong> <span t-field="o.department_id"/></p>
+                    <p><strong>CSC:</strong> <span t-field="o.branch_location_id"/></p>
+                    <p><strong>Warehouse:</strong> <span t-field="o.warehouse_id"/></p>
+                    <p><strong>Item:</strong> <span t-field="o.item"/></p>
+
+                </div>
+                <div class="col-6">
+                    <p><strong>Customer:</strong> <span t-field="o.customer"/></p>
+                    <p><strong>Contact No:</strong> <span t-field="o.contact"/></p>
+                    <p><strong>Repair Status:</strong> <span t-field="o.repair_status_id"/></p>
+<!--                    <p><strong>Diagnosis Duration:</strong> <span t-field="o.diagnosis_duration"/></p>-->
+<!--                    <p><strong>Repair Duration:</strong> <span t-field="o.repair_duration"/></p>-->
+                </div>
+            </div>
+
+            <hr/>
+            <!-- Diagnosis Lines -->
+            <h4 style="margin:10px 0;">Diagnosis and Repair</h4>
+            <table style="width:100%; border:1px solid black; border-collapse:collapse; font-size:13px;">
+    <tbody>
+        <t t-foreach="o.diagnosis_repair_lines_ids" t-as="line">
+            <tr>
+                <td style="border:1px solid black; padding:4px;"><b>Diagnosis Status:</b></td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="line.diagnosis_status"/></td>
+                <td style="border:1px solid black; padding:4px;"><b>Defect Type:</b></td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="line.defect_type"/></td>
+            </tr>
+            <tr>
+                <td style="border:1px solid black; padding:4px;"><b>Failed Reason:</b></td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="line.diagnosis_reason"/></td>
+                <td style="border:1px solid black; padding:4px;"><b>Symptom:</b></td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="line.symptoms"/></td>
+            </tr>
+            <tr>
+                <td style="border:1px solid black; padding:4px;"><b>Engineer:</b></td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="line.engineer"/></td>
+                <td style="border:1px solid black; padding:4px;"><b>Solution Type:</b></td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="line.solution_type"/></td>
+            </tr>
+            <tr>
+                <td style="border:1px solid black; padding:4px;"><b>Possible Solution:</b></td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="line.possible_solution"/></td>
+                <td style="border:1px solid black; padding:4px;"><b>Learner ID:</b></td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="line.learner_id"/></td>
+            </tr>
+            <tr>
+                <td style="border:1px solid black; padding:4px;"><b>Observation:</b></td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="line.engineer_observation"/></td>
+                <td style="border:1px solid black; padding:4px;"><b>Attach Diagnosis Doc:</b></td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="line.attach_diagnosis_doc"/></td>
+            </tr>
+            <tr>
+                <td style="border:1px solid black; padding:4px;"><b>Customer Confirmation:</b></td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="line.customer_confirmation"/></td>
+                <td style="border:1px solid black; padding:4px;"><b>Faulty Tag:</b></td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="line.faulty_tag"/></td>
+            </tr>
+            <tr>
+                <td style="border:1px solid black; padding:4px;"><b>Remarks:</b></td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="line.remarks"/></td>
+                <td style="border:1px solid black; padding:4px;"><b>QA Status:</b></td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="line.qa_status"/></td>
+            </tr>
+            <tr>
+                <td style="border:1px solid black; padding:4px;"><b>QA Comments:</b></td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="line.qa_comments"/></td>
+                <td style="border:1px solid black; padding:4px;"></td>
+                <td style="border:1px solid black; padding:4px;"></td>
+            </tr>
+        </t>
+    </tbody>
+</table>
+
+
+<!--            <table style="width:100%; border:1px solid black; border-collapse:collapse; font-size:11px;">-->
+<!--                <thead>-->
+<!--                    <tr>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Diagnosis Status</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Defect Type</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Failed Reason</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Symptom</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Engineer</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Solution Type</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Possible Solution</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Learner ID</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Observation</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Attach Diagnosis Doc</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Customer Confirmation</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Faulty Tag</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Remarks</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">QA Status</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">QA Comments</th>-->
+<!--                    </tr>-->
+<!--                </thead>-->
+<!--                <tbody>-->
+<!--                    <t t-foreach="o.diagnosis_repair_lines_ids" t-as="line">-->
+<!--                        <tr>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="line.diagnosis_status"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="line.defect_type"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="line.diagnosis_reason"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="line.symptoms"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="line.engineer"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="line.solution_type"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="line.possible_solution"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="line.learner_id"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="line.engineer_observation"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="line.attach_diagnosis_doc"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="line.customer_confirmation"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="line.faulty_tag"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="line.remarks"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="line.qa_status"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="line.qa_comments"/></td>-->
+<!--                        </tr>-->
+<!--                    </t>-->
+<!--                </tbody>-->
+<!--            </table>-->
+
+            <br/>
+
+            <h4 style="margin:10px 0;">Necessary Parts</h4>
+            <table style="width:100%; border:1px solid black; border-collapse:collapse; font-size:13px;">
+    <tbody>
+        <t t-foreach="o.add_part_line" t-as="part">
+            <tr>
+                <td style="border:1px solid black; padding:4px;">Symptom</td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="part.symptom_id"/></td>
+                <td style="border:1px solid black; padding:4px;">Part</td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="part.part_id"/></td>
+            </tr>
+            <tr>
+                <td style="border:1px solid black; padding:4px;">Stock Type</td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="part.stock_type"/></td>
+                <td style="border:1px solid black; padding:4px;">Stock Availability</td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="part.stock_availability"/></td>
+
+            </tr>
+            <tr>
+                <td style="border:1px solid black; padding:4px;">Consumption Qty</td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="part.total_consume_qty"/></td>
+                <td style="border:1px solid black; padding:4px;">Defective Serial</td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="part.defective_sno"/></td>
+            </tr>
+            <tr>
+                <td style="border:1px solid black; padding:4px;">Consume Lot</td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="part.lot_id"/></td>
+                <td style="border:1px solid black; padding:4px;">Default Lots</td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="part.default_lot"/></td>
+            </tr>
+            <tr>
+                <td style="border:1px solid black; padding:4px;">Required Requisition Qty</td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="part.quantity"/></td>
+                <td style="border:1px solid black; padding:4px;">Request Requisition Qty</td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="part.request_qty"/></td>
+            </tr>
+            <tr>
+                <td style="border:1px solid black; padding:4px;">Unit Price</td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="part.unit_price"/></td>
+                <td style="border:1px solid black; padding:4px;">Total Price</td>
+                <td style="border:1px solid black; padding:4px;"> </td>
+            </tr>
+            <tr>
+                <td style="border:1px solid black; padding:4px;">Consume Qty</td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="part.consume_qty"/></td>
+                <td style="border:1px solid black; padding:4px;">PQ State</td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="part.pq_state"/></td>
+            </tr>
+            <tr>
+                <td style="border:1px solid black; padding:4px;">Receive Reference</td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="part.receive_picking_id"/></td>
+                <td style="border:1px solid black; padding:4px;"></td>
+                <td style="border:1px solid black; padding:4px;"></td>
+            </tr>
+        </t>
+    </tbody>
+</table>
+
+<!--            <table style="width:100%; border:1px solid black; border-collapse:collapse; font-size:11px;">-->
+<!--                <thead>-->
+<!--                    <tr>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Symptom</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Part</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Stock Type</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Defective Serial</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Consumption Qty</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Required Requisition Qty</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Unit Price</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Total Price</th>-->
+<!--                    </tr>-->
+<!--                </thead>-->
+<!--                <tbody>-->
+<!--                    <t t-foreach="o.add_part_line" t-as="part">-->
+<!--                        <tr>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="part.symptom_id"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="part.part_id"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="part.stock_type"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="part.defective_sno"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="part.total_consume_qty"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="part.quantity"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="part.unit_price"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="part.total_price"/></td>-->
+<!--                        </tr>-->
+<!--                    </t>-->
+<!--                </tbody>-->
+<!--            </table>-->
+<!--            <h4 style="margin:10px 0;">Competitive Statement</h4>-->
+<!--            <table style="width:100%; border:1px solid black; border-collapse:collapse; font-size:11px;">-->
+<!--                <thead>-->
+<!--                    <tr>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Purchase Request</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Competitive Statement</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Quotation</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Vendor</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Part</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Purchase Type</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Quantity</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Unit Price</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Lead Time Days</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Status</th>-->
+<!--                    </tr>-->
+<!--                </thead>-->
+<!--                <tbody>-->
+<!--                    <t t-foreach="o.price_query_line" t-as="part">-->
+<!--                        <tr>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="part.requisition_id"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="part.competitive_statement_id"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="part.quotation_name"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="part.vendor_id"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="part.product_id"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="part.purchase_type"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="part.quantity"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="part.unit_price"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="part.lead_time"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="part.state_id"/></td>-->
+<!--                        </tr>-->
+<!--                    </t>-->
+<!--                </tbody>-->
+<!--            </table>-->
+<!--            <h4 style="margin:10px 0;">PQ Collected Quotation Lines</h4>-->
+<!--            <table style="width:100%; border:1px solid black; border-collapse:collapse; font-size:11px;">-->
+<!--                <thead>-->
+<!--                    <tr>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Requisition No</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Quotation</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Vendor</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Product</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Purchase Type</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Quantity</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Unit Price</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Total</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Lead Time(days)</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Approve</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Select Quotation</th>-->
+<!--                    </tr>-->
+<!--                </thead>-->
+<!--                <tbody>-->
+<!--                    <t t-foreach="o.all_quotation_lines" t-as="part">-->
+<!--                        <tr>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="part.requisition_no"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="part.quotation_name"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="part.vendor_id"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="part.product_id"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="part.purchase_type"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="part.product_qty"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="part.unit_price"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="part.total"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="part.lead_time"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="part.approve_button"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="part.select_quotation"/></td>-->
+<!--                        </tr>-->
+<!--                    </t>-->
+<!--                </tbody>-->
+<!--            </table>-->
+<!--            <h4 style="margin:10px 0;">Price Query Chat</h4>-->
+<!--            <table style="width:100%; border:1px solid black; border-collapse:collapse; font-size:11px;">-->
+<!--                <thead>-->
+<!--                    <tr>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Product</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Diagnosis Repair</th>-->
+<!--                    </tr>-->
+<!--                </thead>-->
+<!--                <tbody>-->
+<!--                    <t t-foreach="o.price_query_chat_ids" t-as="part">-->
+<!--                        <tr>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="part.product_id"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="part.diagnosis_repair_id"/></td>-->
+<!--                        </tr>-->
+<!--                    </t>-->
+<!--                </tbody>-->
+<!--            </table>-->
+             <h4 style="margin:10px 0;">Consume Part</h4>
+            <table style="width:100%; border:1px solid black; border-collapse:collapse; font-size:13px;">
+    <tbody>
+        <t t-foreach="o.manual_consume_item_ids" t-as="parts">
+            <tr>
+                <td style="border:1px solid black; padding:4px;">Consumed Picking:</td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="parts.consumed_picking_id"/></td>
+                <td style="border:1px solid black; padding:4px;">Part:</td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="parts.product_id"/></td>
+            </tr>
+            <tr>
+                <td style="border:1px solid black; padding:4px;">Consumed Lots</td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="parts.allocated_lot"/></td>
+                <td style="border:1px solid black; padding:4px;">Default Lots</td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="parts.default_allocated_lot"/></td>
+            </tr>
+            <tr>
+                <td style="border:1px solid black; padding:4px;">Location</td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="parts.location_id"/></td>
+                <td style="border:1px solid black; padding:4px;">Default Location</td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="parts.deafault_location_id"/></td>
+            </tr>
+            <tr>
+                <td style="border:1px solid black; padding:4px;">Manual Consumed Lots</td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="parts.manual_consume_lot"/></td>
+                <td style="border:1px solid black; padding:4px;">Unconsumed Lots</td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="parts.lot_id"/></td>
+            </tr>
+            <tr>
+                 <td style="border:1px solid black; padding:4px;">Unconsumed Qty</td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="parts.return_qty"/></td>
+                <td style="border:1px solid black; padding:4px;">Consumed Lots</td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="parts.unconsumed_to_consume_lot"/></td>
+
+            </tr>
+            <tr>
+                <td style="border:1px solid black; padding:4px;">Consumed Quantity</td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="parts.consume_quantity"/></td>
+                <td style="border:1px solid black; padding:4px;">Consumed Status</td>
+                <td style="border:1px solid black; padding:4px;"><span t-field="parts.consumed_status"/></td>
+            </tr>
+        </t>
+    </tbody>
+</table>
+
+
+<!--            <table style="width:100%; border:1px solid black; border-collapse:collapse; font-size:11px;">-->
+<!--                <thead>-->
+<!--                    <tr>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Consumed Picking</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Part</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Consumed Lots</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Unconsumed Qty</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Location</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Unconsumed Lots</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Consumed Lots</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Consumed Quantity</th>-->
+<!--                        <th style="border:1px solid black; padding:4px;">Consumed Status</th>-->
+<!--                    </tr>-->
+<!--                </thead>-->
+<!--                <tbody>-->
+<!--                    <t t-foreach="o.manual_consume_item_ids" t-as="parts">-->
+<!--                        <tr>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="parts.consumed_picking_id"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="parts.product_id"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="parts.allocated_lot"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="parts.return_qty"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="parts.location_id"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="parts.lot_id"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="parts.unconsumed_to_consume_lot"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="parts.unconsumed_to_consume_return_qty"/></td>-->
+<!--                            <td style="border:1px solid black; padding:4px;"><span t-field="parts.consumed_status"/></td>-->
+<!--                        </tr>-->
+<!--                    </t>-->
+<!--                </tbody>-->
+<!--            </table>-->
+
+        </t>
+    </t>
+</template>
+</odoo>

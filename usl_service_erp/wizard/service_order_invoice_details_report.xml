@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_service_order_invoice_report_form" model="ir.ui.view">
+        <field name="name">service.order.invoice.details.form</field>
+        <field name="model">service.order.invoice.details</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="start_date" />
+                        <field name="service_order_id" widget="many2many_tags" options="{'no_open': True, 'no_create': True}"/>
+                        <field name="department_id" widget="many2many_tags" options="{'no_open': True, 'no_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="end_date" />
+                        <field name="company_id" options="{'no_create': True, 'no_open': True, 'no_create_edit': True}"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="print_excel_report" type="object" string="Print Excel Report" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_service_order_invoice_report" model="ir.actions.act_window">
+        <field name="name">Service Order Invoice Report</field>
+        <field name="res_model">service.order.invoice.details</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_service_order_invoice_report"
+              name="Service Order Invoice Details Report"
+              parent="menu_monitoring_report_root"
+              action="action_service_order_invoice_report"/>
+</odoo>
+

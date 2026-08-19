@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="onsite_engr_board_tree_view" model="ir.ui.view">
+        <field name="name">onsite.engr.board.list</field>
+        <field name="model">onsite.engr.board</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0">
+                <field name="name"/>
+                <field name="service_order"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'delivered'"
+                       decoration-info="state == 'draft'"/>
+                <field name="departments"/>
+            </list>
+        </field>
+    </record>
+
+
+    <record id="onsite_engr_board_form_view" model="ir.ui.view">
+        <field name="name">onsite.engr.board.form</field>
+        <field name="model">onsite.engr.board</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0">
+                <header>
+                    <field name="all_readonly" invisible="1"/>
+                    <field name="show_invoice_button" invisible="1"/>
+                    <field name="repair_status1" invisible="1"/>
+                    <field name="is_authorized" invisible="1"/>
+<!--                    <field name="invoice_created" invisible="1"/>-->
+<!--                    <field name="is_advance_payment_created" invisible="1"/>-->
+                    <button string="Start" type="object" name="btn_start" class="btn-primary" invisible="state != 'draft'"/>
+                    <button string="Verify Customer" type="object" name="btn_verify" class="btn-primary" invisible="is_authorized  or state !=  'in_progress'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,in_progress,job_start,delivered,cancelled"/>
+
+                    <button name="action_invoice" class="btn-secondary" string="Create Invoice"
+                            type="object" data-hotkey="q"
+                            invisible="hide_invoice or not show_invoice_button"/>
+
+                    <button string="Diagnosis Repair"
+                    type="object"
+                    name="action_diagnosis_repair"
+                    class="oe_highlight"
+                   invisible=" not is_authorized"/>
+
+                    <button string="Conveyance Claim"
+                            type="object"
+                            name="action_conveyance_claim"
+                            class="btn-secondary"
+                            invisible="state =='draft'"/>
+
+                    <button string="Complete Job"
+                    type="object"
+                    name="btn_complete"
+                    class="btn-secondary"
+                    invisible="state in ('draft', 'delivered')"/>
+
+                    <button name="action_register_payment" id="account_invoice_payment_btn"
+                                type="object" class="btn-secondary"
+                                context="{'dont_redirect_to_payments': True}"
+                                string="Collection Payment" data-hotkey="g"
+                                groups="account.group_account_invoice"/>
+
+<!--                    <button string="Diagnosis Repair " type="object" name="action_diagnosis_repair"/>-->
+
+<!--                    <button name="action_diagnosis_repair" id="account_invoice_payment_btn"-->
+<!--                                type="object" class="oe_highlight"-->
+<!--                                context="{'dont_redirect_to_payments': True}"-->
+<!--                                string="Collection Payment" data-hotkey="g"-->
+<!--                                groups="account.group_account_invoice"/>-->
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object" invisible="diagnosis_repair_count != 0" name="action_diagnosis_repair" icon="fa-bug">
+                            <div class="o_form_field o_stat_info">
+                                <div><field name="diagnosis_repair_count"/></div>
+                                <span class="o_stat_text">Diagnosis and Repair</span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" type="object" invisible="diagnosis_repair_count != 0" name="action_view_invoice" icon="fa-file">
+                            <div class="o_form_field o_stat_info">
+                                <div><field name="diagnosis_repair_count"/></div>
+                                <span class="o_stat_text">Invoices</span>
+                            </div>
+                        </button>
+                        <button class="button1 oe_stat_button" type="object" name="action_view_collection"
+                                icon="fa-usd" style="float: right; margin-left: 10px;">
+                            <div class="o_stat_info">
+                                <field name="collection_count" class="o_stat_value"/>
+                                <span class="o_stat_text" name="collection_count">Collection</span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" type="object" name="view_conveyance"
+                                icon='fa-money' invisible="conveyance_count == 0">
+                            <div class="o_form_field o_stat_info">
+                                <div>
+                                    <field name="conveyance_count"/>
+                                </div>
+                                <span class="o_stat_text">Conveyance</span>
+                            </div>
+                        </button>
+                        <button class="button1 oe_stat_button bg-muted" type="object"
+                                invisible="diagnosis_repair_count == 0"
+                                name="action_diagnosis_repair" icon="fa-bug" style="float: right; margin-left: 10px; min-width: 200px;">
+                            <div class="o_stat_info">
+                                <field name="diagnosis_repair_count" class="o_stat_value"/>
+                                <span class="o_stat_text" name="diagnosis_repair_count">Diagnosis and Repair</span>
+                            </div>
+                        </button>
+                    </div>
+<!--                    <div class="oe_button_box" name="button-box">-->
+<!--                        <button class="oe_stat_button" type="object" name="view_conveyance"-->
+<!--                                icon='fa-money' invisible="conveyance_count == 0">-->
+<!--                            <div class="o_form_field o_stat_info">-->
+<!--                                <div>-->
+<!--                                    <field name="conveyance_count"/>-->
+<!--                                </div>-->
+<!--                                <span class="o_stat_text">Conveyance</span>-->
+<!--                            </div>-->
+<!--                        </button>-->
+                        <!-- When there are no diagnosis and repair records -->
+
+<!--                        <button class="button1 oe_stat_button" type="object"-->
+<!--                                invisible="diagnosis_repair_count != 0"-->
+<!--                                string="Diagnosis and Repair" name="action_diagnosis_repair" icon="fa-bug" style="float: right; margin-left: 10px;">-->
+<!--                        </button>-->
+
+                        <!-- When there are diagnosis and repair records -->
+<!--                        <button class="button1 oe_stat_button bg-muted" type="object"-->
+<!--                                invisible="diagnosis_repair_count == 0"-->
+<!--                                name="action_diagnosis_repair" icon="fa-bug" style="float: right; margin-left: 10px;">-->
+<!--                            <span class="badge badge1" name="invoice_count">-->
+<!--                                <field name="diagnosis_repair_count" class="text"/>-->
+<!--                            </span>-->
+<!--                            <span class="o_stat_text" name="invoice_count">-->
+<!--                                Diagnosis and Repair-->
+<!--                            </span>-->
+<!--                        </button>-->
+<!--                        <div class="oe_button_box" name="button_box">-->
+<!--                            <button class="button1 oe_stat_button" type="object" name="action_view_invoice"-->
+<!--                                    icon="fa-file" style="float: right; margin-left: 10px;">-->
+<!--                                <div class="o_stat_info">-->
+<!--                                    <field name="invoice_count" class="o_stat_value"/>-->
+<!--                                    <span class="o_stat_text">Invoices</span>-->
+<!--                                </div>-->
+<!--                            </button>-->
+<!--                        </div>-->
+<!--                        <button class="button1 oe_stat_button" type="object" name="action_view_collection"-->
+<!--                                icon="fa-usd" style="float: right; margin-left: 10px;">-->
+<!--                            <div class="o_stat_info">-->
+<!--                                <field name="collection_count" class="o_stat_value"/>-->
+<!--                                <span class="o_stat_text" name="collection_count">Collection</span>-->
+<!--                            </div>-->
+<!--                        </button>-->
+
+<!--                    </div>-->
+
+                    <div class="oe_title">
+                        <h2>
+                            <field name="priority" widget="priority" style="pointer-events: none;" readonly="1"/>
+                        </h2>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="onsite_attachment_ids" string="Attachment"
+                                   widget="many2many_binary"/>
+                            <field name="onsite_eng_remarks"/>
+                        </group>
+                        <group>
+                            <field name="distance"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group string="Customer Information">
+                            <field name="customer_id" readonly="1"
+                                   options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                            <field name="retail"
+                                   options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                            <field name="phone"/>
+                            <field name="mobile"/>
+                            <field name="email"/>
+                        </group>
+                        <group string="Address">
+                            <field name="pickup_street"/>
+                            <field name="pickup_area"
+                                   options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                            <field name="pickup_district"
+                                   options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                            <field name="pickup_country"
+                                   options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                        </group>
+                    </group>
+                    <group string="Order Information">
+                        <group>
+                            <field name="service_order" readonly="1"
+                                   options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                            <field name="departments"  options="{'no_open':True, 'no_create':True, 'no_create_edit':True}" readonly="1"/>
+                            <field name="product_id" readonly="1"
+                                   options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                            <field name="max_reach_time" readonly="1"/>
+                            <field name="scheduled_date" readonly="1"/>
+                            <field name="eta"/>
+                            <field name="repair_status1" readonly="1" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                        </group>
+                        <group>
+                            <field name="assign_date" readonly="1"/>
+                            <field name="assigner_user_id" readonly="1"
+                                   options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                            <field name="remarks" readonly="1"/>
+                            <field name="reschedule_reason" readonly="1"/>
+                            <field name="cancel_reason" readonly="1"/>
+
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+<!--                <div class="oe_chatter">-->
+<!--                    <field name="message_follower_ids" widget="mail_followers"/>-->
+<!--                    <field name="activity_ids" widget="mail_activity"/>-->
+<!--                    <field name="message_ids" widget="mail_thread"/>-->
+<!--                    <field name="hide_invoice" invisible="1"/>-->
+<!--                    <field name="service_type" invisible="1"/>-->
+<!--                    <field name="branch_name" invisible="1"/>-->
+<!--                    <field name="departments" invisible="1"/>-->
+<!--                    <field name="origin_department" invisible="1"/>-->
+<!--&lt;!&ndash;                    <field name="repair_status1" invisible="1"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                    <field name="state" invisible="1"/>&ndash;&gt;-->
+<!--                </div>-->
+            </form>
+        </field>
+    </record>
+
+    <record id="onsite_engr_board_kanban_view" model="ir.ui.view">
+        <field name="name">onsite.engr.board.kanban</field>
+        <field name="model">onsite.engr.board</field>
+        <field name="arch" type="xml">
+            <kanban create="0" default_group_by="state" default_order="assign_date desc, priority desc" records_draggable="false">
+                <field name="state" readonly="1"/>
+                <field name="is_authorized" invisible="1"/>
+    <!--            <kanban create="0" default_group_by="job_type" records_draggable="false">-->
+                <field name="repair_status1"/> <!-- Add this line to include the repair_status1 field -->
+                <templates>
+                    <t t-name="card">
+                        <div t-attf-class="oe_kanban_global_click">
+                            <div class="col-12">
+                                <span class="float-right" style="font-size: 15px;">
+                                    <!-- Safely checking repair_status1 value -->
+                                    <t t-if="record.repair_status1.raw_value and record.repair_status1.raw_value == 'under_diagnosis'">
+                                        <span class="badge badge-warning">Under Diagnosis</span>
+                                    </t>
+                                    <t t-else="">
+                                        <field name="state" widget="label_selection"
+                                               options="{'classes': {'draft': 'info',
+                                                                     'delivered': 'success',
+                                                                     'in_progress': 'warning',
+                                                                     'cancelled': 'danger'}}"/>
+                                    </t>
+                                </span>
+                            </div>
+                            <div class="oe_kanban_details">
+                                <strong class="o_kanban_record_title">
+                                    <h4>
+                                        <field name="name"/>
+                                    </h4>
+                                </strong>
+
+                                <div class="row m-0 p-0">
+                                    <div class="col-md-6 p-0 pl-0">
+                                            <ul class="pl-0" style="padding-left: 0; list-style: none;">
+                                            <p style="font-size: 12px;">
+                                                <strong>SO No:<![CDATA[&nbsp;]]></strong>
+                                                <field name="service_order"/>
+                                            </p>
+                                            <p style="font-size: 12px;">
+                                                <strong>Assign Date:<![CDATA[&nbsp;]]></strong>
+                                                <field name="assign_date"/>
+                                            </p>
+                                            <p style="font-size: 12px;">
+                                                <strong>Priority:<![CDATA[&nbsp;]]></strong>
+                                                <field name="priority" widget="priority" readonly="1"/>
+                                            </p>
+                                            <p style="font-size: 12px;">
+                                                <strong>Max. Reach Time:<![CDATA[&nbsp;]]></strong>
+                                                <field name="formatted_max_reach_time"/>
+                                            </p>
+                                            <p style="font-size: 12px;">
+                                                <strong>Location:<![CDATA[&nbsp;]]></strong>
+                                                <field name="pickup_area"/>
+                                            </p>
+                                            </ul>
+                                    </div>
+
+                                    <div class="col-md-6 p-0 pr-0">
+                                        <div>
+                                            <ul class="pl-0" style="padding-left: 0; list-style: none;">
+                                            <p style="font-size: 12px;">
+                                                <strong>Assigned By:<![CDATA[&nbsp;]]></strong>
+                                                <field name="assigner_user_id"/>
+                                            </p>
+                                            <p style="font-size: 12px;">
+                                                <strong>Engineer:<![CDATA[&nbsp;]]></strong>
+                                                <field name="onsite_engineer"/>
+                                            </p>
+                                            <p style="font-size: 12px;">
+                                                <strong>ETA:<![CDATA[&nbsp;]]></strong>
+                                                <field name="eta"/>
+                                            </p>
+                                            <p style="font-size: 12px;">
+                                                <strong>Customer Name:<![CDATA[&nbsp;]]></strong>
+                                                <field name="customer_id"/>
+                                            </p>
+                                            <p style="font-size: 12px;">
+                                                <strong>Distance:<![CDATA[&nbsp;]]></strong>
+                                                <field name="distance"/>
+                                            </p>
+                                            <p style="font-size: 12px;">
+                                                <strong>Mobile:<![CDATA[&nbsp;]]></strong>
+                                                <field name="mobile"/>
+                                            </p>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p style="font-size: 12px;">
+                                        <strong>Product:<![CDATA[&nbsp;]]></strong>
+                                        <field name="product_id"/>
+                                    </p>
+                                </div>
+                                <div>
+                                    <p style="font-size: 12px;">
+                                        <strong>Repair Status:<![CDATA[&nbsp;]]></strong>
+                                        <field name="repair_status1"/>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="row mt-3">
+                                <div class="col-md-4 text-center">
+                                    <button name="btn_start_kanban" type="object" invisible="state !=  'draft'" class="btn btn-success">Start</button>
+                                </div>
+                                <div class="col-md-4 text-center">
+                                    <button name="btn_eta_kanban" type="object" class="btn btn-info" invisible="is_authorized">
+                                    <t t-if="record.eta.raw_value">
+                                        Reschedule
+                                    </t>
+                                    <t t-else="">
+                                        ETA
+                                    </t>
+                                </button>
+                                </div>
+                                <div class="col-md-4 text-center">
+<!--                                    <button name="btn_cancel_kanban" invisible="state in ('cancelled','delivered')" type="object" class="btn btn-danger">Cancel</button>-->
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="onsite_engr_board_filter_view" model="ir.ui.view">
+        <field name="name">onsite.engr.board.search</field>
+        <field name="model">onsite.engr.board</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="state"/>
+                <field name="service_order"/>
+                <field name="customer_id"/>
+                <field name="mobile"/>
+                <filter string="Pending Jobs" name="incomplete_jobs"
+                        domain="[('state', 'not in', ['delivered','cancelled'])]"
+                        help="Show only the jobs that are not complete"/>
+            </search>
+        </field>
+    </record>
+
+
+    <record id="action_onsite_engr_board" model="ir.actions.act_window">
+        <field name="name">Onsite Support</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">onsite.engr.board</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="onsite_engr_board_filter_view"/>
+        <field name="context">{'search_default_incomplete_jobs': 1}</field>
+    </record>
+    <record id="action_onsite_engr_board_user" model="ir.actions.act_window">
+        <field name="name">Onsite Support</field>
+        <field name="res_model">onsite.engr.board</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="onsite_engr_board_filter_view"/>
+        <field name="domain">[('onsite_engineer.id','=',uid)]</field>
+        <field name="context">{'search_default_incomplete_jobs': 1}</field>
+    </record>
+
+
+    <record id="action_dynamic_onsite_redirect" model="ir.actions.server">
+        <field name="name">Open Onsite View</field>
+        <field name="model_id" ref="usl_service_erp.model_onsite_engr_board"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_onsite_view()</field>
+    </record>
+
+    <menuitem id="menu_onsite_engr_board_all"
+              action="usl_service_erp.action_dynamic_onsite_redirect"
+              name="My Tasks (Onsite Support)"
+              parent="menu_onsite_master"
+              sequence="31"/>
+
+</odoo>
+

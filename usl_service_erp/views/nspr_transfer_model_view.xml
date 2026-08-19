@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- list View -->
+    <record id="view_nspr_parts_transfer_tree" model="ir.ui.view">
+        <field name="name">nspr.parts.transfer.list</field>
+        <field name="model">nspr.parts.transfer</field>
+        <field name="arch" type="xml">
+            <list string="Returnable Spare Parts Transfers">
+                <field name="branch_id"/>
+                <field name="transfer_to_branch"/>
+                <field name="partner_id"/>
+                <field name="picking_type_id"/>
+                <field name="schedule_date"/>
+<!--                <field name="location_id"/>-->
+<!--                <field name="location_dest_id"/>-->
+                <field name="nspr_no"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_nspr_parts_transfer_form" model="ir.ui.view">
+        <field name="name">nspr.parts.transfer.form</field>
+        <field name="model">nspr.parts.transfer</field>
+        <field name="arch" type="xml">
+            <form string="Returnable Spare Parts Transfer">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="branch_id"/>
+                            <field name="company_id"/>
+                            <field name="transfer_to_branch"/>
+                            <field name="partner_id"/>
+                            <field name="picking_type_id"/>
+                        </group>
+                        <group>
+                            <field name="schedule_date"/>
+                            <field name="location_id"/>
+                            <field name="location_dest_id"/>
+                            <field name="nspr_no"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="remarks"/>
+                    </group>
+
+                    <!-- Notebook Tab for Stock Move Lines -->
+                    <notebook>
+                        <page string="Stock Move Lines">
+                            <field name="stock_move_line">
+                                <list string="Stock Move Lines" editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="quantity"/>
+                                    <field name="location_id"/>
+<!--                                    <field name="location_dest_id"/>-->
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_nspr_parts_transfer" model="ir.actions.act_window">
+        <field name="name">Returnable Parts Transfer 2</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">nspr.parts.transfer</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+                    (0, 0, {'view_mode': 'list', 'view_id': ref('view_nspr_parts_transfer_tree')}),
+                    (0, 0, {'view_mode': 'form', 'view_id': ref('view_nspr_parts_transfer_form')})]"/>
+        <field name="help" type="html">
+            <p class="">Create New</p>
+        </field>
+    </record>
+
+    <!-- Menu Item -->
+    <menuitem id="menu_nspr_parts_transfer"
+              name="Returnable Parts Transfer 2"
+              action="action_nspr_parts_transfer"
+              parent="stock.menu_stock_warehouse_mgmt"
+              sequence="1000"/>
+
+</odoo>

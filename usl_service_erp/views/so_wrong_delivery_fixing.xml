@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- Form View -->
+        <record id="view_so_wrong_delivery_fixing_form" model="ir.ui.view">
+            <field name="name">so.wrong.delivery.fixing.form</field>
+            <field name="model">so.wrong.delivery.fixing</field>
+            <field name="arch" type="xml">
+                <form string="SO Wrong Delivery Fixing">
+                    <header>
+                        <field name="state" widget="statusbar"/>
+                        <button name="action_apply"
+                                type="object"
+                                string="Apply"
+                                class="btn-primary"
+                                invisible="state == 'apply'"/>
+                    </header>
+                    <sheet>
+                        <group>
+<!--                            <field name="service_order_id"/>-->
+                            <field name="lot_ids" widget="many2many_tags" required="1"/>
+                            <field name="domain_lot_ids" widget="many2many_tags" invisible="1"/>
+                        </group>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <!-- List View -->
+        <record id="view_so_wrong_delivery_fixing_tree" model="ir.ui.view">
+            <field name="name">so.wrong.delivery.fixing.list</field>
+            <field name="model">so.wrong.delivery.fixing</field>
+            <field name="arch" type="xml">
+                <list string="SO Wrong Delivery Fixing">
+                    <field name="state"/>
+<!--                    <field name="service_order_id"/>-->
+                    <field name="lot_ids" widget="many2many_tags"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="view_so_wrong_delivery_fixing_search" model="ir.ui.view">
+            <field name="name">so.wrong.delivery.fixing.search</field>
+            <field name="model">so.wrong.delivery.fixing</field>
+            <field name="arch" type="xml">
+                <search string="SO Wrong Delivery Fixing">
+                    <field name="state"/>
+<!--                    <field name="service_order_id"/>-->
+                    <field name="lot_ids"/>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_so_wrong_delivery_fixing" model="ir.actions.act_window">
+            <field name="name">SO Wrong Delivery Fixing</field>
+            <field name="res_model">so.wrong.delivery.fixing</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_so_wrong_delivery_fixing_search"/>
+        </record>
+
+        <!-- Menu -->
+<!--        <menuitem id="menu_so_wrong_delivery_fixing_root"-->
+<!--                  name="SO Wrong Delivery Fixing"-->
+<!--                  parent="usl_service_erp.menu_usl_service_erp_root"-->
+<!--                  sequence="100"/>-->
+
+        <menuitem id="menu_so_wrong_delivery_fixing"
+                  name="SO Wrong Delivery Fixing"
+                  parent="stock.menu_stock_warehouse_mgmt"
+                  action="action_so_wrong_delivery_fixing"
+                  groups="usl_service_erp.group_update_product_serial"
+                  sequence="78"/>
+    </data>
+</odoo>

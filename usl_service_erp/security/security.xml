@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="group_own_document_viewer" model="res.groups">
+            <field name="name">Own Document Viewer</field>
+        </record>
+
+
+        <!-- All Document Viewer -->
+        <record id="group_all_document_viewer" model="res.groups">
+            <field name="name">All Document Viewer</field>
+        </record>
+
+        <record model="ir.module.category" id="module_category_service_order">
+            <field name="name">Service Order</field>
+            <field name="description">Category For Service Order</field>
+            <!--            <field name="sequence">7</field>-->
+        </record>
+        <record id="group_service_order_reopen" model="res.groups">
+            <field name="name">Service Order Reopen</field>
+            <field name="category_id" ref="module_category_service_order"/>
+        </record>
+
+        <record id="group_service_engineer" model="res.groups">
+            <field name="name">Service Engineer</field>
+            <field name="category_id" ref="module_category_service_order"/>
+        </record>
+
+             <!-- Requisition allocated group -->
+        <record id="group_requisition_allocation_permission" model="res.groups">
+            <field name="name">Requisition Allocation Permission</field>
+            <field name="category_id" ref="module_category_service_order"/>
+        </record>
+
+        <record id="group_all_stock_admin" model="res.groups">
+            <field name="name">Stock Admin</field>
+            <field name="comment">The user can be edit Done Quantity in Advanced Item Requisition and Item Requisition</field>
+            <field name="category_id" ref="module_category_service_order"/>
+        </record>
+
+        <record id="group_procurement_price" model="res.groups">
+            <field name="name">Procurement Price Query User</field>
+            <field name="category_id" ref="module_category_service_order"/>
+        </record>
+
+        <!--        groups="usl_service_erp.group_service_order_draft_permission"-->
+
+        <record id="group_service_order_draft_permission" model="res.groups">
+            <field name="name">Service Order Draft Permission</field>
+            <field name="category_id" ref="module_category_service_order"/>
+        </record>
+
+        <record id="group_parts_claim_reset_to_draft" model="res.groups">
+            <field name="name">Parts/Labour Claim Draft Permission</field>
+            <field name="category_id" ref="module_category_service_order"/>
+        </record>
+
+        <record id="group_nsp_sales_return_reset_to_draft" model="res.groups">
+            <field name="name">NSP sales return Permission</field>
+            <field name="category_id" ref="module_category_service_order"/>
+        </record>
+
+        <record id="group_advance_item_req_reset_to_draft" model="res.groups">
+            <field name="name">Advance Item Requisition Reset To Draft</field>
+            <field name="category_id" ref="module_category_service_order"/>
+        </record>
+
+        <record id="group_bulk_field_service_reset_to_draft" model="res.groups">
+            <field name="name">Bulk Field Service Reset To Draft</field>
+            <field name="category_id" ref="module_category_service_order"/>
+        </record>
+
+        <record id="group_diagnosis_repair_reset_to_draft" model="res.groups">
+            <field name="name">Diagnosis Repair Reset To Draft</field>
+            <field name="category_id" ref="module_category_service_order"/>
+        </record>
+
+        <record id="group_onsite_engineer" model="res.groups">
+            <field name="name">Onsite Engineer</field>
+            <field name="category_id" ref="module_category_service_order"/>
+        </record>
+        <!--        <record model="ir.rule" id="onsite_engineer_rule">-->
+        <!--        <field name="name">Onsite Engineer Rule</field>-->
+        <!--        <field name="model_id" ref="model_onsite_engr_board"/>-->
+        <!--        <field name="domain_force">user.domain_pass()</field>-->
+        <!--&lt;!&ndash;        <field name="domain_force">[('onsite_engineer.id','=', user.id)]</field>&ndash;&gt;-->
+        <!--        <field name="groups" eval="[(4, ref('group_onsite_engineer'))]"/>-->
+        <!--    </record>-->
+        <record id="group_so_executive" model="res.groups">
+            <field name="name">Executive</field>
+            <field name="category_id" ref="module_category_service_order"/>
+        </record>
+        <record id="group_onsite_manager" model="res.groups">
+            <field name="name">Onsite Manager</field>
+            <field name="category_id" ref="module_category_service_order"/>
+        </record>
+        <!--        <record model="ir.rule" id="onsite_manager_rule">-->
+        <!--        <field name="name">Onsite Manager Rule</field>-->
+        <!--        <field name="model_id" ref="model_onsite_engr_board"/>-->
+        <!--        <field name="domain_force">user.domain_pass()</field>-->
+        <!--        <field name="groups" eval="[(4, ref('group_onsite_manager'))]"/>-->
+        <!--    </record>-->
+        <!--        <record id="rule_onsite_engineer_assigned_tasks" model="ir.rule">-->
+        <!--            <field name="name">Onsite Engineer Assigned Tasks</field>-->
+        <!--            <field name="model_id" ref="usl_service_erp.model_onsite_engr_board"/> &lt;!&ndash; Correct model reference &ndash;&gt;-->
+        <!--            <field name="domain_force">[-->
+        <!--                '|',-->
+        <!--                ('onsite_engineer', '=', user.id),-->
+        <!--                ('id', '!=', False) # Managers see all tasks (no restriction)-->
+        <!--                ]-->
+        <!--            </field>-->
+        <!--            <field name="groups"-->
+        <!--                   eval="[(4, ref('usl_service_erp.group_onsite_engineer'))]"/> &lt;!&ndash; Correct group reference &ndash;&gt;-->
+        <!--        </record>-->
+
+
+        <!--        <record id="group_front_desk" model="res.groups">-->
+        <!--            <field name="name">Front Desk</field>-->
+        <!--            <field name="category_id" ref="module_category_service_order"/>-->
+        <!--        </record>-->
+
+        <record id="group_access_sms" model="res.groups">
+            <field name="name">SMS ON/OFF</field>
+            <field name="category_id" ref="module_category_service_order"/>
+        </record>
+
+        <record id="group_service_manager" model="res.groups">
+            <field name="name">Service Manager</field>
+            <field name="category_id" ref="module_category_service_order"/>
+            <field name="implied_ids" eval="[(4, ref('group_service_engineer'))]"/>
+        </record>
+
+        <record id="group_service_order_modification" model="res.groups">
+            <field name="name">Service Order Modification</field>
+            <field name="category_id" ref="module_category_service_order"/>
+        </record>
+
+        <record id="group_pickup_man" model="res.groups">
+            <field name="name">Pickup Person</field>
+            <field name="category_id" ref="module_category_service_order"/>
+        </record>
+
+        <record id="group_pickup_manager" model="res.groups">
+            <field name="name">Pickup Manager</field>
+            <field name="category_id" ref="module_category_service_order"/>
+            <field name="implied_ids" eval="[(4, ref('group_pickup_man'))]"/>
+        </record>
+
+        <record id="group_QA_engineer" model="res.groups">
+            <field name="name">QA Engineer</field>
+            <field name="category_id" ref="module_category_service_order"/>
+        </record>
+
+        <record id="group_QA_manager" model="res.groups">
+            <field name="name">QA Manager</field>
+            <field name="category_id" ref="module_category_service_order"/>
+            <field name="implied_ids" eval="[(4, ref('group_QA_engineer'))]"/>
+        </record>
+        <record id="group_parts_claim_manager" model="res.groups">
+            <field name="name">Parts Claim Manager</field>
+            <field name="category_id" ref="module_category_service_order"/>
+            <!--            <field name="users" eval="[(4, ref('base.user_root'))]"/>  &lt;!&ndash; Add specific users by reference &ndash;&gt;-->
+        </record>
+        <!--        <record id="returnable_sp_transfer_approve" model="res.groups">-->
+        <!--            <field name="name">Returnable SP Transfer Approve</field>-->
+        <!--        </record>-->
+        <!--        <record id="spare_parts_transfer_rule" model="ir.rule">-->
+        <!--            <field name="name">User Spare Parts Transfer Rule</field>-->
+        <!--            <field name="model_id" ref="model_stock_picking"/>-->
+        <!--            <field name="domain_force">[('partner_id', '=', user.id),('nspr_spare_parts_transfer','=',True)]</field>-->
+        <!--            <field name="groups" eval="[(ref('returnable_sp_transfer_user'))]"/>-->
+        <!--        </record>-->
+        <!--        <record id="admin_spare_parts_transfer_rule" model="ir.rule">-->
+        <!--            <field name="name">Admin Spare Parts Transfer Rule</field>-->
+        <!--            <field name="model_id" ref="model_stock_picking"/>-->
+        <!--            <field name="domain_force">[]</field>-->
+        <!--            <field name="groups" eval="[(ref('returnable_sp_transfer_admin'))]"/>-->
+        <!--        </record>-->
+        <!--        <record id="module_category_service_order2" model="ir.module.category">-->
+        <!--            <field name="description">Helps you handle Service Order</field>-->
+        <!--            <field name="sequence">1</field>-->
+        <!--        </record>-->
+        <record model="ir.module.category" id="module_category_service_order2">
+            <field name="name">Service Order</field>
+            <field name="description">Category For Service Order</field>
+            <!--            <field name="sequence">7</field>-->
+        </record>
+        <record id="group_own_document" model="res.groups">
+            <field name="name">User: Own Documents Only</field>
+            <field name="category_id" ref="module_category_service_order2"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">the user will have access to his own data in the sales application.</field>
+        </record>
+
+        <record id="group_service_order_all_doc" model="res.groups">
+            <field name="name">User: All Documents</field>
+            <field name="category_id" ref="module_category_service_order2"/>
+            <field name="implied_ids" eval="[(4, ref('group_own_document'))]"/>
+            <field name="comment">the user will have access to all records of everyone in the sales application.</field>
+        </record>
+
+        <record id="group_sale_manager" model="res.groups">
+            <field name="name">Administrator</field>
+            <field name="comment">the user will have an access to the sales configuration as well as statistic
+                reports.
+            </field>
+            <field name="category_id" ref="module_category_service_order2"/>
+            <field name="implied_ids" eval="[(4, ref('group_service_order_all_doc'))]"/>
+            <field name="implied_ids" eval="[(4, ref('group_onsite_manager'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+        <record id="group_diagnosis_approval" model="res.groups">
+            <field name="name">Diagnosis Approval</field>
+            <field name="category_id" ref="module_category_service_order"/>
+        </record>
+
+        <record id="group_cancel_button_show" model="res.groups">
+            <field name="name">Cancel Button Show</field>
+        </record>
+
+        <record model="ir.module.category" id="module_service_order_configuration_permission">
+            <field name="name">SO Configration Permission</field>
+            <field name="description">SO Configration Permission</field>
+        </record>
+        <record id="group_service_order_configuration_permission_manager" model="res.groups">
+            <field name="name">Manager</field>
+            <field name="category_id" ref="module_service_order_configuration_permission"/>
+        </record>
+        <record id="group_update_product_serial" model="res.groups">
+            <field name="name">Update Product Serial</field>
+            <field name="category_id" ref="base.module_category_hidden"/>
+        </record>
+        <record id="group_all_approval_permission" model="res.groups">
+            <field name="name">Approval permission</field>
+            <field name="category_id" ref="module_category_service_order"/>
+        </record>
+
+        <record model="ir.module.category" id="module_category_conveyance_viewer">
+            <field name="name">Conveyance Viewer</field>
+            <field name="description">Conveyance Claim Multi visibility</field>
+        </record>
+        <record id="group_conveyance_multi_own_viewer" model="res.groups">
+            <field name="name">Own Document Viewer</field>
+            <field name="category_id" ref="module_category_conveyance_viewer"/>
+        </record>
+        <record id="group_conveyance_multi_admin_viewer" model="res.groups">
+            <field name="name">Admin Viewer</field>
+            <field name="category_id" ref="module_category_conveyance_viewer"/>
+        </record>
+    </data>
+</odoo>

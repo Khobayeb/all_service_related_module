@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_parts_claim_order_line_tree" model="ir.ui.view">
+    <field name="name">parts.claim.order.line.list</field>
+    <field name="model">parts.claim.order.line</field>
+    <field name="arch" type="xml">
+        <list string="Parts Claim Order Lines">
+            <field name="parts_claim_order_id" invisible="1"/>
+            <field name="product_id"/>
+            <field name="quantity"/>
+            <field name="location_id"/>
+            <field name="location_dest_id"/>
+            <field name="date"/>
+            <field name="origin"/>
+        </list>
+    </field>
+</record>
+<record id="view_parts_claim_order_line_form" model="ir.ui.view">
+    <field name="name">parts.claim.order.line.form</field>
+    <field name="model">parts.claim.order.line</field>
+    <field name="arch" type="xml">
+        <form string="Parts Claim Order Line">
+            <sheet>
+                <group>
+                    <field name="parts_claim_order_id" invisible="1" force_save="1"/>
+                    <field name="product_id" readonly="1" force_save="1"/>
+                    <field name="quantity" readonly="1" force_save="1"/>
+                    <field name="branch_id" readonly="1" force_save="1"/>
+                    <field name="unit_price"/>
+                    <field name="engineer"/>
+                    <field name="fixed_amt"/>
+                    <field name="distance_amount"/>
+                    <field name="total_labour_amt"/>
+                    <field name="so_id"/>
+                    <field name="unit_price_changed" invisible="1" force_save="1"/>
+                    <field name="def_unit_price" invisible="1" force_save="1"/>
+<!--                    <field name="labour_cost"/>-->
+                    <field name="last_purchase_price" readonly="1" force_save="1"/>
+                </group>
+                <group>
+                    <field name="location_id" readonly="1" force_save="1"/>
+                    <field name="location_dest_id" readonly="1" force_save="1"/>
+                    <field name="date" readonly="1" force_save="1"/>
+                    <field name="origin" readonly="1" force_save="1"/>
+                    <field name="total_price" readonly="1" force_save="1"/>
+                    <field name="brand_id" readonly="1" force_save="1"/>
+                    <field name="purchase_taxes" force_save="1"/>
+                    <field name="move_id"/>
+                    <field name="claim_id"/>
+                    <field name="serial_no" readonly="1" force_save="1"/>
+                    <field name="claimed_quantity" invisible="1" force_save="1"/>
+                </group>
+            </sheet>
+            <!-- Chatter -->
+                    <chatter/>
+        </form>
+    </field>
+</record>
+<record id="action_parts_claim_order_line" model="ir.actions.act_window">
+    <field name="name">Parts Claim Order Line</field>
+    <field name="res_model">parts.claim.order.line</field>
+    <field name="view_mode">list,form</field>
+    <field name="help" type="html">
+        <p class="o_view_nocontent_smiling_face">
+            Create your first Parts Claim Order Line.
+        </p>
+    </field>
+</record>
+<!--<menuitem id="menu_parts_claim_order_line_root" name="Parts Claim Order" parent="stock.menu_stock_root"/>-->
+
+<!--<menuitem id="menu_parts_claim_order_line" name="Parts Claim Order Lines"-->
+<!--          parent="menu_parts_claim_order_line_root" action="action_parts_claim_order_line"/>-->
+
+</odoo>

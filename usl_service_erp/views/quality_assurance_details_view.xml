@@ -1,0 +1,1484 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_service_order_quality_tree" model="ir.ui.view">
+        <field name="name">field.service.inherit.list</field>
+        <field name="model">field.service</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0">
+                <field name="order_no" width="100px"/>
+
+                <field name="qa" column_invisible="1" force_save="1"/>
+                <field name="qa_flag1" column_invisible="1"/>
+                <field name="qa_flag2" column_invisible="1"/>
+                <field name="current_branch" string="Current CSC"/>
+                <field name="departments"/>
+                <field name="order_date"/>
+                <field name="retail" optional="hide"/>
+                <field name="product_id"/>
+                <field name="imei_no"/>
+                <field name="communication_media" optional="hide"/>
+                <field name="p_delivery_date"/>
+                <field name="item_receive_status"/>
+                <field name="product_receive_date"/>
+                <field name="item_receive_branch"/>
+                <field name="warranty_status"/>
+                <field name="so_transfer"/>
+                <field name="repair_status1"/>
+                <field name="invoice" optional="hide"/>
+                <field name="p_date" optional="hide"/>
+                <field name="customer_id"/>
+                <field name="warranty_expiry_date_l" optional="hide"/>
+                <field name="warranty_expiry_date_p" optional="hide"/>
+                <field name="guaranty_expiry_date" optional="hide"/>
+                <field name="warranty_void_reason_1" optional="hide"/>
+                <field name="customer_remark" optional="hide"/>
+                <!--                <button name="action_test1" type="object"-->
+                <!--                        class="btn btn-link text-info" icon="fa-history" string="Qa"/>-->
+            </list>
+        </field>
+    </record>
+
+    <record id="view_service_order_quality_form" model="ir.ui.view">
+        <field name="name">field.service.form.quality</field>
+        <field name="model">field.service</field>
+        <!--        <field name="priority">1</field>-->
+        <field name="arch" type="xml">
+            <form class="oe_form_sheet_width_wider" delete="0" create="0">
+                <div role="alert" class="alert bg-muted" invisible="qa or from_logistic">
+                    <!--                    attrs="{'invisible':[('qa','=',True)]}"-->
+                    <div class="d-flex justify-content-center" invisible="not is_self_assign_show">QA is not assigned! Do you want to assign yourself as a
+                        QA?
+                    </div>
+
+                    <div class="d-flex justify-content-center" invisible="not is_self_assign_show">
+                        <button name="action_qa_assign" style="margin:5px;padding: 2px 15px  2px 15px;" type="object"
+                                class="oe_highlight bg-success">Yes
+                        </button>
+
+                        <button style="margin:5px;padding: 2px 15px  2px 15px;" name="action_qa_assign_cancel"
+                                type="object"
+                                class="bg-danger" invisible="not is_self_assign_show">No
+                        </button>
+                    </div>
+                </div>
+
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object" name="view_qa_engineer_assign" invisible="from_logistic"
+                                icon='fa-user'>
+                            <div class="o_form_field o_stat_info">
+                                <span class="o_stat_text">Assign QA Engineer</span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" type="object" name="view_pickup_man_assign" invisible="from_logistic !=True"
+                                icon='fa-user'>
+                            <div class="o_form_field o_stat_info">
+                                <div>
+                                    <field name="pickup_man_count"/>
+                                </div>
+                                <span class="o_stat_text">Assign Pickup Man</span>
+                            </div>
+                        </button>
+
+                        <button class="oe_stat_button" type="object" name="view_onsite_engr_assign" invisible="from_logistic != True"
+                                icon='fa-user'>
+                            <div class="o_form_field o_stat_info">
+                                <div>
+                                    <field name="onsite_engr_count"/>
+                                </div>
+                                <span class="o_stat_text">Assign Onsite Engineer</span>
+                            </div>
+                        </button>
+                    </div>
+                    <field name="is_self_assign_show" invisible="1"/>
+                    <field name="state" invisible="1"/>
+                    <field name="qa" invisible="1"/>
+                    <field name="qa_flag1" invisible="1"/>
+                    <field name="qa_flag2" invisible="1"/>
+                    <field name="from_logistic" invisible="1"/>
+
+                    <div class="border border-3 rounded p-3">
+                        <legend>SO Details:</legend>
+                        <div class="row d-flex">
+                             <div class="col col-md-2">
+                                <label for="order_no"/>
+                                <div>
+                                    <field name="order_no" class="oe_inline"/>
+                                </div>
+                            </div>
+                            <div class="col col-md-2" invisible="1">
+                                <label for="order_no"/>
+                                <div>
+                                    <field name="order_no" class="oe_inline" options="{'no_create': True, 'no_open': True}"/>
+                                </div>
+                            </div>
+                            <div class="col col-md-2">
+                                <label for="branch_name" options="{'no_create': True, 'no_open': True}"/>
+                                <div>
+                                    <field name="branch_name" class="oe_inline" force_save="1" options="{'no_create': True, 'no_open': True}"
+                                           readonly="True"/>
+                                </div>
+                            </div>
+                            <div class="col col-md-2">
+                                <label for="retail"/>
+                                <div>
+                                    <field name="retail" class="oe_inline" force_save="1" options="{'no_create': True, 'no_open': True}"
+                                           readonly="state =='approval'"/>
+                                </div>
+                            </div>
+                            <div class="col col-md-2">
+                                <label for="communication_media"/>
+                                <div>
+                                    <field name="communication_media" class="oe_inline" options="{'no_create': True, 'no_open': True}"
+                                           force_save="1" readonly="1"/>
+                                </div>
+                            </div>
+                            <div class="col col-md-2">
+                                <label for="service_type"/>
+                                <div>
+                                    <field name="service_type" class="oe_inline" options="{'no_create': True, 'no_open': True}"
+                                           force_save="1" readonly="1"/>
+                                </div>
+                            </div>
+                            <div class="col col-md-2">
+                                <label for="p_date"/>
+                                <div>
+                                    <field name="p_date" class="oe_inline"
+                                           force_save="1" readonly="1"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row d-flex">
+                            <div class="col col-md-2">
+                                <label for="imei_no"/>
+                                <div>
+                                    <field name="imei_no" force_save="1" readonly="1" class="oe_inline" options="{'no_create': True, 'no_open': True}"/>
+                                </div>
+                            </div>
+
+                            <div class="col col-md-2">
+                                <label for="invoice"/>
+                                <div>
+                                    <field name="invoice" class="oe_inline" options="{'no_create': True, 'no_open': True}"
+                                           force_save="1" readonly="1"/>
+                                </div>
+                            </div>
+                            <div class="col col-md-2">
+                                <label for="product_id"/>
+                                <div>
+                                    <field name="product_id" class="oe_inline" force_save="1" readonly="1" options="{'no_create': True, 'no_open': True}"
+                                    />
+                                </div>
+                            </div>
+                            <div class="col col-md-2">
+                                <label for="customer_id"/>
+                                <div>
+                                    <field name="customer_id" class="oe_inline" force_save="1" readonly="1" options="{'no_create': True, 'no_open': True}"
+                                    />
+                                </div>
+                            </div>
+                            <div class="col col-md-2">
+                                <label for="warranty_status"/>
+                                <div>
+                                    <field name="warranty_status" class="oe_inline" force_save="1" readonly="1" options="{'no_create': True, 'no_open': True}"
+                                    />
+                                </div>
+                            </div>
+                            <div class="col col-md-2">
+                                <label for="warranty_expiry_date_l"/>
+                                <div>
+                                    <field name="warranty_expiry_date_l"
+                                           force_save="1" readonly="1" class="oe_inline"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row d-flex">
+                            <div class="col col-md-2">
+                                <label for="warranty_expiry_date_p"/>
+                                <div>
+                                    <field name="warranty_expiry_date_p"
+                                           force_save="1" readonly="1" class="oe_inline"/>
+                                </div>
+                            </div>
+                            <div class="col col-md-2">
+                                <label for="guaranty_expiry_date"/>
+                                <div>
+                                    <field name="guaranty_expiry_date" class="oe_inline"
+                                           force_save="1" readonly="1"/>
+                                </div>
+                            </div>
+                            <div class="col col-md-2">
+                                <label for="warranty_void_reason_1"/>
+                                <div>
+                                    <field name="warranty_void_reason_1" class="oe_inline"
+                                           force_save="1" readonly="1"/>
+                                </div>
+                            </div>
+                            <div class="col col-md-2">
+                                <label for="departments"/>
+                                <div>
+                                    <field name="departments" class="oe_inline" options="{'no_create': True, 'no_open': True}"
+                                           force_save="1" readonly="1"/>
+                                </div>
+                            </div>
+                            <div class="col col-md-2">
+                                <label for="phone"/>
+                                <div>
+                                    <field name="phone" class="oe_inline" options="{'no_create': True, 'no_open': True}"
+                                           force_save="1" readonly="1"/>
+                                </div>
+                            </div>
+                            <div class="col col-md-2">
+                                <label for="p_delivery_date"/>
+                                <div>
+                                    <field name="p_delivery_date" class="oe_inline"
+                                           force_save="1" readonly="1"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row d-flex">
+                            <div class="col col-md-2">
+                                <label for="item_receive_branch"/>
+                                <div>
+                                    <field name="item_receive_branch" style="width:98% !important;" class="oe_inline" options="{'no_create': True, 'no_open': True}"
+                                           force_save="1"
+                                           readonly="True"/>
+                                </div>
+                            </div>
+                            <div class="col col-md-2">
+                                <label for="origin_branch" string="Origin CSC"/>
+                                <div>
+                                    <field name="origin_branch" string="Origin CSC" style="width:98% !important;" class="oe_inline"
+                                           force_save="1" options="{'no_create': True, 'no_open': True}"
+                                           readonly="True"/>
+                                </div>
+                            </div>
+                            <div class="col col-md-2">
+                                <label for="order_date"/>
+                                <div>
+                                    <field name="order_date" class="oe_inline" options="{'no_create': True, 'no_open': True}"/>
+                                </div>
+                            </div>
+
+                            <div class="col col-md-2">
+                                <label for="product_receive_date"/>
+                                <div>
+                                    <field name="product_receive_date" class="oe_inline" force_save="1" readonly="1"
+                                    />
+                                </div>
+                            </div>
+                            <div class="col col-md-2">
+                                <label for="remark"/>
+                                <div>
+                                    <field name="remark" class="oe_inline"
+                                           force_save="1" readonly="1"/>
+                                </div>
+                            </div>
+                            <div class="col col-md-2">
+                                <label for="repair_status1"/>
+                                <div>
+                                    <field name="repair_status1" readonly="state == 'approval'" options="{'no_create': True, 'no_open': True}"/>
+                                </div>
+                            </div>
+
+
+                        </div>
+                        <div class="row d-flex">
+                        </div>
+
+                    </div>
+                    <br></br>
+                    <div class="border border-3 rounded p-3">
+                        <legend>Problem Details</legend>
+
+                        <field name="symptoms_lines_ids" readonly="state == 'confirm'">
+                            <list editable="bottom">
+                                <field name="sl_no" readonly="1" invisible="1"/>
+                                <field name="symptoms"/>
+                                <field name="reason"/>
+                            </list>
+                            <form>
+                                <group>
+                                    <group>
+                                        <field name="sl_no" readonly="1" invisible="1"/>
+                                        <field name="symptoms"/>
+                                        <field name="reason"/>
+                                    </group>
+                                </group>
+                            </form>
+                        </field>
+
+
+                    </div>
+                    <br></br>
+                    <div class="border border-3 rounded p-3">
+                        <legend>Repair Details</legend>
+                        <field name="repair_details_ids" force_save="1" readonly="qa == False"
+                               style="overflow-x: scroll;">
+                            <list editable="bottom">
+                                <!-- Fields come from `diagnosis.details.history` -->
+                                <field name="engineer"/>
+                                <field name="rep_seq"/>
+                                <field name="symptoms"/>
+                                <field name="diagnosis_date"/>
+                            </list>
+                            <form>
+                                <field name="engineer"/>
+                                <field name="rep_seq"/>
+                                <field name="symptoms"/>
+                                <field name="diagnosis_date"/>
+                            </form>
+                        </field>
+                    </div>
+                    <br></br>
+                     <div class="border border-3 rounded p-3">
+                        <legend>Item Consumptions</legend>
+                        <field name="item_consumption_ids" force_save="1" readonly="not qa"
+                               style="overflow-x: scroll;">
+                            <list editable="bottom">
+                                <!-- Fields come from `consumption.details.history` -->
+                                <field name="product_id" options="{'no_create': True, 'no_open': True, 'no_create_edit': True}"/>
+                                <field name="consume_quantity"/>
+                                <field name="return_qty"/>
+                                <field name="stock_type"/>
+                                <field name="consumed_status"/>
+                            </list>
+<!--                              &lt;!&ndash; Only specific fields for Repair Details &ndash;&gt;-->
+<!--                                <field name="ref"/>-->
+<!--                                <field name="diagnosis_repair_ids"/>-->
+<!--                                <field name="item_consumption_line_ids"/>-->
+
+                            <form>
+                                <field name="product_id" options="{'no_create': True, 'no_open': True, 'no_create_edit': True}"/>
+                                <field name="consume_quantity"/>
+                                <field name="return_qty"/>
+                                <field name="consumed_picking_id" options="{'no_create': True, 'no_open': True, 'no_create_edit': True}"/>
+                                <field name="stock_type"/>
+                                <field name="consumed_status"/>
+                                <field name="allocated_lot"/>
+                                <field name="lot_id"/>
+                            </form>
+<!--                             &lt;!&ndash; The same fields can be shown in the form view &ndash;&gt;-->
+<!--                                <field name="ref"/>-->
+<!--                                <field name="diagnosis_repair_ids"/>-->
+<!--                                <field name="item_consumption_line_ids" widget="one2many_list"/>-->
+                        </field>
+                    </div>
+                    <br></br>
+<!--                    <div class="border border-3 rounded p-3">-->
+<!--                        <legend>QA Check List</legend>-->
+<!--                        <div class="col-md-4">-->
+<!--                                <group>-->
+<!--                                    <field name="qa_check_list_id"/>-->
+<!--                                </group>-->
+
+
+<!--                            </div>-->
+
+<!--                            <field name="qc_line_ids">-->
+<!--                                <tree editable="bottom">-->
+<!--                                    <field name="name"/>-->
+<!--                                    <field name="description1"/>-->
+<!--                                    <field name="checked"/>-->
+
+<!--                                </tree>-->
+<!--                                <form>-->
+<!--                                    <group>-->
+<!--                                        <group>-->
+
+<!--                                        </group>-->
+<!--                                        <group>-->
+<!--                                            <field name="name"/>-->
+<!--                                            <field name="description"/>-->
+<!--                                            <field name="checked"/>-->
+<!--                                        </group>-->
+<!--                                    </group>-->
+<!--                                </form>-->
+<!--                            </field>-->
+<!--                    </div>-->
+<!--                    <div class="border border-3 rounded p-3">-->
+<!--                        <legend>Remarks</legend>-->
+
+<!--                           <form>-->
+<!--                               <div class="row">-->
+<!--                                   <div class="col-6">-->
+<!--                                       <label for="user_id"/>-->
+<!--                                       <field name="user_id"/>-->
+<!--                                   </div>-->
+<!--                                   <div class="col-12">-->
+<!--                                        <label for="qa_remarks"/>-->
+<!--                                       <field name="qa_remarks"/>-->
+<!--                                   </div>-->
+<!--                               </div>-->
+
+
+
+<!--                           </form>-->
+
+<!--                    </div>-->
+
+                    <notebook>
+<!--                        <page string="QA Check List">-->
+<!--                            <div class="col-md-4">-->
+<!--                                <group>-->
+<!--                                    <field name="qa_check_list_id"/>-->
+<!--                                </group>-->
+
+
+<!--                            </div>-->
+
+<!--                            <field name="qc_line_ids">-->
+<!--                                <tree editable="bottom">-->
+<!--                                    <field name="name"/>-->
+<!--                                    <field name="description1"/>-->
+<!--                                    <field name="checked"/>-->
+
+<!--                                </tree>-->
+<!--                                <form>-->
+<!--                                    <group>-->
+<!--                                        <group>-->
+
+<!--                                        </group>-->
+<!--                                        <group>-->
+<!--                                            <field name="name"/>-->
+<!--                                            <field name="description"/>-->
+<!--                                            <field name="checked"/>-->
+<!--                                        </group>-->
+<!--                                    </group>-->
+<!--                                </form>-->
+<!--                            </field>-->
+<!--                        </page>-->
+<!--                        <page string="Quality Assurance Details">-->
+
+<!--                            <field name="qa_details_ids" force_save="1" attrs="{'readonly':[('qa','=',False)]}"-->
+<!--                                   style="overflow-x: scroll;">-->
+<!--                                <tree editable="bottom">-->
+<!--                                    <field name="order_id"/>-->
+<!--                                    <field name="create_date"/>-->
+<!--                                    <field name="rep_seq"/>-->
+<!--                                    <field name="product_id"/>-->
+<!--                                    <field name="warranty_status"/>-->
+<!--                                    <field name="symptoms"/>-->
+<!--                                    <field name="problem"/>-->
+<!--                                    <field name="order_date"/>-->
+<!--                                    <field name="diagnosis_date"/>-->
+<!--                                    <field name="service_charge"/>-->
+<!--                                    <field name="total_amount"/>-->
+<!--                                    <field name="customer_confirmaation"/>-->
+<!--                                    <field name="task_status" readonly="0"/>-->
+<!--                                    <field name="remarks"/>-->
+<!--                                    <field name="qa_status" readonly="0"/>-->
+<!--                                    <field name="qa_result" invisible="1"/>-->
+<!--                                    <field name="qa_comments"/>-->
+<!--                                    <field name="so_id" invisible="1"/>-->
+<!--                                    <field name="qa_remarks"/>-->
+<!--                                    <field name="qa_delivery_date"/>-->
+<!--                                </tree>-->
+<!--                                <form>-->
+<!--                                    <group>-->
+<!--                                        <group>-->
+<!--                                            <field name="order_id"/>-->
+<!--                                            <field name="create_date"/>-->
+<!--                                            <field name="rep_seq"/>-->
+<!--                                            <field name="product_id"/>-->
+<!--                                            <field name="warranty_status"/>-->
+<!--                                            <field name="symptoms"/>-->
+<!--                                            <field name="problem"/>-->
+<!--                                            <field name="order_date"/>-->
+<!--                                            <field name="diagnosis_date"/>-->
+<!--                                            <field name="service_charge"/>-->
+<!--                                            <field name="total_amount"/>-->
+<!--                                            <field name="customer_confirmaation"/>-->
+<!--                                            <field name="task_status" force_save="1" readonly="1"/>-->
+<!--                                            <field name="remarks"/>-->
+<!--                                            <field name="qa_status"/>-->
+<!--                                            <field name="qa_result" invisible="1"/>-->
+<!--                                            <field name="qa_comments"/>-->
+<!--                                            <field name="so_id" invisible="1"/>-->
+<!--                                            <field name="qa_remarks"/>-->
+<!--                                            <field name="qa_delivery_date"/>-->
+<!--                                        </group>-->
+<!--                                    </group>-->
+<!--                                </form>-->
+<!--                            </field>-->
+
+<!--                        </page>-->
+<!--                        <page string="Quality Assurance History">-->
+<!--                            <field name="qa_history_ids">-->
+<!--                                <tree editable="bottom">-->
+
+<!--                                    <field name="order_id" optional="hide"/>-->
+<!--                                    <field name="repair_status"/>-->
+<!--                                    <field name="create_date"/>-->
+<!--                                    <field name="created_by"/>-->
+<!--                                    <field name="qa_date"/>-->
+<!--                                    <field name="qa_status"/>-->
+<!--                                    <field name="qa_remarks"/>-->
+<!--                                    <field name="qa_comments"/>-->
+<!--                                    <field name="qa_delivery_date"/>-->
+<!--                                </tree>-->
+<!--                                <form>-->
+<!--                                    <group>-->
+<!--                                        <group>-->
+<!--                                            <field name="order_id" optional="hide"/>-->
+<!--                                            <field name="repair_status"/>-->
+<!--                                            <field name="create_date"/>-->
+<!--                                            <field name="created_by"/>-->
+<!--                                            <field name="qa_date"/>-->
+<!--                                            <field name="qa_status"/>-->
+<!--                                            <field name="qa_remarks"/>-->
+<!--                                            <field name="qa_comments"/>-->
+<!--                                            <field name="qa_delivery_date"/>-->
+<!--                                        </group>-->
+<!--                                    </group>-->
+<!--                                </form>-->
+<!--                            </field>-->
+<!--                        </page>-->
+
+                    </notebook>
+
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+    <!--    ir.actions.server-->
+
+    <record id="action_service_order_quality" model="ir.actions.server">
+        <field name="name">Quality Assurance</field>
+        <field name="model_id" ref="model_field_service"/>
+        <field name="state">code</field>
+
+        <field name="code">action = model._quality_assurance_view_render()</field>
+
+    </record>
+
+
+    <menuitem id="menu_quality_assurance"
+              name="Ready For QC"
+              parent="menu_qa_root"
+              groups="usl_service_erp.group_QA_manager"
+              action="action_service_order_quality"
+              sequence="1"/>
+
+    <!--<?xml version="1.0" encoding="utf-8"?>-->
+    <!--<odoo>-->
+    <!--    <record id="view_service_order_quality_tree" model="ir.ui.view">-->
+    <!--        <field name="name">field.service.inherit.tree</field>-->
+    <!--        <field name="model">field.service</field>-->
+    <!--        <field name="arch" type="xml">-->
+    <!--            <tree create="0">-->
+    <!--                <field name="order_no"/>-->
+
+    <!--                <field name="qa" invisible="1"/>-->
+    <!--                <field name="qa_flag1" invisible="1"/>-->
+    <!--                <field name="qa_flag2" invisible="1"/>-->
+    <!--                <field name="current_branch"/>-->
+    <!--                <field name="departments"/>-->
+    <!--                <field name="order_date"/>-->
+    <!--                <field name="retail" optional="hide"/>-->
+    <!--                <field name="product_id"/>-->
+    <!--                <field name="imei_no"/>-->
+    <!--                <field name="communication_media" optional="hide"/>-->
+    <!--                <field name="p_delivery_date"/>-->
+    <!--                <field name="item_receive_status"/>-->
+    <!--                <field name="product_receive_date"/>-->
+    <!--                <field name="item_receive_branch"/>-->
+    <!--                <field name="warranty_status"/>-->
+    <!--                <field name="so_transfer"/>-->
+    <!--                <field name="repair_status1"/>-->
+    <!--                <field name="invoice" optional="hide"/>-->
+    <!--                <field name="p_date" optional="hide"/>-->
+    <!--                <field name="customer_id"/>-->
+    <!--                <field name="warranty_expiry_date_l" optional="hide"/>-->
+    <!--                <field name="warranty_expiry_date_p" optional="hide"/>-->
+    <!--                <field name="guaranty_expiry_date" optional="hide"/>-->
+    <!--                <field name="warranty_void_reason_1" optional="hide"/>-->
+    <!--                <field name="customer_remark" optional="hide"/>-->
+    <!--                &lt;!&ndash;                <button name="action_test1" type="object"&ndash;&gt;-->
+    <!--                &lt;!&ndash;                        class="btn btn-link text-info" icon="fa-history" string="Qa"/>&ndash;&gt;-->
+    <!--            </tree>-->
+    <!--        </field>-->
+    <!--    </record>-->
+
+    <!--    <record id="view_service_order_quality_form" model="ir.ui.view">-->
+    <!--        <field name="name">field.service.form.quality</field>-->
+    <!--        <field name="model">field.service</field>-->
+    <!--        &lt;!&ndash;        <field name="priority">1</field>&ndash;&gt;-->
+    <!--        <field name="arch" type="xml">-->
+    <!--            <form class="oe_form_sheet_width_wider">-->
+    <!--                <div role="alert" class="alert bg-muted" attrs="{'invisible':[('qa','=',True)]}">-->
+    <!--                    &lt;!&ndash;                    attrs="{'invisible':[('qa','=',True)]}"&ndash;&gt;-->
+    <!--                    <div class="d-flex justify-content-center">QA is not assigned! Do you want to assign yourself as a-->
+    <!--                        QA?-->
+    <!--                    </div>-->
+
+    <!--                    <div class="d-flex justify-content-center">-->
+    <!--                        <button name="action_qa_assign" style="margin:5px;padding: 2px 15px  2px 15px;" type="object"-->
+    <!--                                class="oe_highlight bg-success">Yes-->
+    <!--                        </button>-->
+
+    <!--                        <button style="margin:5px;padding: 2px 15px  2px 15px;" name="action_qa_assign_cancel"-->
+    <!--                                type="object"-->
+    <!--                                class="bg-danger">No-->
+    <!--                        </button>-->
+    <!--                    </div>-->
+    <!--                </div>-->
+
+    <!--                <sheet>-->
+    <!--                    <div class="oe_button_box" name="button_box">-->
+    <!--                        <button class="oe_stat_button" type="object" name="view_qa_engineer_assign"-->
+    <!--                                icon='fa-user'>-->
+    <!--                            <div class="o_form_field o_stat_info">-->
+    <!--                                <div>-->
+    <!--                                    <field name="qa_engr_count"/>-->
+    <!--                                </div>-->
+    <!--                                <span class="o_stat_text">Assign QA Engineer</span>-->
+    <!--                            </div>-->
+    <!--                        </button>-->
+    <!--                    </div>-->
+    <!--                    <field name="state" invisible="1"/>-->
+    <!--                    <field name="qa" invisible="1"/>-->
+    <!--                    <field name="qa_flag1" invisible="1"/>-->
+    <!--                    <field name="qa_flag2" invisible="1"/>-->
+
+
+    <!--                    <div class="row d-flex">-->
+    <!--                        <div class="col col-md-2">-->
+    <!--                            <label for="order_no"/>-->
+    <!--                            <div>-->
+    <!--                                <field name="order_no" class="oe_inline"/>-->
+    <!--                            </div>-->
+    <!--                        </div>-->
+    <!--                        <div class="col col-md-2">-->
+    <!--                            <label for="branch_name"/>-->
+    <!--                            <div>-->
+    <!--                                <field name="branch_name" class="oe_inline" force_save="1"-->
+    <!--                                       readonly="True"/>-->
+    <!--                            </div>-->
+    <!--                        </div>-->
+    <!--                        <div class="col col-md-2">-->
+    <!--                            <label for="retail"/>-->
+    <!--                            <div>-->
+    <!--                                <field name="retail" class="oe_inline" force_save="1"-->
+    <!--                                       attrs="{'readonly': [('state', '=', 'approval')]}"/>-->
+    <!--                            </div>-->
+    <!--                        </div>-->
+    <!--                        <div class="col col-md-2">-->
+    <!--                            <label for="communication_media"/>-->
+    <!--                            <div>-->
+    <!--                                <field name="communication_media" class="oe_inline"-->
+    <!--                                       force_save="1" readonly="1"/>-->
+    <!--                            </div>-->
+    <!--                        </div>-->
+    <!--                        <div class="col col-md-2">-->
+    <!--                            <label for="service_type"/>-->
+    <!--                            <div>-->
+    <!--                                <field name="service_type" class="oe_inline"-->
+    <!--                                       force_save="1" readonly="1"/>-->
+    <!--                            </div>-->
+    <!--                        </div>-->
+    <!--                        <div class="col col-md-2">-->
+    <!--                            <label for="p_date"/>-->
+    <!--                            <div>-->
+    <!--                                <field name="p_date" class="oe_inline"-->
+    <!--                                       force_save="1" readonly="1"/>-->
+    <!--                            </div>-->
+    <!--                        </div>-->
+    <!--                    </div>-->
+    <!--                    <div class="row d-flex">-->
+    <!--                        <div class="col col-md-2">-->
+    <!--                            <label for="imei_no"/>-->
+    <!--                            <div>-->
+    <!--                                <field name="imei_no" force_save="1" readonly="1" class="oe_inline"/>-->
+    <!--                            </div>-->
+    <!--                        </div>-->
+
+    <!--                        <div class="col col-md-2">-->
+    <!--                            <label for="invoice"/>-->
+    <!--                            <div>-->
+    <!--                                <field name="invoice" class="oe_inline"-->
+    <!--                                       force_save="1" readonly="1"/>-->
+    <!--                            </div>-->
+    <!--                        </div>-->
+    <!--                        <div class="col col-md-2">-->
+    <!--                            <label for="product_id"/>-->
+    <!--                            <div>-->
+    <!--                                <field name="product_id" class="oe_inline" force_save="1" readonly="1"-->
+    <!--                                />-->
+    <!--                            </div>-->
+    <!--                        </div>-->
+    <!--                        <div class="col col-md-2">-->
+    <!--                            <label for="customer_id"/>-->
+    <!--                            <div>-->
+    <!--                                <field name="customer_id" class="oe_inline" force_save="1" readonly="1"-->
+    <!--                                />-->
+    <!--                            </div>-->
+    <!--                        </div>-->
+    <!--                        <div class="col col-md-2">-->
+    <!--                            <label for="warranty_status"/>-->
+    <!--                            <div>-->
+    <!--                                <field name="warranty_status" class="oe_inline" force_save="1" readonly="1"-->
+    <!--                                />-->
+    <!--                            </div>-->
+    <!--                        </div>-->
+    <!--                        <div class="col col-md-2">-->
+    <!--                            <label for="warranty_expiry_date_l"/>-->
+    <!--                            <div>-->
+    <!--                                <field name="warranty_expiry_date_l"-->
+    <!--                                       force_save="1" readonly="1" class="oe_inline"/>-->
+    <!--                            </div>-->
+    <!--                        </div>-->
+    <!--                    </div>-->
+    <!--                    <div class="row d-flex">-->
+    <!--                        <div class="col col-md-2">-->
+    <!--                            <label for="warranty_expiry_date_p"/>-->
+    <!--                            <div>-->
+    <!--                                <field name="warranty_expiry_date_p"-->
+    <!--                                       force_save="1" readonly="1" class="oe_inline"/>-->
+    <!--                            </div>-->
+    <!--                        </div>-->
+    <!--                        <div class="col col-md-2">-->
+    <!--                            <label for="guaranty_expiry_date"/>-->
+    <!--                            <div>-->
+    <!--                                <field name="guaranty_expiry_date" class="oe_inline"-->
+    <!--                                       force_save="1" readonly="1"/>-->
+    <!--                            </div>-->
+    <!--                        </div>-->
+    <!--                        <div class="col col-md-2">-->
+    <!--                            <label for="warranty_void_reason_1"/>-->
+    <!--                            <div>-->
+    <!--                                <field name="warranty_void_reason_1" class="oe_inline"-->
+    <!--                                       force_save="1" readonly="1"/>-->
+    <!--                            </div>-->
+    <!--                        </div>-->
+    <!--                        <div class="col col-md-2">-->
+    <!--                            <label for="departments"/>-->
+    <!--                            <div>-->
+    <!--                                <field name="departments" class="oe_inline"-->
+    <!--                                       force_save="1" readonly="1"/>-->
+    <!--                            </div>-->
+    <!--                        </div>-->
+    <!--                        <div class="col col-md-2">-->
+    <!--                            <label for="phone"/>-->
+    <!--                            <div>-->
+    <!--                                <field name="phone" class="oe_inline"-->
+    <!--                                       force_save="1" readonly="1"/>-->
+    <!--                            </div>-->
+    <!--                        </div>-->
+    <!--                        <div class="col col-md-2">-->
+    <!--                            <label for="p_delivery_date"/>-->
+    <!--                            <div>-->
+    <!--                                <field name="p_delivery_date" class="oe_inline"-->
+    <!--                                       force_save="1" readonly="1"/>-->
+    <!--                            </div>-->
+    <!--                        </div>-->
+    <!--                    </div>-->
+    <!--                    <div class="row d-flex">-->
+    <!--                        <div class="col col-md-2">-->
+    <!--                            <label for="item_receive_branch"/>-->
+    <!--                            <div>-->
+    <!--                                <field name="item_receive_branch" style="width:98% !important;" class="oe_inline"-->
+    <!--                                       force_save="1"-->
+    <!--                                       readonly="True"/>-->
+    <!--                            </div>-->
+    <!--                        </div>-->
+    <!--                        <div class="col col-md-2">-->
+    <!--                            <label for="origin_branch"/>-->
+    <!--                            <div>-->
+    <!--                                <field name="origin_branch" style="width:98% !important;" class="oe_inline"-->
+    <!--                                       force_save="1"-->
+    <!--                                       readonly="True"/>-->
+    <!--                            </div>-->
+    <!--                        </div>-->
+    <!--                        <div class="col col-md-2">-->
+    <!--                            <label for="order_date"/>-->
+    <!--                            <div>-->
+    <!--                                <field name="order_date" class="oe_inline"/>-->
+    <!--                            </div>-->
+    <!--                        </div>-->
+
+    <!--                        <div class="col col-md-2">-->
+    <!--                            <label for="product_receive_date"/>-->
+    <!--                            <div>-->
+    <!--                                <field name="product_receive_date" class="oe_inline" force_save="1" readonly="1"-->
+    <!--                                />-->
+    <!--                            </div>-->
+    <!--                        </div>-->
+    <!--                        <div class="col col-md-2">-->
+    <!--                            <label for="remark"/>-->
+    <!--                            <div>-->
+    <!--                                <field name="remark" class="oe_inline"-->
+    <!--                                       force_save="1" readonly="1"/>-->
+    <!--                            </div>-->
+    <!--                        </div>-->
+    <!--                        <div class="col col-md-2">-->
+    <!--                            <label for="repair_status1"/>-->
+    <!--                            <div>-->
+    <!--                                <field name="repair_status1" attrs="{'readonly': [('state', '=', 'approval')]}"/>-->
+    <!--                            </div>-->
+    <!--                        </div>-->
+
+
+    <!--                    </div>-->
+    <!--                    <div class="row d-flex">-->
+    <!--                    </div>-->
+
+    <!--                    <notebook>-->
+    <!--                        <page string="Symptoms">-->
+    <!--                            <field name="symptoms_lines_ids" attrs="{'readonly': [('state', '=', 'confirm')]}">-->
+    <!--                                <tree editable="bottom">-->
+    <!--                                    <field name="sl_no" readonly="1" invisible="1"/>-->
+    <!--                                    <field name="symptoms"/>-->
+    <!--                                    <field name="reason"/>-->
+    <!--                                </tree>-->
+    <!--                                <form>-->
+    <!--                                    <group>-->
+    <!--                                        <group>-->
+    <!--                                            <field name="sl_no" readonly="1" invisible="1"/>-->
+    <!--                                            <field name="symptoms"/>-->
+    <!--                                            <field name="reason"/>-->
+    <!--                                        </group>-->
+    <!--                                    </group>-->
+    <!--                                </form>-->
+    <!--                            </field>-->
+    <!--                        </page>-->
+    <!--                        <page string="Special Note">-->
+    <!--                            <field name="special_notes_ids">-->
+    <!--                                <tree editable="bottom">-->
+    <!--                                    <field name="sl_no" readonly="1"/>-->
+    <!--                                    <field name="wui"/>-->
+    <!--                                    <field name="wup"/>-->
+    <!--                                    <field name="bui"/>-->
+    <!--                                    <field name="bup"/>-->
+    <!--                                </tree>-->
+    <!--                                <form>-->
+    <!--                                    <group>-->
+    <!--                                        <group>-->
+    <!--                                            <field name="sl_no" readonly="1"/>-->
+    <!--                                            <field name="wui"/>-->
+    <!--                                            <field name="wup"/>-->
+    <!--                                        </group>-->
+    <!--                                        <group>-->
+    <!--                                            <field name="bui"/>-->
+    <!--                                            <field name="bup"/>-->
+    <!--                                        </group>-->
+    <!--                                    </group>-->
+    <!--                                </form>-->
+    <!--                            </field>-->
+    <!--                        </page>-->
+    <!--                        <page string="Previous Log History">-->
+    <!--                            <field name="previous_so_log_data">-->
+    <!--                                <tree>-->
+    <!--                                    <field name="so_number"/>-->
+    <!--                                    <field name="imei_no"/>-->
+    <!--                                    <field name="repair_status"/>-->
+    <!--                                    <field name="item_receive_branch"/>-->
+    <!--                                    <field name="service_order_date"/>-->
+    <!--                                    <field name="receive_by"/>-->
+    <!--                                    <field name="delivery_no"/>-->
+    <!--                                    <field name="delivery_date"/>-->
+    <!--                                    <field name="delivery_by"/>-->
+    <!--                                    <button type="object" string="Print Report" name="button_print_report"/>-->
+    <!--                                    &lt;!&ndash;                                    <field name="monitoring_data_id" invisible="1"/>&ndash;&gt;-->
+    <!--                                </tree>-->
+    <!--                            </field>-->
+    <!--                        </page>-->
+    <!--                                                <page string="QA Check List">-->
+    <!--                                                    <div class="col-md-4">-->
+    <!--                                                        <group>-->
+    <!--                                                            <field name="qa_check_list_id"/>-->
+    <!--                                                        </group>-->
+
+
+    <!--                                                    </div>-->
+
+    <!--                                                    <field name="qc_line_ids">-->
+    <!--                                                        <tree editable="bottom">-->
+    <!--                                                            <field name="name"/>-->
+    <!--                                                            <field name="description1"/>-->
+    <!--                                                            <field name="checked"/>-->
+
+    <!--                                                        </tree>-->
+    <!--                                                        <form>-->
+    <!--                                                            <group>-->
+    <!--                                                                <group>-->
+
+    <!--                                                                </group>-->
+    <!--                                                                <group>-->
+    <!--                                                                    <field name="name"/>-->
+    <!--                                                                    <field name="description"/>-->
+    <!--                                                                    <field name="checked"/>-->
+    <!--                                                                </group>-->
+    <!--                                                            </group>-->
+    <!--                                                        </form>-->
+    <!--                                                    </field>-->
+    <!--                                                </page>-->
+    <!--                                                <page string="Quality Assurance Details">-->
+
+    <!--                                                    <field name="qa_details_ids" force_save="1" attrs="{'readonly':[('qa','=',False)]}"-->
+    <!--                                                           style="width:1260px; overflow-x: scroll;">-->
+    <!--                                                        <tree editable="bottom">-->
+    <!--                                                            <field name="order_id"/>-->
+    <!--                                                            <field name="create_date"/>-->
+    <!--                                                            <field name="rep_seq"/>-->
+    <!--                                                            <field name="product_id"/>-->
+    <!--                                                            <field name="warranty_status"/>-->
+    <!--                                                            <field name="symptoms"/>-->
+    <!--                                                            <field name="problem"/>-->
+    <!--                                                            <field name="order_date"/>-->
+    <!--                                                            <field name="diagnosis_date"/>-->
+    <!--                                                            <field name="service_charge"/>-->
+    <!--                                                            <field name="total_amount"/>-->
+    <!--                                                            <field name="customer_confirmaation"/>-->
+    <!--                                                            <field name="task_status" readonly="0"/>-->
+    <!--                                                            <field name="remarks"/>-->
+    <!--                                                            <field name="qa_status" readonly="0"/>-->
+    <!--                                                            <field name="qa_result" invisible="1"/>-->
+    <!--                                                            <field name="qa_comments"/>-->
+    <!--                                                            <field name="so_id" invisible="1"/>-->
+    <!--                                                            <field name="qa_remarks"/>-->
+    <!--                                                            <field name="qa_delivery_date"/>-->
+    <!--                                                        </tree>-->
+    <!--                                                        <form>-->
+    <!--                                                            <group>-->
+    <!--                                                                <group>-->
+    <!--                                                                    <field name="order_id"/>-->
+    <!--                                                                    <field name="create_date"/>-->
+    <!--                                                                    <field name="rep_seq"/>-->
+    <!--                                                                    <field name="product_id"/>-->
+    <!--                                                                    <field name="warranty_status"/>-->
+    <!--                                                                    <field name="symptoms"/>-->
+    <!--                                                                    <field name="problem"/>-->
+    <!--                                                                    <field name="order_date"/>-->
+    <!--                                                                    <field name="diagnosis_date"/>-->
+    <!--                                                                    <field name="service_charge"/>-->
+    <!--                                                                    <field name="total_amount"/>-->
+    <!--                                                                    <field name="customer_confirmaation"/>-->
+    <!--                                                                    <field name="task_status" force_save="1" readonly="1"/>-->
+    <!--                                                                    <field name="remarks"/>-->
+    <!--                                                                    <field name="qa_status" />-->
+    <!--                                                                    <field name="qa_result" invisible="1"/>-->
+    <!--                                                                    <field name="qa_comments"/>-->
+    <!--                                                                    <field name="so_id" invisible="1"/>-->
+    <!--                                                                    <field name="qa_remarks"/>-->
+    <!--                                                                    <field name="qa_delivery_date"/>-->
+    <!--                                                                </group>-->
+    <!--                                                            </group>-->
+    <!--                                                        </form>-->
+    <!--                                                    </field>-->
+
+    <!--                                                </page>-->
+    <!--                                                <page string="Quality Assurance History">-->
+    <!--                                                    <field name="qa_history_ids">-->
+    <!--                                                        <tree editable="bottom">-->
+
+    <!--                                                            <field name="order_id" optional="hide"/>-->
+    <!--                                                            <field name="repair_status"/>-->
+    <!--                                                            <field name="create_date"/>-->
+    <!--                                                            <field name="created_by"/>-->
+    <!--                                                            <field name="qa_date"/>-->
+    <!--                                                            <field name="qa_status"/>-->
+    <!--                                                            <field name="qa_remarks"/>-->
+    <!--                                                            <field name="qa_comments"/>-->
+    <!--                                                            <field name="qa_delivery_date"/>-->
+    <!--                                                        </tree>-->
+    <!--                                                        <form>-->
+    <!--                                                            <group>-->
+    <!--                                                                <group>-->
+    <!--                                                                    <field name="order_id" optional="hide"/>-->
+    <!--                                                                    <field name="repair_status"/>-->
+    <!--                                                                    <field name="create_date"/>-->
+    <!--                                                                    <field name="created_by"/>-->
+    <!--                                                                    <field name="qa_date"/>-->
+    <!--                                                                    <field name="qa_status"/>-->
+    <!--                                                                    <field name="qa_remarks"/>-->
+    <!--                                                                    <field name="qa_comments"/>-->
+    <!--                                                                    <field name="qa_delivery_date"/>-->
+    <!--                                                                </group>-->
+    <!--                                                            </group>-->
+    <!--                                                        </form>-->
+    <!--                                                    </field>-->
+    <!--                                                </page>-->
+
+    <!--                    </notebook>-->
+
+    <!--                </sheet>-->
+
+    <!--            </form>-->
+    <!--        </field>-->
+    <!--    </record>-->
+
+    <!--    &lt;!&ndash;    ir.actions.server&ndash;&gt;-->
+
+    <!--    <record id="action_service_order_quality" model="ir.actions.server">-->
+    <!--        <field name="name">Quality Assurance</field>-->
+    <!--        <field name="model_id" ref="model_field_service"/>-->
+    <!--        <field name="state">code</field>-->
+
+    <!--        <field name="code">action = model._quality_assurance_view_render()</field>-->
+
+    <!--    </record>-->
+
+
+    <!--    <menuitem id="menu_quality_assurance"-->
+    <!--              name="Ready For QC"-->
+    <!--              parent="menu_qa_root"-->
+    <!--              groups="usl_service_erp.group_QA_manager"-->
+    <!--              action="action_service_order_quality"-->
+    <!--              sequence="1"/>-->
+
+
+    <!--    using domain force-->
+
+
+    <!--        <record id="action_qa_new" model="ir.actions.act_window">-->
+    <!--            <field name="type">ir.actions.act_window</field>-->
+    <!--            <field name="name">Quality Assurance</field>-->
+    <!--            <field name="res_model">field.service</field>-->
+    <!--            <field name="view_mode">tree,form</field>-->
+    <!--            <field name="domain">['|',-->
+    <!--                        ('repair_status1', '=', 'Ready For QC'),-->
+    <!--                        ('repair_status1', '=', 'Under QC')]</field>-->
+    <!--            <field name="context">{}</field>-->
+    <!--            &lt;!&ndash;         <field name="domain">[('picking_type_code','=','internal'),('state','=','assigned')]</field>&ndash;&gt;-->
+    <!--            <field name="view_ids" eval="[(5, 0, 0),-->
+    <!--                    (0, 0, {'view_mode': 'tree', 'view_id': ref('usl_service_erp.view_service_order_quality_tree')}),-->
+    <!--                    (0, 0, {'view_mode': 'form', 'view_id': ref('usl_service_erp.view_service_order_quality_form')})]"/>-->
+    <!--            <field name="help" type="html">-->
+    <!--                <p class="">Create Service Order transfer</p>-->
+    <!--            </field>-->
+    <!--        </record>-->
+
+    <!--            <record model="ir.rule" id="so_tree_rule1">-->
+    <!--                <field name="name">SO Tree Rule</field>-->
+    <!--                <field name="model_id" ref="model_field_service"/>-->
+
+    <!--                <field eval="True" name="global"/>-->
+    <!--                <field name="domain_force">user.get_so_domain()</field>-->
+    <!--            </record>-->
+
+
+    <!--            <menuitem id="QA_id_new"-->
+    <!--                      name="My Task QA"-->
+    <!--                      action="action_qa_new"-->
+    <!--                      parent="menu_task_manager"-->
+    <!--                      sequence="105"/>-->
+</odoo>
+
+        <!--<?xml version="1.0" encoding="utf-8"?>-->
+        <!--<odoo>-->
+        <!--    <record id="view_service_order_quality_tree" model="ir.ui.view">-->
+        <!--        <field name="name">field.service.inherit.tree</field>-->
+        <!--        <field name="model">field.service</field>-->
+        <!--        <field name="arch" type="xml">-->
+        <!--            <tree create="0">-->
+        <!--                <field name="order_no"/>-->
+
+        <!--                <field name="qa" invisible="1"/>-->
+        <!--                <field name="current_branch"/>-->
+        <!--                <field name="departments"/>-->
+        <!--                <field name="order_date"/>-->
+        <!--                <field name="retail" optional="hide"/>-->
+        <!--                <field name="product_id"/>-->
+        <!--                <field name="imei_no"/>-->
+        <!--                <field name="communication_media" optional="hide"/>-->
+        <!--                <field name="p_delivery_date"/>-->
+        <!--                <field name="item_receive_status"/>-->
+        <!--                <field name="product_receive_date"/>-->
+        <!--                <field name="item_receive_branch"/>-->
+        <!--                <field name="warranty_status"/>-->
+        <!--                <field name="so_transfer"/>-->
+        <!--                <field name="repair_status1"/>-->
+        <!--                <field name="invoice" optional="hide"/>-->
+        <!--                <field name="p_date" optional="hide"/>-->
+        <!--                <field name="customer_id"/>-->
+        <!--                <field name="warranty_expiry_date_l" optional="hide"/>-->
+        <!--                <field name="warranty_expiry_date_p" optional="hide"/>-->
+        <!--                <field name="guaranty_expiry_date" optional="hide"/>-->
+        <!--                <field name="warranty_void_reason_1" optional="hide"/>-->
+        <!--                <field name="customer_remark" optional="hide"/>-->
+        <!--                &lt;!&ndash;                <button name="action_test1" type="object"&ndash;&gt;-->
+        <!--                &lt;!&ndash;                        class="btn btn-link text-info" icon="fa-history" string="Qa"/>&ndash;&gt;-->
+        <!--            </tree>-->
+        <!--        </field>-->
+        <!--    </record>-->
+
+        <!--    <record id="view_service_order_quality_form" model="ir.ui.view">-->
+        <!--        <field name="name">field.service.form.quality</field>-->
+        <!--        <field name="model">field.service</field>-->
+        <!--        <field name="priority">1</field>-->
+        <!--        <field name="arch" type="xml">-->
+        <!--            <form class="oe_form_sheet_width_wider">-->
+        <!--                <div role="alert" class="alert alert-danger"-->
+        <!--                     style="height:40px,width:30px,margin-bottom:1px;"-->
+        <!--                     attrs="{'invisible':[('qa','=',True)]}">-->
+        <!--                    QA is not assigned! Do you want to assign yourself as a QA?-->
+        <!--                    <button name="assign_qa" style="margin:5px;padding: 2px 15px  2px 15px;" type="object"-->
+        <!--                            class="oe_highlight">Yes-->
+        <!--                    </button>-->
+
+        <!--                    <button style="margin:5px;padding: 2px 15px  2px 15px;" name="not_assign_qa" type="object"-->
+        <!--                            class="bg-secondary">No-->
+        <!--                    </button>-->
+
+        <!--                </div>-->
+        <!--                <sheet>-->
+        <!--                    <field name="state" invisible="1"/>-->
+        <!--                    <field name="qa" invisible="1"/>-->
+
+
+        <!--                    <div class="row d-flex">-->
+        <!--                        <div class="col col-md-2">-->
+        <!--                            <label for="order_no"/>-->
+        <!--                            <div>-->
+        <!--                                <field name="order_no" class="oe_inline"/>-->
+        <!--                            </div>-->
+        <!--                        </div>-->
+        <!--                        <div class="col col-md-2">-->
+        <!--                            <label for="branch_name"/>-->
+        <!--                            <div>-->
+        <!--                                <field name="branch_name" class="oe_inline" force_save="1"-->
+        <!--                                       readonly="True"/>-->
+        <!--                            </div>-->
+        <!--                        </div>-->
+        <!--                        <div class="col col-md-2">-->
+        <!--                            <label for="retail"/>-->
+        <!--                            <div>-->
+        <!--                                <field name="retail" class="oe_inline" force_save="1"-->
+        <!--                                       attrs="{'readonly': [('state', '=', 'approval')]}"/>-->
+        <!--                            </div>-->
+        <!--                        </div>-->
+        <!--                        <div class="col col-md-2">-->
+        <!--                            <label for="communication_media"/>-->
+        <!--                            <div>-->
+        <!--                                <field name="communication_media" class="oe_inline"-->
+        <!--                                       force_save="1" readonly="1"/>-->
+        <!--                            </div>-->
+        <!--                        </div>-->
+        <!--                        <div class="col col-md-2">-->
+        <!--                            <label for="service_type"/>-->
+        <!--                            <div>-->
+        <!--                                <field name="service_type" class="oe_inline"-->
+        <!--                                       force_save="1" readonly="1"/>-->
+        <!--                            </div>-->
+        <!--                        </div>-->
+        <!--                        <div class="col col-md-2">-->
+        <!--                            <label for="p_date"/>-->
+        <!--                            <div>-->
+        <!--                                <field name="p_date" class="oe_inline"-->
+        <!--                                       force_save="1" readonly="1"/>-->
+        <!--                            </div>-->
+        <!--                        </div>-->
+        <!--                    </div>-->
+        <!--                    <div class="row d-flex">-->
+        <!--                        <div class="col col-md-2">-->
+        <!--                            <label for="imei_no"/>-->
+        <!--                            <div>-->
+        <!--                                <field name="imei_no" force_save="1" readonly="1" class="oe_inline"/>-->
+        <!--                            </div>-->
+        <!--                        </div>-->
+
+        <!--                        <div class="col col-md-2">-->
+        <!--                            <label for="invoice"/>-->
+        <!--                            <div>-->
+        <!--                                <field name="invoice" class="oe_inline"-->
+        <!--                                       force_save="1" readonly="1"/>-->
+        <!--                            </div>-->
+        <!--                        </div>-->
+        <!--                        <div class="col col-md-2">-->
+        <!--                            <label for="product_id"/>-->
+        <!--                            <div>-->
+        <!--                                <field name="product_id" class="oe_inline" force_save="1" readonly="1"-->
+        <!--                                />-->
+        <!--                            </div>-->
+        <!--                        </div>-->
+        <!--                        <div class="col col-md-2">-->
+        <!--                            <label for="customer_id"/>-->
+        <!--                            <div>-->
+        <!--                                <field name="customer_id" class="oe_inline" force_save="1" readonly="1"-->
+        <!--                                />-->
+        <!--                            </div>-->
+        <!--                        </div>-->
+        <!--                        <div class="col col-md-2">-->
+        <!--                            <label for="warranty_status"/>-->
+        <!--                            <div>-->
+        <!--                                <field name="warranty_status" class="oe_inline" force_save="1" readonly="1"-->
+        <!--                                />-->
+        <!--                            </div>-->
+        <!--                        </div>-->
+        <!--                        <div class="col col-md-2">-->
+        <!--                            <label for="warranty_expiry_date_l"/>-->
+        <!--                            <div>-->
+        <!--                                <field name="warranty_expiry_date_l"-->
+        <!--                                       force_save="1" readonly="1" class="oe_inline"/>-->
+        <!--                            </div>-->
+        <!--                        </div>-->
+        <!--                    </div>-->
+        <!--                    <div class="row d-flex">-->
+        <!--                        <div class="col col-md-2">-->
+        <!--                            <label for="warranty_expiry_date_p"/>-->
+        <!--                            <div>-->
+        <!--                                <field name="warranty_expiry_date_p"-->
+        <!--                                       force_save="1" readonly="1" class="oe_inline"/>-->
+        <!--                            </div>-->
+        <!--                        </div>-->
+        <!--                        <div class="col col-md-2">-->
+        <!--                            <label for="guaranty_expiry_date"/>-->
+        <!--                            <div>-->
+        <!--                                <field name="guaranty_expiry_date" class="oe_inline"-->
+        <!--                                       force_save="1" readonly="1"/>-->
+        <!--                            </div>-->
+        <!--                        </div>-->
+        <!--                        <div class="col col-md-2">-->
+        <!--                            <label for="warranty_void_reason_1"/>-->
+        <!--                            <div>-->
+        <!--                                <field name="warranty_void_reason_1" class="oe_inline"-->
+        <!--                                       force_save="1" readonly="1"/>-->
+        <!--                            </div>-->
+        <!--                        </div>-->
+        <!--                        <div class="col col-md-2">-->
+        <!--                            <label for="departments"/>-->
+        <!--                            <div>-->
+        <!--                                <field name="departments" class="oe_inline"-->
+        <!--                                       force_save="1" readonly="1"/>-->
+        <!--                            </div>-->
+        <!--                        </div>-->
+        <!--                        <div class="col col-md-2">-->
+        <!--                            <label for="phone"/>-->
+        <!--                            <div>-->
+        <!--                                <field name="phone" class="oe_inline"-->
+        <!--                                       force_save="1" readonly="1"/>-->
+        <!--                            </div>-->
+        <!--                        </div>-->
+        <!--                        <div class="col col-md-2">-->
+        <!--                            <label for="p_delivery_date"/>-->
+        <!--                            <div>-->
+        <!--                                <field name="p_delivery_date" class="oe_inline"-->
+        <!--                                       force_save="1" readonly="1"/>-->
+        <!--                            </div>-->
+        <!--                        </div>-->
+        <!--                    </div>-->
+        <!--                    <div class="row d-flex">-->
+        <!--                        <div class="col col-md-2">-->
+        <!--                            <label for="order_date"/>-->
+        <!--                            <div>-->
+        <!--                                <field name="order_date" class="oe_inline"/>-->
+        <!--                            </div>-->
+        <!--                        </div>-->
+        <!--                        <div class="col col-md-2">-->
+        <!--                            <label for="item_receive_branch"/>-->
+        <!--                            <div>-->
+        <!--                                <field name="item_receive_branch" style="width:98% !important;" class="oe_inline"-->
+        <!--                                       force_save="1"-->
+        <!--                                       readonly="True"/>-->
+        <!--                            </div>-->
+        <!--                        </div>-->
+        <!--                        <div class="col col-md-2">-->
+        <!--                            <label for="product_receive_date"/>-->
+        <!--                            <div>-->
+        <!--                                <field name="product_receive_date" class="oe_inline" force_save="1" readonly="1"-->
+        <!--                                />-->
+        <!--                            </div>-->
+        <!--                        </div>-->
+        <!--                        <div class="col col-md-6">-->
+        <!--                            <label for="remark"/>-->
+        <!--                            <div>-->
+        <!--                                <field name="remark" style="width:100% !important;" class="oe_inline"-->
+        <!--                                       force_save="1" readonly="1"/>-->
+        <!--                            </div>-->
+        <!--                        </div>-->
+        <!--                        <div class="col col-md-6">-->
+        <!--                            <label for="repair_status1"/>-->
+        <!--                            <div>-->
+        <!--                                <field name="repair_status1" attrs="{'readonly': [('state', '=', 'approval')]}"/>-->
+        <!--                            </div>-->
+        <!--                        </div>-->
+
+
+        <!--                    </div>-->
+        <!--                    <div class="row d-flex">-->
+        <!--                    </div>-->
+
+        <!--                    <notebook>-->
+
+        <!--                        <page string="QA Check List">-->
+        <!--                            <div class="col-md-4">-->
+        <!--                                <group>-->
+        <!--                                    <field name="qa_check_list_id"/>-->
+        <!--                                </group>-->
+
+
+        <!--                            </div>-->
+
+        <!--                            <field name="qc_line_ids">-->
+        <!--                                <tree editable="bottom">-->
+        <!--                                    <field name="name"/>-->
+        <!--                                    <field name="description1"/>-->
+        <!--                                    <field name="checked"/>-->
+
+        <!--                                </tree>-->
+        <!--                                <form>-->
+        <!--                                    <group>-->
+        <!--                                        <group>-->
+
+        <!--                                        </group>-->
+        <!--                                        <group>-->
+        <!--                                            <field name="name"/>-->
+        <!--                                            <field name="description"/>-->
+        <!--                                            <field name="checked"/>-->
+        <!--                                        </group>-->
+        <!--                                    </group>-->
+        <!--                                </form>-->
+        <!--                            </field>-->
+        <!--                        </page>-->
+        <!--                        <page string="Quality Assurance Details">-->
+
+        <!--                            <field name="qa_details_ids" force_save="1" attrs="{'readonly':[('qa','=',False)]}"-->
+        <!--                                   style="width:1260px; overflow-x: scroll;">-->
+        <!--                                <tree editable="bottom">-->
+        <!--                                    <field name="order_id"/>-->
+        <!--                                    <field name="create_date"/>-->
+        <!--                                    <field name="rep_seq"/>-->
+        <!--                                    <field name="product_id"/>-->
+        <!--                                    <field name="warranty_status"/>-->
+        <!--                                    <field name="symptoms"/>-->
+        <!--                                    <field name="problem"/>-->
+        <!--                                    <field name="order_date"/>-->
+        <!--                                    <field name="diagnosis_date"/>-->
+        <!--                                    <field name="service_charge"/>-->
+        <!--                                    <field name="total_amount"/>-->
+        <!--                                    <field name="customer_confirmaation"/>-->
+        <!--                                    <field name="task_status"/>-->
+        <!--                                    <field name="remarks"/>-->
+        <!--                                    <field name="qa_status"/>-->
+        <!--                                    <field name="qa_result" invisible="1"/>-->
+        <!--                                    <field name="qa_comments"/>-->
+        <!--                                    <field name="so_id" invisible="1"/>-->
+        <!--                                    <field name="qa_remarks"/>-->
+        <!--                                    <field name="qa_delivery_date"/>-->
+        <!--                                </tree>-->
+        <!--                                <form>-->
+        <!--                                    <group>-->
+        <!--                                        <group>-->
+        <!--                                            <field name="order_id"/>-->
+        <!--                                            <field name="create_date"/>-->
+        <!--                                            <field name="rep_seq"/>-->
+        <!--                                            <field name="product_id"/>-->
+        <!--                                            <field name="warranty_status"/>-->
+        <!--                                            <field name="symptoms"/>-->
+        <!--                                            <field name="problem"/>-->
+        <!--                                            <field name="order_date"/>-->
+        <!--                                            <field name="diagnosis_date"/>-->
+        <!--                                            <field name="service_charge"/>-->
+        <!--                                            <field name="total_amount"/>-->
+        <!--                                            <field name="customer_confirmaation"/>-->
+        <!--                                            <field name="task_status" force_save="1" readonly="1"/>-->
+        <!--                                            <field name="remarks"/>-->
+        <!--                                            <field name="qa_status"/>-->
+        <!--                                            <field name="qa_result" invisible="1"/>-->
+        <!--                                            <field name="qa_comments"/>-->
+        <!--                                            <field name="so_id" invisible="1"/>-->
+        <!--                                            <field name="qa_remarks"/>-->
+        <!--                                            <field name="qa_delivery_date"/>-->
+        <!--                                        </group>-->
+        <!--                                    </group>-->
+        <!--                                </form>-->
+        <!--                            </field>-->
+
+        <!--                        </page>-->
+        <!--                        <page string="Quality Assurance History">-->
+        <!--                            <field name="qa_history_ids">-->
+        <!--                                <tree editable="bottom">-->
+
+        <!--                                    <field name="order_id" optional="hide"/>-->
+        <!--                                    <field name="repair_status"/>-->
+        <!--                                    <field name="create_date"/>-->
+        <!--                                    <field name="created_by"/>-->
+        <!--                                    <field name="qa_date"/>-->
+        <!--                                    <field name="qa_status"/>-->
+        <!--                                    <field name="qa_remarks"/>-->
+        <!--                                    <field name="qa_comments"/>-->
+        <!--                                    <field name="qa_delivery_date"/>-->
+        <!--                                </tree>-->
+        <!--                                <form>-->
+        <!--                                    <group>-->
+        <!--                                        <group>-->
+        <!--                                            <field name="order_id" optional="hide"/>-->
+        <!--                                            <field name="repair_status"/>-->
+        <!--                                            <field name="create_date"/>-->
+        <!--                                            <field name="created_by"/>-->
+        <!--                                            <field name="qa_date"/>-->
+        <!--                                            <field name="qa_status"/>-->
+        <!--                                            <field name="qa_remarks"/>-->
+        <!--                                            <field name="qa_comments"/>-->
+        <!--                                            <field name="qa_delivery_date"/>-->
+        <!--                                        </group>-->
+        <!--                                    </group>-->
+        <!--                                </form>-->
+        <!--                            </field>-->
+        <!--                        </page>-->
+
+        <!--                    </notebook>-->
+
+        <!--                </sheet>-->
+
+        <!--            </form>-->
+        <!--        </field>-->
+        <!--    </record>-->
+
+        <!--    &lt;!&ndash;    ir.actions.server&ndash;&gt;-->
+
+        <!--    <record id="action_service_order_quality" model="ir.actions.server">-->
+        <!--        <field name="name">My Task QA</field>-->
+        <!--        <field name="model_id" ref="model_field_service"/>-->
+        <!--        <field name="state">code</field>-->
+        <!--        <field name="code">action = model._quality_assurance_view_render()</field>-->
+
+        <!--    </record>-->
+
+
+        <!--    <menuitem id="menu_quality_assurance"-->
+        <!--              name="My Task QA"-->
+        <!--              parent="menu_task_manager"-->
+        <!--              action="action_service_order_quality"-->
+        <!--              sequence="100"/>-->
+
+
+        <!--    &lt;!&ndash;    using domain force&ndash;&gt;-->
+
+
+        <!--    &lt;!&ndash;        <record id="action_qa_new" model="ir.actions.act_window">&ndash;&gt;-->
+        <!--    &lt;!&ndash;            <field name="type">ir.actions.act_window</field>&ndash;&gt;-->
+        <!--    &lt;!&ndash;            <field name="name">Quality Assurance</field>&ndash;&gt;-->
+        <!--    &lt;!&ndash;            <field name="res_model">field.service</field>&ndash;&gt;-->
+        <!--    &lt;!&ndash;            <field name="view_mode">tree,form</field>&ndash;&gt;-->
+        <!--    &lt;!&ndash;            <field name="domain">['|',&ndash;&gt;-->
+        <!--    &lt;!&ndash;                        ('repair_status1', '=', 'Ready For QC'),&ndash;&gt;-->
+        <!--    &lt;!&ndash;                        ('repair_status1', '=', 'Under QC')]</field>&ndash;&gt;-->
+        <!--    &lt;!&ndash;            <field name="context">{}</field>&ndash;&gt;-->
+        <!--    &lt;!&ndash;            &lt;!&ndash;         <field name="domain">[('picking_type_code','=','internal'),('state','=','assigned')]</field>&ndash;&gt;&ndash;&gt;-->
+        <!--    &lt;!&ndash;            <field name="view_ids" eval="[(5, 0, 0),&ndash;&gt;-->
+        <!--    &lt;!&ndash;                    (0, 0, {'view_mode': 'tree', 'view_id': ref('usl_service_erp.view_service_order_quality_tree')}),&ndash;&gt;-->
+        <!--    &lt;!&ndash;                    (0, 0, {'view_mode': 'form', 'view_id': ref('usl_service_erp.view_service_order_quality_form')})]"/>&ndash;&gt;-->
+        <!--    &lt;!&ndash;            <field name="help" type="html">&ndash;&gt;-->
+        <!--    &lt;!&ndash;                <p class="">Create Service Order transfer</p>&ndash;&gt;-->
+        <!--    &lt;!&ndash;            </field>&ndash;&gt;-->
+        <!--    &lt;!&ndash;        </record>&ndash;&gt;-->
+
+        <!--    &lt;!&ndash;        <record model="ir.rule" id="so_tree_rule1">&ndash;&gt;-->
+        <!--    &lt;!&ndash;            <field name="name">SO Tree Rule</field>&ndash;&gt;-->
+        <!--    &lt;!&ndash;            <field name="model_id" ref="model_field_service"/>&ndash;&gt;-->
+
+        <!--    &lt;!&ndash;            <field eval="True" name="global"/>&ndash;&gt;-->
+        <!--    &lt;!&ndash;            <field name="domain_force">user.get_so_domain()</field>&ndash;&gt;-->
+        <!--    &lt;!&ndash;        </record>&ndash;&gt;-->
+
+
+        <!--    &lt;!&ndash;        <menuitem id="QA_id_new"&ndash;&gt;-->
+        <!--    &lt;!&ndash;                  name="My Task QA"&ndash;&gt;-->
+        <!--    &lt;!&ndash;                  action="action_qa_new"&ndash;&gt;-->
+        <!--    &lt;!&ndash;                  parent="menu_task_manager"&ndash;&gt;-->
+        <!--    &lt;!&ndash;                  sequence="105"/>&ndash;&gt;-->
+        <!--</odoo>-->

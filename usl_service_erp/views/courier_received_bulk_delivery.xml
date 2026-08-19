@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_courier_received_bulk_delivery_tree" model="ir.ui.view">
+        <field name="name">courier.received.bulk.delivery.list</field>
+        <field name="model">courier.received.delivery</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="courier_id"/>
+<!--                <field name="receive_cn" />-->
+<!--                <field name="delivery_cn_number"/>-->
+<!--                <field name="delivery_date"/>-->
+                <field name="delivery_by"/>
+                <field name="booking_date"/>
+           </list>
+        </field>
+    </record>
+    <record id="view_courier_received_bulk_delivery_form" model="ir.ui.view">
+        <field name="name">courier.received.bulk.delivery.form</field>
+        <field name="model">courier.received.delivery</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button string="Confirm" type="object" name="action_confirm" class="oe_highlight"  invisible="state !=  'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <h1>
+                            <field name="crdn" readonly="1" class="oe_inline"/>
+                        </h1>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="courier_id"/>
+<!--                            <field name="delivery_cn_number"/>-->
+                            <field name="so_type"/>
+                            <field name="so_serial_ids" invisible="so_type != 'serial'"
+                                   widget="many2many_tags"
+                                   context="{'default_service_type': 'Courier Service'}"
+                                   options="{'no_create': True, 'no_open': True, 'no_create_edit': True}"
+                            />
+
+                            <field name="so_non_serial_ids" invisible="so_type !=  'non_serial'" options="{'no_create': True, 'no_open': True, 'no_create_edit': True}" widget="many2many_tags"/>
+    <!--                            <field name="so_serial" invisible="so_type != 'serial'" options="{'no_create': True, 'no_open': True, 'no_create_edit': True}"/>-->
+    <!--                            <field name="so_non_serial" invisible="so_type !=  'non_serial'" options="{'no_create': True, 'no_open': True, 'no_create_edit': True}"/>-->
+    <!--                            <field name="receive_cn" options="{'no_create': True, 'no_open': True, 'no_create_edit': True}" invisible="1"/>-->
+    <!--                            <field name="serial_number"/>-->
+    <!--                            <field name="so_delivery_no" options="{'no_create': True, 'no_open': True, 'no_create_edit': True}" force_save="1"/>-->
+    <!--                            <field name="delivery_product" force_save="1"/>-->
+    <!--                            <field name="item_brand" force_save="1"/>-->
+    <!--                            <field name="total_qty" force_save="1"/>-->
+    <!--                        </group>-->
+
+    <!--                        <group>-->
+<!--                            <field name="delivery_date"/>-->
+                            <field name="delivery_by"/>
+                            <field name="booking_date"/>
+                            <field name="booked_by"/>
+                            <field name="remarks"/>
+                        </group>
+                        <group string="Courier Information">
+                            <field name="contact_person"/>
+                            <field name="courier_address"/>
+                            <field name="courier_mobile"/>
+                            <field name="courier_email"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group colspan="2">
+                            <group string="Customer Information" invisible="1">
+                                <field name="customer_name"/>
+                                <field name="customer_address"/>
+                                <field name="customer_mobile"/>
+                                <field name="customer_email"/>
+                            </group>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Delivery Lines">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="so_delivery_no" force_save="1"/>
+                                    <field name="delivery_product" force_save="1"/>
+                                    <field name="delivery_cn_number"/>
+                                    <field name="delivery_date"/>
+                                    <field name="serial_number"/>
+                                    <field name="item_brand"/>
+                                    <field name="total_qty"/>
+                                    <field name="receive_cn"/>
+                                    <field name="customer_name"/>
+                                    <field name="customer_mobile"/>
+                                    <field name="customer_email"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_courier_received_bulk_delivery" model="ir.actions.act_window">
+        <field name="name">Courier Received Bulk Delivery</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">courier.received.delivery</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+        (0, 0, {'view_mode': 'list', 'view_id': ref('view_courier_received_bulk_delivery_tree')}),
+        (0, 0, {'view_mode': 'form', 'view_id': ref('view_courier_received_bulk_delivery_form')})
+        ]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your courier received bulk delivery info!
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+            id="courier_received_bulk_delivery_menu"
+            name="Courier Received Bulk Delivery"
+            action="action_courier_received_bulk_delivery"
+            parent="menu_logistic_master"
+            sequence="33"/>
+</odoo>

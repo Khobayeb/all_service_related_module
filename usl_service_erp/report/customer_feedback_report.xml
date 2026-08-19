@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="customer_feedback_report_template">
+        <t t-call="web.basic_layout">
+            <t t-foreach="docs" t-as="o">
+                <div style="font-family: Arial, sans-serif; font-size: 12px; color: #000;">
+
+                    <div style="text-align: center; margin-bottom: 15px;">
+                        <h2 style="margin: 0; font-weight: bold;">Customer Feedback Form</h2>
+                        <div style="margin-top: 4px;">
+                            <strong>SO Number:</strong>
+                            <span t-esc="o.order_no or (o.so_id.order_no if o.so_id else '')"/>
+                        </div>
+                    </div>
+
+                    <!-- Customer + Service Information -->
+                    <table style="width: 100%; border-collapse: collapse; margin-bottom: 12px;">
+                        <tr>
+                            <td style="width: 50%; vertical-align: top; padding-right: 8px;">
+                                <table style="width: 100%; border: 1px solid #000; border-collapse: collapse;">
+                                    <tr>
+                                        <th colspan="2"
+                                            style="border: 1px solid #000; background: #f0f0f0; padding: 5px; text-align: left;">
+                                            Customer Information
+                                        </th>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: 1px solid #000; padding: 4px; width: 40%;"><b>Dealer/Customer</b></td>
+                                        <td style="border: 1px solid #000; padding: 4px;"><span t-field="o.dealer_customer"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: 1px solid #000; padding: 4px;"><b>Company Name</b></td>
+                                        <td style="border: 1px solid #000; padding: 4px;"><span t-field="o.company_name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: 1px solid #000; padding: 4px;"><b>Customer Name</b></td>
+                                        <td style="border: 1px solid #000; padding: 4px;"><span t-field="o.customer_name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: 1px solid #000; padding: 4px;"><b>Phone Number</b></td>
+                                        <td style="border: 1px solid #000; padding: 4px;"><span t-field="o.phone_number"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: 1px solid #000; padding: 4px;"><b>Mobile Number</b></td>
+                                        <td style="border: 1px solid #000; padding: 4px;"><span t-field="o.mobile_number"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: 1px solid #000; padding: 4px;"><b>Email</b></td>
+                                        <td style="border: 1px solid #000; padding: 4px;"><span t-field="o.email"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: 1px solid #000; padding: 4px;"><b>Address</b></td>
+                                        <td style="border: 1px solid #000; padding: 4px;"><span t-field="o.address"/></td>
+                                    </tr>
+                                </table>
+                            </td>
+                            <td style="width: 50%; vertical-align: top; padding-left: 8px;">
+                                <table style="width: 100%; border: 1px solid #000; border-collapse: collapse;">
+                                    <tr>
+                                        <th colspan="2"
+                                            style="border: 1px solid #000; background: #f0f0f0; padding: 5px; text-align: left;">
+                                            Service Information
+                                        </th>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: 1px solid #000; padding: 4px; width: 40%;"><b>Order No</b></td>
+                                        <td style="border: 1px solid #000; padding: 4px;"><span t-field="o.order_no"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: 1px solid #000; padding: 4px;"><b>Order Date</b></td>
+                                        <td style="border: 1px solid #000; padding: 4px;"><span t-field="o.order_date"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: 1px solid #000; padding: 4px;"><b>Purchase Date</b></td>
+                                        <td style="border: 1px solid #000; padding: 4px;"><span t-field="o.purchase_date"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: 1px solid #000; padding: 4px;"><b>Delivery Date</b></td>
+                                        <td style="border: 1px solid #000; padding: 4px;"><span t-field="o.delivery_date"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: 1px solid #000; padding: 4px;"><b>Log By</b></td>
+                                        <td style="border: 1px solid #000; padding: 4px;"><span t-field="o.log_by"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: 1px solid #000; padding: 4px;"><b>Service Type</b></td>
+                                        <td style="border: 1px solid #000; padding: 4px;"><span t-field="o.service_type"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: 1px solid #000; padding: 4px;"><b>Branch</b></td>
+                                        <td style="border: 1px solid #000; padding: 4px;"><span t-field="o.branch_name"/></td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Service Product Information -->
+                    <h4 style="margin: 8px 0 4px 0;">Service Product Information</h4>
+                    <table style="width: 100%; border: 1px solid #000; border-collapse: collapse; margin-bottom: 12px;">
+                        <thead>
+                            <tr style="background: #f0f0f0;">
+                                <th style="border: 1px solid #000; padding: 4px;">Part No</th>
+                                <th style="border: 1px solid #000; padding: 4px;">Product Name</th>
+                                <th style="border: 1px solid #000; padding: 4px;">Model</th>
+                                <th style="border: 1px solid #000; padding: 4px;">Serial No</th>
+                                <th style="border: 1px solid #000; padding: 4px;">Warranty Status</th>
+                                <th style="border: 1px solid #000; padding: 4px;">Expiry Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="o.product_line_ids" t-as="line">
+                                <tr>
+                                    <td style="border: 1px solid #000; padding: 4px;"><span t-field="line.part_no"/></td>
+                                    <td style="border: 1px solid #000; padding: 4px;"><span t-field="line.product_name"/></td>
+                                    <td style="border: 1px solid #000; padding: 4px;"><span t-field="line.model"/></td>
+                                    <td style="border: 1px solid #000; padding: 4px;"><span t-field="line.serial_no"/></td>
+                                    <td style="border: 1px solid #000; padding: 4px;"><span t-field="line.warranty_status"/></td>
+                                    <td style="border: 1px solid #000; padding: 4px;"><span t-field="line.expiry_date"/></td>
+                                </tr>
+                            </t>
+                            <tr t-if="not o.product_line_ids">
+                                <td colspan="6" style="border: 1px solid #000; padding: 4px; text-align: center;">-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- Failure + Reasons -->
+                    <table style="width: 100%; border-collapse: collapse; margin-bottom: 12px;">
+                        <tr>
+                            <td style="width: 50%; vertical-align: top; padding-right: 8px;">
+                                <table style="width: 100%; border: 1px solid #000; border-collapse: collapse;">
+                                    <tr>
+                                        <th style="border: 1px solid #000; background: #f0f0f0; padding: 5px; text-align: left;">
+                                            Product Failure Description
+                                        </th>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: 1px solid #000; padding: 8px; min-height: 50px; white-space: pre-line;">
+                                            <span t-field="o.failure_description"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                            <td style="width: 50%; vertical-align: top; padding-left: 8px;">
+                                <table style="width: 100%; border: 1px solid #000; border-collapse: collapse;">
+                                    <tr>
+                                        <th style="border: 1px solid #000; background: #f0f0f0; padding: 5px; text-align: left;">
+                                            Reasons
+                                        </th>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: 1px solid #000; padding: 8px; min-height: 50px; white-space: pre-line;">
+                                            <span t-field="o.reasons"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Claim Parts -->
+                    <h4 style="margin: 8px 0 4px 0;">Claim Parts</h4>
+                    <table style="width: 100%; border: 1px solid #000; border-collapse: collapse; margin-bottom: 12px;">
+                        <tr style="background: #f0f0f0;">
+                            <th style="border: 1px solid #000; padding: 4px;">Customer/User</th>
+                            <th style="border: 1px solid #000; padding: 4px;">Issue Description</th>
+                            <th style="border: 1px solid #000; padding: 4px;">Date</th>
+                            <th style="border: 1px solid #000; padding: 4px;">Ticket Number</th>
+                            <th style="border: 1px solid #000; padding: 4px;">Order Number</th>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid #000; padding: 4px;"><span t-field="o.claim_customer_user"/></td>
+                            <td style="border: 1px solid #000; padding: 4px; white-space: pre-line;"><span t-field="o.claim_issue_description"/></td>
+                            <td style="border: 1px solid #000; padding: 4px;"><span t-field="o.claim_date"/></td>
+                            <td style="border: 1px solid #000; padding: 4px;"><span t-field="o.claim_ticket_number"/></td>
+                            <td style="border: 1px solid #000; padding: 4px;"><span t-field="o.claim_order_number"/></td>
+                        </tr>
+                    </table>
+
+                    <!-- Consumption Part -->
+                    <h4 style="margin: 8px 0 4px 0;">Consumption Part</h4>
+                    <table style="width: 100%; border: 1px solid #000; border-collapse: collapse; margin-bottom: 30px;">
+                        <thead>
+                            <tr style="background: #f0f0f0;">
+                                <th style="border: 1px solid #000; padding: 4px;">Part No</th>
+                                <th style="border: 1px solid #000; padding: 4px;">Product</th>
+                                <th style="border: 1px solid #000; padding: 4px;">New CT</th>
+                                <th style="border: 1px solid #000; padding: 4px;">Old CT</th>
+                                <th style="border: 1px solid #000; padding: 4px;">Consume Quantity</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="o.consumption_line_ids" t-as="cline">
+                                <tr>
+                                    <td style="border: 1px solid #000; padding: 4px;"><span t-field="cline.part_no"/></td>
+                                    <td style="border: 1px solid #000; padding: 4px;"><span t-field="cline.product_id"/></td>
+                                    <td style="border: 1px solid #000; padding: 4px;"><span t-field="cline.allocated_lot"/></td>
+                                    <td style="border: 1px solid #000; padding: 4px;"><span t-field="cline.old_ct"/></td>
+                                    <td style="border: 1px solid #000; padding: 4px;"><span t-field="cline.consume_quantity"/></td>
+                                </tr>
+                            </t>
+                            <tr t-if="not o.consumption_line_ids">
+                                <td colspan="5" style="border: 1px solid #000; padding: 4px; text-align: center;">-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- Assign Details -->
+                    <h4 style="margin: 8px 0 4px 0;">Assign Details</h4>
+                    <table style="width: 100%; border: 1px solid #000; border-collapse: collapse; margin-bottom: 12px;">
+                        <thead>
+                            <tr style="background: #f0f0f0;">
+                                <th style="border: 1px solid #000; padding: 4px;">Engineers Name</th>
+                                <th style="border: 1px solid #000; padding: 4px;">Learner ID</th>
+                                <th style="border: 1px solid #000; padding: 4px;">Status</th>
+                                <th style="border: 1px solid #000; padding: 4px;">Assign Date</th>
+                                <th style="border: 1px solid #000; padding: 4px;">Eng. Delivery</th>
+                                <th style="border: 1px solid #000; padding: 4px;">Day</th>
+                                <th style="border: 1px solid #000; padding: 4px;">QA Status</th>
+                                <th style="border: 1px solid #000; padding: 4px;">QA Result</th>
+                                <th style="border: 1px solid #000; padding: 4px;">QA Name</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="o.assign_line_ids" t-as="aline">
+                                <tr>
+                                    <td style="border: 1px solid #000; padding: 4px;"><span t-field="aline.engineer_name"/></td>
+                                    <td style="border: 1px solid #000; padding: 4px;"><span t-field="aline.learner_id"/></td>
+                                    <td style="border: 1px solid #000; padding: 4px;"><span t-field="aline.status"/></td>
+                                    <td style="border: 1px solid #000; padding: 4px;"><span t-field="aline.assign_date"/></td>
+                                    <td style="border: 1px solid #000; padding: 4px;"><span t-field="aline.eng_delivery"/></td>
+                                    <td style="border: 1px solid #000; padding: 4px;"><span t-field="aline.day_count"/></td>
+                                    <td style="border: 1px solid #000; padding: 4px;"><span t-field="aline.qa_status"/></td>
+                                    <td style="border: 1px solid #000; padding: 4px;"><span t-field="aline.qa_result"/></td>
+                                    <td style="border: 1px solid #000; padding: 4px;"><span t-field="aline.qa_name"/></td>
+                                </tr>
+                            </t>
+                            <tr t-if="not o.assign_line_ids">
+                                <td colspan="9" style="border: 1px solid #000; padding: 4px; text-align: center;">-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- Customer Feedback on Service Delivered -->
+                    <h4 style="margin: 8px 0 4px 0;">Customer Feedback on Service Delivered</h4>
+                    <table style="width: 100%; border: 1px solid #000; border-collapse: collapse; margin-bottom: 12px;">
+                        <thead>
+                            <tr style="background: #f0f0f0;">
+                                <th style="border: 1px solid #000; padding: 4px; text-align: left; width: 40%;">Question</th>
+                                <th style="border: 1px solid #000; padding: 4px; width: 12%;">1<br/>Very Bad</th>
+                                <th style="border: 1px solid #000; padding: 4px; width: 12%;">2<br/>Bad</th>
+                                <th style="border: 1px solid #000; padding: 4px; width: 12%;">3<br/>Average</th>
+                                <th style="border: 1px solid #000; padding: 4px; width: 12%;">4<br/>Good</th>
+                                <th style="border: 1px solid #000; padding: 4px; width: 12%;">5<br/>Very Good</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="border: 1px solid #000; padding: 4px;">Keeping informed during problem resolution</td>
+                                <td style="border: 1px solid #000; padding: 4px; text-align: center;"><t t-if="o.rating_informed == '1'">☑</t><t t-else="">☐</t></td>
+                                <td style="border: 1px solid #000; padding: 4px; text-align: center;"><t t-if="o.rating_informed == '2'">☑</t><t t-else="">☐</t></td>
+                                <td style="border: 1px solid #000; padding: 4px; text-align: center;"><t t-if="o.rating_informed == '3'">☑</t><t t-else="">☐</t></td>
+                                <td style="border: 1px solid #000; padding: 4px; text-align: center;"><t t-if="o.rating_informed == '4'">☑</t><t t-else="">☐</t></td>
+                                <td style="border: 1px solid #000; padding: 4px; text-align: center;"><t t-if="o.rating_informed == '5'">☑</t><t t-else="">☐</t></td>
+                            </tr>
+                            <tr>
+                                <td style="border: 1px solid #000; padding: 4px;">Attitude of Engineer</td>
+                                <td style="border: 1px solid #000; padding: 4px; text-align: center;"><t t-if="o.rating_attitude == '1'">☑</t><t t-else="">☐</t></td>
+                                <td style="border: 1px solid #000; padding: 4px; text-align: center;"><t t-if="o.rating_attitude == '2'">☑</t><t t-else="">☐</t></td>
+                                <td style="border: 1px solid #000; padding: 4px; text-align: center;"><t t-if="o.rating_attitude == '3'">☑</t><t t-else="">☐</t></td>
+                                <td style="border: 1px solid #000; padding: 4px; text-align: center;"><t t-if="o.rating_attitude == '4'">☑</t><t t-else="">☐</t></td>
+                                <td style="border: 1px solid #000; padding: 4px; text-align: center;"><t t-if="o.rating_attitude == '5'">☑</t><t t-else="">☐</t></td>
+                            </tr>
+                            <tr>
+                                <td style="border: 1px solid #000; padding: 4px;">Technical ability of engineer</td>
+                                <td style="border: 1px solid #000; padding: 4px; text-align: center;"><t t-if="o.rating_technical == '1'">☑</t><t t-else="">☐</t></td>
+                                <td style="border: 1px solid #000; padding: 4px; text-align: center;"><t t-if="o.rating_technical == '2'">☑</t><t t-else="">☐</t></td>
+                                <td style="border: 1px solid #000; padding: 4px; text-align: center;"><t t-if="o.rating_technical == '3'">☑</t><t t-else="">☐</t></td>
+                                <td style="border: 1px solid #000; padding: 4px; text-align: center;"><t t-if="o.rating_technical == '4'">☑</t><t t-else="">☐</t></td>
+                                <td style="border: 1px solid #000; padding: 4px; text-align: center;"><t t-if="o.rating_technical == '5'">☑</t><t t-else="">☐</t></td>
+                            </tr>
+                            <tr>
+                                <td style="border: 1px solid #000; padding: 4px;">Time taken to resolve/install/relocate</td>
+                                <td style="border: 1px solid #000; padding: 4px; text-align: center;"><t t-if="o.rating_time == '1'">☑</t><t t-else="">☐</t></td>
+                                <td style="border: 1px solid #000; padding: 4px; text-align: center;"><t t-if="o.rating_time == '2'">☑</t><t t-else="">☐</t></td>
+                                <td style="border: 1px solid #000; padding: 4px; text-align: center;"><t t-if="o.rating_time == '3'">☑</t><t t-else="">☐</t></td>
+                                <td style="border: 1px solid #000; padding: 4px; text-align: center;"><t t-if="o.rating_time == '4'">☑</t><t t-else="">☐</t></td>
+                                <td style="border: 1px solid #000; padding: 4px; text-align: center;"><t t-if="o.rating_time == '5'">☑</t><t t-else="">☐</t></td>
+                            </tr>
+                            <tr>
+                                <td style="border: 1px solid #000; padding: 4px;">Ownership</td>
+                                <td style="border: 1px solid #000; padding: 4px; text-align: center;"><t t-if="o.rating_ownership == '1'">☑</t><t t-else="">☐</t></td>
+                                <td style="border: 1px solid #000; padding: 4px; text-align: center;"><t t-if="o.rating_ownership == '2'">☑</t><t t-else="">☐</t></td>
+                                <td style="border: 1px solid #000; padding: 4px; text-align: center;"><t t-if="o.rating_ownership == '3'">☑</t><t t-else="">☐</t></td>
+                                <td style="border: 1px solid #000; padding: 4px; text-align: center;"><t t-if="o.rating_ownership == '4'">☑</t><t t-else="">☐</t></td>
+                                <td style="border: 1px solid #000; padding: 4px; text-align: center;"><t t-if="o.rating_ownership == '5'">☑</t><t t-else="">☐</t></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table style="width: 100%; border: 1px solid #000; border-collapse: collapse; margin-bottom: 12px;">
+                        <tr>
+                            <td style="border: 1px solid #000; padding: 4px; width: 25%;"><b>Feedback Email</b></td>
+                            <td style="border: 1px solid #000; padding: 4px;"><span t-field="o.feedback_email"/></td>
+                        </tr>
+                    </table>
+
+                    <!-- Signatures -->
+                    <div style="margin-top: 60px; width: 100%;">
+                        <div style="display: inline-block; width: 45%; text-align: center; vertical-align: bottom;">
+                            <div style="border-top: 1px solid #000; margin: 0 25px 6px 25px;"/>
+                            <div style="font-weight: bold;">Authorized Signature</div>
+                        </div>
+                        <div style="display: inline-block; width: 8%;"/>
+                        <div style="display: inline-block; width: 45%; text-align: center; vertical-align: bottom;">
+                            <div style="border-top: 1px solid #000; margin: 0 25px 6px 25px;"/>
+                            <div style="font-weight: bold;">Customer Signature</div>
+                        </div>
+                    </div>
+
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_customer_feedback_report" model="ir.actions.report">
+        <field name="name">Customer Feedback Report</field>
+        <field name="model">csat.customer.feedback</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">usl_service_erp.customer_feedback_report_template</field>
+        <field name="report_file">usl_service_erp.customer_feedback_report_template</field>
+        <field name="print_report_name">'Customer_Feedback_%s' % (object.order_no or object.id)</field>
+        <field name="binding_model_id" ref="model_csat_customer_feedback"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="paperformat_report_details"/>
+    </record>
+
+</odoo>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="locked_so_tree_view" model="ir.ui.view">
+        <field name="name">locked.service.order.list</field>
+        <field name="model">field.service</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="order_no"/>
+                <field name="order_date"/>
+                <field name="branch_name"/>
+                <field name="departments"/>
+                <field name="service_type"/>
+                <field name="priority"/>
+                <field name="block_reason"/>
+                <field name="is_blocked" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_locked_service_orders" model="ir.actions.act_window">
+        <field name="name">Locked Service Orders</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">field.service</field>
+        <field name="view_id" ref="locked_so_tree_view"/>
+        <field name="view_mode">list</field>
+        <field name="context">{}</field>
+        <field name="domain">[('is_blocked', '=', True)]</field>
+    </record>
+
+</odoo>

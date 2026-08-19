@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_report_details" model="report.paperformat">
+        <field name="name">Custom Paper Format</field>
+        <field name="default" eval="False" />
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">5</field>
+        <field name="margin_bottom">5</field>
+        <field name="margin_left">5</field>
+        <field name="margin_right">5</field>
+        <field name="header_line" eval="False" />
+        <field name="header_spacing">0</field>
+<!--        <field name="dpi">90</field>-->
+    </record>
+    <record id="paperformat_report_details_landscape" model="report.paperformat">
+        <field name="name">Custom Paper Format Landscape</field>
+        <field name="default" eval="False" />
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">5</field>
+        <field name="margin_bottom">5</field>
+        <field name="margin_left">5</field>
+        <field name="margin_right">5</field>
+        <field name="header_line" eval="False" />
+        <field name="header_spacing">0</field>
+    </record>
+    <record id="paperformat_report_transfer" model="report.paperformat">
+        <field name="name">Custom Paper Format For Transfer</field>
+        <field name="default" eval="False" />
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">5</field>
+        <field name="margin_bottom">5</field>
+        <field name="margin_left">5</field>
+        <field name="margin_right">5</field>
+        <field name="header_line" eval="False" />
+        <field name="header_spacing">0</field>
+<!--        <field name="dpi">90</field>-->
+    </record>
+    <record id="paperformat_service_order_delivery" model="report.paperformat">
+        <field name="name">Service Order Delivery Paper Format</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">20</field>
+        <field name="margin_bottom">5</field>
+        <field name="margin_left">5</field>
+        <field name="margin_right">5</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">15</field>
+    </record>
+
+    <record id="paperformat_so_barcode_pos_printer" model="report.paperformat">
+    <field name="name">Service Barcode Printer Format</field>
+       <field name="default" eval="True" />
+            <field name="format">custom</field>
+            <field name="page_height">35</field>
+            <field name="page_width">80</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">5</field>
+            <field name="margin_bottom">5</field>
+            <field name="margin_left">0</field>
+            <field name="margin_right">0</field>
+            <field name="disable_shrinking" eval="True"/>
+<!--            <field name="dpi">96</field>-->
+</record>
+
+    <record id="paperformat_pos_receipt" model="report.paperformat">
+        <field name="name">POS Receipt Format</field>
+        <field name="default" eval="False"/>
+        <field name="format">custom</field>
+        <field name="page_height">180</field>
+        <field name="page_width">130</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">2</field>
+        <field name="margin_bottom">2</field>
+        <field name="margin_left">2</field>
+        <field name="margin_right">2</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
+
+    <record id="paperformat_non_serial_receive_delivery_report" model="report.paperformat">
+        <field name="name">Sale Invoice</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="page_width">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">40</field>
+        <field name="margin_bottom">47</field>
+        <field name="margin_right">7</field>
+        <field name="margin_left">7</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">35</field>
+        <field name="dpi">90</field>
+    </record>
+
+
+    <record id="report_field_service_report_details" model="ir.actions.report">
+        <field name="name">RPTReportViewer</field>
+        <field name="model">field.service</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">usl_service_erp.report_field_service_report_main</field>
+        <field name="report_file">usl_service_erp.report_field_service_report_main</field>
+        <field name="binding_model_id" ref="model_field_service"/>
+        <field name="binding_type">report</field>
+        <field name="domain" eval="False"/>
+        <field name="paperformat_id" ref="paperformat_report_details"/>
+    </record>
+
+    <record id="report_field_service_pos" model="ir.actions.report">
+        <field name="name">SO Pos</field>
+        <field name="model">field.service</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">usl_service_erp.report_field_service_pos_format</field>
+        <field name="report_file">usl_service_erp.report_field_service_pos_format</field>
+        <field name="binding_model_id" ref="model_field_service"/>
+        <field name="binding_type">report</field>
+        <field name="domain" eval="False"/>
+        <field name="paperformat_id" ref="paperformat_pos_receipt"/>
+    </record>
+
+    <record id="report_field_service_report_pos" model="ir.actions.report">
+        <field name="name">SO Barcode Print</field>
+        <field name="model">field.service</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">usl_service_erp.report_field_service_report_barcode</field>
+        <field name="report_file">usl_service_erp.report_field_service_report_barcode</field>
+        <field name="binding_model_id" ref="model_field_service"/>
+        <field name="binding_type">report</field>
+        <field name="domain" eval="False"/>
+        <field name="paperformat_id" ref="paperformat_so_barcode_pos_printer"/>
+    </record>
+
+    <record id="report_invoice_inherit_details" model="ir.actions.report">
+        <field name="name">Service Invoice Detail</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">usl_service_erp.report_invoice_document_inherit</field>
+        <field name="report_file">usl_service_erp.report_invoice_document_inherit</field>
+        <field name="binding_model_id" ref="model_account_move"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="paperformat_report_details"/>
+    </record>
+    <record id="action_so_pending_report" model="ir.actions.report">
+        <field name="name">Service Order Pending Report</field>
+        <field name="model">so.pending.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">usl_service_erp.so_pending_report_template</field>
+        <field name="report_file">usl_service_erp.so_pending_report_template</field>
+        <field name="binding_model_id" ref="model_so_pending_report_wizard"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="paperformat_report_details_landscape"/>
+    </record>
+   <record id="report_stock_picking_inherit" model="ir.actions.report">
+        <field name="name">Service Order Branch Transfer</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">usl_service_erp.service_order_transfer_report</field>
+        <field name="report_file">usl_service_erp.service_order_transfer_report</field>
+        <field name="binding_model_id" ref="model_stock_picking"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="paperformat_report_transfer"/>
+    </record>
+    <record id="report_service_order_delivery" model="ir.actions.report">
+        <field name="name">Service Order Delivery</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">usl_service_erp.service_order_delivery_report</field>
+        <field name="report_file">usl_service_erp.service_order_delivery_report</field>
+        <field name="binding_model_id" ref="model_stock_picking"/>
+        <field name="binding_type">report</field>
+        <field name="domain">[('name', 'ilike', 'SOD')]</field>
+        <field name="paperformat_id" ref="paperformat_service_order_delivery"/>
+    </record>
+    <record id="report_item_requisition" model="ir.actions.report">
+        <field name="name">Item Requisition</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">usl_service_erp.item_requisition_report</field>
+        <field name="report_file">usl_service_erp.item_requisition_report</field>
+        <field name="binding_model_id" ref="model_stock_picking"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="paperformat_report_transfer"/>
+    </record>
+    <record id="report_item_transfer" model="ir.actions.report">
+        <field name="name">Item Transfer</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">usl_service_erp.item_transfer_report</field>
+        <field name="report_file">usl_service_erp.item_transfer_report</field>
+        <field name="binding_model_id" ref="model_stock_picking"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="paperformat_report_transfer"/>
+    </record>
+    <record id="report_non_serial_product_receive" model="ir.actions.report">
+        <field name="name">Replacement Product Receive</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">usl_service_erp.non_serial_product_receive_report</field>
+        <field name="report_file">usl_service_erp.non_serial_product_receive_report</field>
+        <field name="binding_model_id" ref="model_stock_picking"/>
+        <field name="binding_type">report</field>
+        <field name="domain">[('name', 'ilike', 'NSPR')]</field>
+        <field name="paperformat_id" ref="paperformat_non_serial_receive_delivery_report"/>
+    </record>
+    <record id="report_non_serial_product_delivery" model="ir.actions.report">
+        <field name="name">Replacement Product Delivery</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">usl_service_erp.non_serial_product_delivery_report</field>
+        <field name="report_file">usl_service_erp.non_serial_product_delivery_report</field>
+        <field name="binding_model_id" ref="model_stock_picking"/>
+        <field name="binding_type">report</field>
+        <field name="domain">[('name', 'ilike', 'NSPD')]</field>
+        <field name="paperformat_id" ref="paperformat_non_serial_receive_delivery_report"/>
+    </record>
+
+    <record id="report_imei_serial_no_pos" model="ir.actions.report">
+        <field name="name">IMEI Barcode Print</field>
+        <field name="model">field.service.data</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">usl_service_erp.report_imei_serial_no_barcode</field>
+        <field name="report_file">usl_service_erp.report_imei_serial_no_barcode</field>
+        <field name="binding_model_id" ref="model_field_service_data"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="paperformat_so_barcode_pos_printer"/>
+    </record>
+
+    <record id="action_diagnosis_report" model="ir.actions.report">
+    <field name="name">Diagnosis Report</field>
+    <field name="model">diagnosis.repair</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">usl_service_erp.diagnosis_report_template</field>
+    <field name="report_file">usl_service_erp.diagnosis_report_template</field>
+    <field name="binding_model_id" ref="model_diagnosis_repair"/>
+    <field name="binding_type">report</field>
+    <field name="paperformat_id" ref="paperformat_report_transfer"/>
+</record>
+
+<!--    <report id="report_so_log_data"-->
+<!--            model="field.service.monitoring.data"-->
+<!--            string="Previous Log History(Excel)"-->
+<!--            report_type="xlsx"-->
+<!--            name="usl_service_erp.previous_so_log_report_xlsx"-->
+<!--            file="Previous Log Data"-->
+<!--            menu="False"/>-->
+
+
+
+
+</odoo>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <record id="view_non_serial_product_status_tree" model="ir.ui.view">
+        <field name="name">non.serial.product.status.list</field>
+        <field name="model">non.serial.product.status</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="nsp_status_reference"/>
+                <field name="nsp_status"/>
+                <field name="company_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_non_serial_product_status_form" model="ir.ui.view">
+        <field name="name">non.serial.product.status.form</field>
+        <field name="model">non.serial.product.status</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="nsp_status_reference"/>
+                            <field name="nsp_status"/>
+                        </group>
+                        <group>
+                            <field name="company_id" readonly="1" required="1"
+                                   options='{"no_open": True, "no_create_edit": True, "no_create": True}'/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+
+    </record>
+
+
+    <record id="action_non_serial_product_status" model="ir.actions.act_window">
+        <field name="name">Replacement Product Status</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">non.serial.product.status</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="">Create Replacement Product Status</p>
+        </field>
+    </record>
+
+
+    <menuitem id="menu_non_serial_product_status"
+              name="Replacement Product Status"
+              action="action_non_serial_product_status"
+              parent="configuration_main_menu"
+              groups="usl_service_erp.group_service_order_configuration_permission_manager"
+              sequence="100"/>
+
+
+</odoo>

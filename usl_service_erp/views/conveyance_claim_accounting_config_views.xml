@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <record id="conveyance_claim_accounting_permission_config_tree" model="ir.ui.view">
+
+        <field name="name">conveyance.claim.accounting.permission.config.list</field>
+
+        <field name="model">conveyance.claim.accounting.permission.config</field>
+
+        <field name="arch" type="xml">
+
+            <list>
+
+                <field name="branch_id"/>
+
+                <field name="approve_user_ids" widget="many2many_tags"/>
+
+                <field name="active"/>
+
+                <field name="company_id" groups="base.group_multi_company"/>
+
+            </list>
+
+        </field>
+
+    </record>
+
+
+
+    <record id="conveyance_claim_accounting_permission_config_form" model="ir.ui.view">
+
+        <field name="name">conveyance.claim.accounting.permission.config.form</field>
+
+        <field name="model">conveyance.claim.accounting.permission.config</field>
+
+        <field name="arch" type="xml">
+
+            <form string="Accounting Conveyance Permission">
+
+                <sheet>
+
+                    <group>
+
+                        <group>
+
+                            <field name="branch_id" options="{'no_create': True, 'no_create_edit': True}"/>
+
+                            <field name="company_id" groups="base.group_multi_company"/>
+
+                            <field name="active"/>
+
+                        </group>
+
+                    </group>
+
+                    <group string="Approve Users">
+
+                        <field name="approve_user_ids" widget="many2many_tags" options="{'no_create': True}"/>
+
+                    </group>
+
+                </sheet>
+
+                <chatter/>
+
+            </form>
+
+        </field>
+
+    </record>
+
+
+
+    <record id="search_view_conveyance_claim_accounting_permission_config" model="ir.ui.view">
+
+        <field name="name">conveyance.claim.accounting.permission.config.search</field>
+
+        <field name="model">conveyance.claim.accounting.permission.config</field>
+
+        <field name="arch" type="xml">
+
+            <search string="Accounting Conveyance Permission">
+
+                <field name="branch_id"/>
+
+                <field name="approve_user_ids"/>
+
+                <filter string="Active" name="active" domain="[('active', '=', True)]"/>
+
+            </search>
+
+        </field>
+
+    </record>
+
+
+
+    <record id="action_conveyance_claim_accounting_permission_config" model="ir.actions.act_window">
+
+        <field name="name">Accounting Conveyance Permissions</field>
+
+        <field name="type">ir.actions.act_window</field>
+
+        <field name="res_model">conveyance.claim.accounting.permission.config</field>
+
+        <field name="view_mode">list,form</field>
+
+        <field name="search_view_id" ref="usl_service_erp.search_view_conveyance_claim_accounting_permission_config"/>
+
+    </record>
+
+
+
+    <menuitem
+
+            id="menu_conveyance_claim_accounting_permission_config"
+
+            name="Accounting Conveyance Permissions"
+
+            action="action_conveyance_claim_accounting_permission_config"
+
+            parent="account.menu_finance_configuration"
+
+            sequence="54"
+
+            groups="account.group_account_invoice"
+
+    />
+
+</odoo>
+

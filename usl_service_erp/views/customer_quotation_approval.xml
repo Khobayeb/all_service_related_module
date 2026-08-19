@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_pq_collected_quotation_line_list" model="ir.ui.view">
+    <field name="name">pq.collected.quotation.line.list</field>
+    <field name="model">competitive.statement.line</field>
+    <field name="arch" type="xml">
+        <list editable="top" create="0" delete="0">
+            <field name="diagnosis_repair_id" readonly="1" options="{'no_create': True, 'no_open': True, 'no_edit': True}"/>
+            <field name="service_order_id" readonly="1" options="{'no_create': True, 'no_open': True, 'no_edit': True}"/>
+            <field name="requisition_no"/>
+            <field name="quotation_name"/>
+            <field name="vendor_id" readonly="1" options="{'no_create': True, 'no_open': True, 'no_edit': True}"/>
+            <field name="product_id" readonly="1" options="{'no_create': True, 'no_open': True, 'no_edit': True}"/>
+            <field name="warranty_period" readonly="1"/>
+            <field name="purchase_type" readonly="1" options="{'no_create': True, 'no_open': True, 'no_edit': True}"/>
+            <field name="product_qty" readonly="1"/>
+            <field name="sales_price" string="Unit Price" readonly="1"/>
+            <field name="total_tax_sales" widget="many2many_tags" string="Taxes" readonly="1"/>
+            <field name="total_sales" string="Subtotal" readonly="1"/>
+            <field name="lead_time" readonly="1"/>
+
+            <!-- hidden control fields -->
+            <field name="approve_button" invisible="1"/>
+            <field name="is_sent_to_email_show" invisible="1"/>
+            <field name="is_show_approve_btn" invisible="1"/>
+            <field name="is_show_denied_btn" invisible="1"/>
+
+            <!-- row buttons -->
+<!--            <button name="action_sent_email_to_customer"-->
+<!--                    type="object"-->
+<!--                    string="Sent For Customer Consent"-->
+<!--                    invisible="is_sent_to_email_show == False"-->
+<!--                    class="oe_highlight"/>-->
+
+            <button name="action_after_approved"
+                    type="object"
+                    string="Approved"
+                    invisible="is_show_approve_btn == False"
+                    class="oe_highlight"/>
+
+            <button name="action_after_denied"
+                    type="object"
+                    string="Denied"
+                    invisible="is_show_denied_btn == False"
+                    class="oe_highlight"/>
+        </list>
+    </field>
+</record>
+    <record id="action_pq_collected_quotation_lines" model="ir.actions.act_window">
+    <field name="name">PQ Collected Quotation Lines</field>
+    <field name="res_model">competitive.statement.line</field>
+    <field name="view_mode">list,form</field>
+    <field name="view_id" ref="view_pq_collected_quotation_line_list"/>
+</record>
+<menuitem id="approval_menu"
+              name="Approval"
+              parent="menu_task_manager"
+              sequence="46"/>
+
+<menuitem id="menu_pq_collected_quotation_lines"
+          name="Customer Quotation Approval"
+          parent="approval_menu"
+          action="action_pq_collected_quotation_lines"
+          sequence="1"/>
+
+
+</odoo>

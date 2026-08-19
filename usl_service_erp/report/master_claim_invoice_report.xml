@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="report_master_claim_invoice">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-family: Arial, sans-serif; color: #333;">
+
+                        <!-- Header Section -->
+                        <div style="margin-bottom: 30px; padding-bottom: 15px;">
+                            <div style="text-align: center;">
+                                <h1 style="font-size: 24px; font-weight: bold; margin-bottom: 5px; color: #000;"> <span t-field="docs.partner_id"/></h1>
+                            </div>
+                        </div>
+
+                        <!-- Date and Source Table -->
+
+                        <div id="informations" class="row mb-4">
+                           <div class="col" name="invoice_date">
+                               <strong>Invoice Date</strong>
+                               <div><span style="display: inline-block; width: 33%;" t-field="docs.print_date" t-options='{"format": "dd-MMM-yyyy"}'/></div>
+                           </div>
+                           <div class="col" name="due_date">
+                               <strong>Due Date</strong>
+                               <div><span style="display: inline-block; width: 33%;" t-field="docs.print_date" t-options='{"format": "dd-MMM-yyyy"}'/></div>
+                           </div>
+                            <div class="col" name="due_date">
+                               <strong>Due Date</strong>
+                               <div><span style="display: inline-block; width: 34%;" t-field="docs.name"/></div>
+                           </div>
+                        </div>
+
+                        <!-- Main Invoice Lines Table -->
+                        <div>
+                            <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+                                <thead>
+                                    <tr style="background-color: #f8f9fa; border: 1px solid #000;">
+                                        <th style="padding: 8px; border: 1px solid #000; text-align: left; width: 40%;"><strong>Description</strong></th>
+                                        <th style="padding: 8px; border: 1px solid #000; text-align: center; width: 12%;"><strong>Warranty</strong></th>
+                                        <th style="padding: 8px; border: 1px solid #000; text-align: center; width: 12%;"><strong>Quantity</strong></th>
+                                        <th style="padding: 8px; border: 1px solid #000; text-align: right; width: 12%;"><strong>Unit Price</strong></th>
+<!--                                        <th style="padding: 8px; border: 1px solid #000; text-align: center; width: 12%;"><strong>Taxes</strong></th>-->
+                                        <th style="padding: 8px; border: 1px solid #000; text-align: right; width: 12%;"><strong>Amount</strong></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="docs.invoice_line_ids" t-as="line">
+                                        <td style="padding: 8px; border: 1px solid #000; vertical-align: top;">
+                                            <span t-field="line.product_id.display_name"/>
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid #000; text-align: center; vertical-align: top;">
+                                            <span t-esc="line.warranty_status or '0'"/> months
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid #000; text-align: center; vertical-align: top;">
+                                            <span t-field="line.quantity"/><br/>
+                                            <small>Units</small>
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid #000; text-align: right; vertical-align: top;">
+                                            <span t-esc="'{:,.2f}'.format(line.price_unit)"/>
+                                        </td>
+<!--                                        <td style="padding: 8px; border: 1px solid #000; text-align: center; vertical-align: top;">-->
+<!--                                            <t t-if="line.tax_ids">-->
+<!--                                                <span t-foreach="line.tax_ids" t-as="tax" t-sep=", ">-->
+<!--                                                    <span t-esc="'%.1f' % tax.amount + '%'"/>-->
+<!--                                                </span>-->
+<!--                                            </t>-->
+<!--                                            <t t-elif="not line.tax_ids">-->
+<!--                                                - -->
+<!--                                            </t>-->
+<!--                                        </td>-->
+                                        <td style="padding: 8px; border: 1px solid #000; text-align: right; vertical-align: top;">
+                                            <span t-esc="'{:,.2f}'.format(line.total_price)"/> ■
+                                        </td>
+                                    </tr>
+                                    <tr t-if="not docs.invoice_line_ids">
+                                        <td colspan="6" style="padding: 15px; border: 1px solid #000; text-align: center; color: #666;">
+                                            No invoice lines found.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Payment Communication Section -->
+                        <div style="margin-bottom: 20px;">
+                            <div style="border-top: 2px solid #000; padding-top: 10px; margin-bottom: 10px;"></div>
+                            <p style="margin: 5px 0;">
+                                <strong>Payment Communication:</strong> <span t-field="docs.name"/>
+                            </p>
+                            <p style="margin: 5px 0;">
+                                <strong>on this account:</strong> 123451312 - SCB
+                            </p>
+                            <div style="border-top: 2px solid #000; padding-top: 10px; margin-top: 10px;"></div>
+                        </div>
+
+                        <!-- Totals Section with Tax Breakdown -->
+                        <div>
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <!-- Untaxed Amount -->
+                                <tr>
+                                    <td style="padding: 5px; text-align: left; width: 70%;">
+                                        <strong>Untaxed Amount</strong>
+                                    </td>
+                                    <td style="padding: 5px; text-align: right; width: 30%;">
+                                        <span t-esc="'{:,.2f}'.format(docs.get_untaxed_amount())"/> ■
+                                    </td>
+                                </tr>
+
+                                <!-- Tax Breakdown using Python method -->
+                                <t t-foreach="docs.get_tax_breakdown()" t-as="tax_item">
+                                    <tr>
+                                        <td style="padding: 5px; text-align: left;">
+                                            <strong>VAT at <span t-esc="'%.1f' % tax_item['rate']"/>% on <span t-esc="'{:,.2f}'.format(tax_item['base_amount'])"/> ■</strong>
+                                        </td>
+                                        <td style="padding: 5px; text-align: right;">
+                                            <span t-esc="'{:,.2f}'.format(tax_item['tax_amount'])"/> ■
+                                        </td>
+                                    </tr>
+                                </t>
+
+                                <!-- Total -->
+                                <tr style="border-top: 1px solid #000;">
+                                    <td style="padding: 8px; text-align: left; font-weight: bold;">
+                                        <strong>Total</strong>
+                                    </td>
+                                    <td style="padding: 8px; text-align: right; font-weight: bold;">
+                                        <span t-esc="'{:,.2f}'.format(docs.total_amount)"/> ■
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </template>
+
+        <!-- Report Action -->
+        <record id="action_report_master_claim_invoice" model="ir.actions.report">
+            <field name="name">Master Claim Invoice</field>
+            <field name="model">master.claim.invoice</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">usl_service_erp.report_master_claim_invoice</field>
+            <field name="print_report_name">'Master Claim Invoice - %s' % (object.name)</field>
+            <field name="binding_model_id" ref="usl_service_erp.model_master_claim_invoice"/>
+            <field name="binding_type">report</field>
+        </record>
+
+    </data>
+</odoo>

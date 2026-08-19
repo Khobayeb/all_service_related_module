@@ -1,0 +1,87 @@
+<odoo>
+    <data>
+        <record id="sms_conf_view_tree" model="ir.ui.view">
+            <field name="name">sms_conf_view_tree</field>
+            <field name="model">sms.conf</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="type"/>
+                    <field name="event"/>
+                    <field name="company_id"/>
+                    <field name="state"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="sms_conf_view_form" model="ir.ui.view">
+            <field name="name">sms_conf_view_form</field>
+            <field name="model">sms.conf</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_active_config" string="Active" type="object" data-hotkey="z"
+                                class="oe_highlight" state="draft,inactive"/>
+                        <button name="action_inactive_config" string="Inactive" data-hotkey="v" type="object"
+                                class="oe_highlight" state="active"/>
+                        <button name="action_cancel" string="Cancel" type="object" data-hotkey="z"
+                                state="draft,inactive"/>
+                        <field name="state" widget="statusbar" nolabel="1"
+                               statusbar_visible="draft,active,inactive"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="type" style="height:27px; width:100%"/>
+                                <field name="event" style="height:27px; width:100%"/>
+                            </group>
+                            <group>
+                                <field name="company_id" options="{'no_create': True, 'no_open': True}"/>
+                            </group>
+                        </group>
+
+                        <group invisible="type == 'email' or type == False"
+                                                               required="type =='sms'">
+                            <group string="SMS Configuration">
+                                <field name="sms_api_url"/>
+                                <field name="message_box_sms"
+                                   style="min-height:50px !important"/>
+                            </group>
+                        </group>
+                        <group invisible="type == 'sms' or type == False"
+                                                               required="type =='email'">
+                            <group string="Email Configuration">
+                                <field name="email_sub"/>
+                                <field name="email_body"
+                                   style="min-height:50px !important"/>
+                            </group>
+                        </group>
+
+                    </sheet>
+                    <chatter/>
+<!--                    <div class="oe_chatter">-->
+<!--                        <field name="message_follower_ids" widget="mail_followers"/>-->
+<!--                        <field name="activity_ids" widget="mail_activity"/>-->
+<!--                        <field name="message_ids" widget="mail_thread"/>-->
+<!--                    </div>-->
+                </form>
+
+            </field>
+        </record>
+
+        <record id="action_sms_config" model="ir.actions.act_window">
+            <field name="name">SMS Configuration</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">sms.conf</field>
+            <field name="view_mode">list,form</field>
+            <field name="target">current</field>
+        </record>
+
+        <menuitem
+                id="sms_config_menu"
+                name="SMS Configuration"
+                action="action_sms_config"
+                parent="configuration_main_menu"
+                groups="usl_service_erp.group_service_order_configuration_permission_manager"
+        />
+    </data>
+</odoo>

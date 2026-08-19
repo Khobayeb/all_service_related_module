@@ -1,0 +1,765 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <odoo>
+        <record id="view_so_reopen_search" model="ir.ui.view">
+            <field name="name">field.service.search</field>
+            <field name="model">field.service</field>
+            <field name="arch" type="xml">
+                <search>
+
+                    <field name="order_no" string="Order No"/>
+
+                    <field name="imei_no" string="IMEI/Serial No"/>
+
+                    <field name="phone" string="Mobile"/>
+
+                </search>
+            </field>
+        </record>
+    </odoo>
+
+
+    <record id="view_so_reopen_tree" model="ir.ui.view">
+        <field name="model">field.service</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="priority" widget="priority"/>
+                <field name="order_no"/>
+                <field name="qa" invisible="1"/>
+                <field name="order_date"/>
+                <field name="current_branch" invisible="1"/>
+                <field name="origin_branch"/>
+                <field name="branch_name"/>
+                <field name="retail" optional="hide"/>
+                <field name="communication_media" optional="hide"/>
+                <field name="service_type" optional="hide"/>
+                <field name="in_attachment" optional="hide"/>
+                <field name="imei_no"/>
+                <field name="repair_status1" widget="badge"/>
+                <field name="invoice" optional="hide"/>
+                <field name="p_date" optional="hide"/>
+                <field name="product_id" optional="hide"/>
+                <field name="customer_id"/>
+                <field name="warranty_status" optional="hide"/>
+                <field name="warranty_expiry_date_l" optional="hide"/>
+                <field name="warranty_expiry_date_p" optional="hide"/>
+                <field name="guaranty_expiry_date" optional="hide"/>
+                <field name="warranty_void_reason_1" optional="hide"/>
+                <field name="departments"/>
+
+                <field name="priority_levels" optional="hide"/>
+                <field name="p_delivery_date"/>
+                <field name="customer_remark" optional="hide"/>
+                <field name="engr_count" optional="hide" invisible="1"/>
+                <field name="is_transferable" optional="hide" invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_so_reopen_form" model="ir.ui.view">
+        <field name="name">field.service.form</field>
+        <field name="model">field.service</field>
+        <field name="arch" type="xml">
+            <form class="oe_form_sheet_width_wider">
+                <!--                 <field name="x1" invisible="0"/> -->
+                <header>
+                    <button name="action_cancel" string="Cancel" type="object"
+                            invisible="reopen_state != 'reopen'"/>
+
+                    <button name="action_reopen_so" string="Approve" class="btn btn-primary" type="object"
+                            invisible="reopen_state != 'waiting_for_reopen'"/>
+                    <button name="action_decline" string="Decline" type="object"
+                            invisible="reopen_state != 'waiting_for_reopen'"/>
+
+                    <button name="action_request_reopen_so" string="Request to reopen" class="btn btn-primary"
+                            type="object"
+                            invisible="reopen_state != 'draft'"/>
+                    <field name="reopen_state" widget="statusbar" nolabel="1"
+                           statusbar_visible="draft,waiting_for_reopen,reopen"/>
+
+                    <field name="state" widget="statusbar" nolabel="1"
+                           statusbar_visible="draft,confirm" invisible="1"/>
+
+                </header>
+                <sheet>
+
+<!--                    <widget name="web_ribbon" title="DRAFT" style="width:10.7%% !important;" bg_color="bg-primary"-->
+<!--                            invisible="item_receive_status != 'Received'"/>-->
+
+<!--                    <widget name="web_ribbon" title="Initial" style="width:10.7%% !important;" bg_color="bg-primary"-->
+<!--                            invisible="state != 'confirm' or repair_status1 != 44"/>-->
+<!--                    <widget name="web_ribbon" title="Transfer (Branch)" style="width:10.7%% !important;"-->
+<!--                            bg_color="bg-warning"-->
+<!--                            invisible="state != 'confirm' or repair_status1 !=40"/>-->
+<!--                    <widget name="web_ribbon" title="Transfer (Department)" style="width:10.7%% !important;"-->
+<!--                            bg_color="bg-warning"-->
+<!--                           invisible="state != 'confirm' or repair_status1 != 43"/>-->
+<!--                    <widget name="web_ribbon" title="In Progress" style="width:10.7%% !important;" bg_color="bg-warning"-->
+<!--                            invisible="state != 'confirm' or repair_status1 != 25"/>-->
+<!--                    <widget name="web_ribbon" title="Assigned" style="width:10.7%% !important;" bg_color="bg-info"-->
+<!--                            invisible="state != 'confirm' or repair_status1 != 23"/>-->
+<!--                    <widget name="web_ribbon" title="Diagnosis" style="width:10.7%% !important;" bg_color="bg-warning"-->
+<!--                            invisible="state != 'confirm' or repair_status1 not in (38,30,41,34)"/>-->
+<!--&lt;!&ndash;                            invisible="state != 'confirm' or repair_status1 not in (32,24,35,28)"/>&ndash;&gt;-->
+<!--                    <widget name="web_ribbon" title="Return (STBL)" style="width:10.7%% !important;"-->
+<!--                            bg_color="bg-success"-->
+<!--                            invisible="state != 'confirm' or repair_status1 != 37"/>-->
+<!--                    <widget name="web_ribbon" title="Return To Customer" style="width:10.7%% !important;"-->
+<!--                            bg_color="bg-success"-->
+<!--                            invisible="state != 'confirm' or repair_status1 != 29"/>-->
+<!--                    <widget name="web_ribbon" title="Onsite Completed" style="width:10.7%% !important;"-->
+<!--                            bg_color="bg-warning"-->
+<!--                            invisible="state != 'confirm' or repair_status1 not in (41,34)"/>-->
+<!--                    <widget name="web_ribbon" title="Ready For QC" style="width:10.7%% !important;"-->
+<!--                            bg_color="bg-primary"-->
+<!--                            invisible="state != 'confirm' or repair_status1 != 27"/>-->
+<!--                    <widget name="web_ribbon" title="Under QC" style="width:10.7%% !important;" bg_color="bg-primary"-->
+<!--                            invisible="state != 'confirm' or repair_status1 not in (33,108)"/>-->
+<!--                    <widget name="web_ribbon" title="QA Return" style="width:10.7%% !important;" bg_color="bg-warning"-->
+<!--                            invisible="state != 'confirm' or repair_status1 != 30"/>-->
+<!--                    <widget name="web_ribbon" title="Ready To Deliver" style="width:10.7%% !important;"-->
+<!--                            bg_color="bg-info"-->
+<!--                            invisible="state != 'confirm' or repair_status1 not in (48,44,37)"/>-->
+<!--&lt;!&ndash;                            invisible="state != 'confirm' or repair_status1 not in (42,38,31)"/>&ndash;&gt;-->
+<!--                    <widget name="web_ribbon" title="Cancelled" style="width:10.7%% !important;" bg_color="bg-danger"-->
+<!--                            invisible="state != 'confirm' or repair_status1 != 39"/>-->
+<!--                    <widget name="web_ribbon" title="Delivered" style="width:10.7%% !important;" bg_color="bg-success"-->
+<!--                            invisible="state != 'confirm' or repair_status1 != 26 "/>-->
+<!--                    <widget name="web_ribbon" title="Closed" style="width:10.7% !important;" bg_color="bg-success" invisible="state != 'confirm' or repair_status1 != 32"/>-->
+
+                    <widget name="web_ribbon" title="DRAFT"  style="width:180px; min-width:180px !important; max-width:180px !important; margin-right:8px !important;" bg_color="bg-primary"
+                             invisible="item_receive_status != 'Received'"/>
+
+                    <widget name="web_ribbon" title="Initial" style="width:10.7%% !important;" bg_color="bg-primary"
+                             invisible="state != 'confirm' or repair_status1 != 50 "/>
+                    <widget name="web_ribbon" title="Transfer (Branch)" style="width:10.7%% !important;"
+                            bg_color="bg-warning"
+                             invisible="state != 'confirm' or repair_status1 != 46 "/>
+                    <widget name="web_ribbon" title="Transfer (Department)" style="width:10.7%% !important;"
+                            bg_color="bg-warning"
+                             invisible="state != 'confirm' or repair_status1 != 49"/>
+                    <widget name="web_ribbon" title="In Progress" style="width:10.7%% !important;" bg_color="bg-warning"
+                             invisible="state != 'confirm' or repair_status1 != 31"/>
+                    <widget name="web_ribbon" title="Assigned" style="width:10.7%% !important;" bg_color="bg-info"
+                             invisible="state != 'confirm' or repair_status1 != 29"/>
+                    <widget name="web_ribbon" title="Diagnosis" style="width:10.7%% !important;" bg_color="bg-warning"
+                             invisible="state != 'confirm' or repair_status1 not in (38,30,41,34)"/>
+                    <widget name="web_ribbon" title="Return (STBL)" style="width:10.7%% !important;"
+                            bg_color="bg-success"
+                             invisible="state != 'confirm' or repair_status1 != 43"/>
+                    <widget name="web_ribbon" title="Return To Customer" style="width:10.7%% !important;"
+                            bg_color="bg-success"
+                             invisible="state != 'confirm' or repair_status1 != 41"/>
+                    <widget name="web_ribbon" title="Onsite Completed" style="width:10.7%% !important;"
+                            bg_color="bg-warning"
+                             invisible="state != 'confirm' or repair_status1 not in (47,40)"/>
+                    <widget name="web_ribbon" title="Ready For QC" style="width:10.7%% !important;"
+                            bg_color="bg-primary"
+                             invisible="state !='confirm' or repair_status1 in (35)"/>
+                    <widget name="web_ribbon" title="Under QC" style="width:10.7%% !important;" bg_color="bg-primary"
+                             invisible="state != 'confirm' or repair_status1 not in (39,51)"/>
+                    <widget name="web_ribbon" title="QA Return" style="width:10.7%% !important;" bg_color="bg-warning"
+                            invisible="state != 'confirm' or repair_status1 != 36"/>
+                    <widget name="web_ribbon" title="Ready To Deliver" style="width:10.7%% !important;"
+                            bg_color="bg-info"
+                             invisible="state != 'confirm' or repair_status1 not in (48,44,37)"/>
+                    <widget name="web_ribbon" title="Cancelled" style="width:10.7%% !important;" bg_color="bg-danger"
+                             invisible="state != 'confirm' or repair_status1 != 45"/>
+                    <widget name="web_ribbon" title="Delivered" style="width:10.7%% !important;" bg_color="bg-success"
+                             invisible="state != 'confirm' or repair_status1 != 32"/>
+                    <widget name="web_ribbon" title="Return To Customer" style="width:10.7%% !important;" bg_color="bg-success"
+                             invisible="state != 'confirm' or repair_status1 != 35"/>
+
+                    <div role="alert" class="alert alert-warning d-flex justify-content-center flex-column"
+                        invisible="is_re_claimed == False">
+
+                        <div class="d-flex justify-content-center text-center"
+                             style="margin:0px !important; padding:0px !important;">
+                            <field class="bg-transparent border-0" style="margin:0px; padding:0px;" name="message"
+                                   readonly="1"/>
+                        </div>
+
+                        <div class="d-flex justify-content-center">
+                            <button name="action_create_reclaimed"
+                                    type="object"
+                                    class="oe_highlight bg-success mr-3">Yes
+                            </button>
+
+                            <button name="action_cancel_reclaimed"
+                                    type="object"
+                                    class="bg-danger">No
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="col col-md-2">
+                        <div>
+                            <field name="current_branch" class="oe_inline" invisible="1"/>
+                            <field name="is_blocked" invisible="1"/>
+                        </div>
+                    </div>
+                    <div class="row d-flex">
+                        <div class="col col-md-2">
+                            <label for="order_no"/>
+                            <div>
+                                <field name="item_receive_status" style="width:100%% !important;" class="oe_inline"
+                                       invisible="1"
+                                       force_save="1" readonly="True"/>
+                                <field name="order_no" class="oe_inline"/>
+                                <field name="hide_invoice" invisible="1"/>
+
+                                <!--                                <field name="is_onsite_delivery" invisible="1"/>-->
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="order_date"/>
+                            <div>
+                                <field name="order_date" class="oe_inline"/>
+                                <field name="service_flow" invisible="1"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="branch_name"/>
+                            <div>
+                                <field name="branch_name" class="oe_inline" force_save="1" readonly="True"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="imei_no"/>
+                            <div>
+                                <field name="imei_no" force_save="1" class="oe_inline" placeholder="IMEI00001"
+                                      readonly="id != False or state  =='confirm'"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="invoice"/>
+                            <div>
+                                <field name="invoice" class="oe_inline" force_save="1"
+                                       readonly="state == 'confirm'"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="retail"/>
+                            <div>
+                                <field name="retail" class="oe_inline" force_save="1"
+                                      readonly="state == 'confirm'"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="product_id"/>
+                            <div>
+                                <field name="product_id" class="oe_inline" force_save="1"
+                                       readonly="state == 'confirm'"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="p_date"/>
+                            <div>
+                                <field name="p_date" class="oe_inline" force_save="1"
+                                       readonly="state == 'confirm'"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="delivery_date"/>
+                            <div>
+                                <field name="delivery_date" class="oe_inline" force_save="1"
+                                       readonly="state == 'confirm'"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="delivery_by"/>
+                            <div>
+                                <field name="delivery_by" class="oe_inline" force_save="1"
+                                      readonly="state == 'confirm'"/>
+                            </div>
+                        </div>
+
+                        <div class="col col-md-2" invisible="is_create_reclaimed == False">
+                            <label for="reclaimed_so" string="Reclaim Order"/>
+                            <div>
+                                <field name="reclaimed_so" class="oe_inline" force_save="1" style="color:red;"
+                                      readonly="1"/>
+                            </div>
+                        </div>
+
+                        <div class="col col-md-2" invisible="so_reopen == False">
+                            <label for="reopen_times" string="Reopen"/>:
+                            <span style="color:red;">
+                                <field name="reopen_times" readonly="1"/>
+                                times
+                            </span>
+                        </div>
+                    </div>
+                    <field name="qa" invisible="1"/>
+                    <field name="is_create_reclaimed" invisible="1"/>
+
+
+                    <!--                    <div class="row d-flex">-->
+
+                    <!--                        -->
+
+
+                    <!--                    </div>-->
+                    <div class="row d-flex">
+                        <div class="col col-md-2">
+                            <label for="warranty_status"/>
+                            <div>
+                                <field name="warranty_status" class="oe_inline" force_save="1"
+                                     readonly="state == 'confirm'"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="warranty_expiry_date_l"/>
+                            <div>
+                                <field name="warranty_expiry_date_l" force_save="1"
+                                      readonly ="state == 'confirm'" class="oe_inline"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="warranty_expiry_date_p"/>
+                            <div>
+                                <field name="warranty_expiry_date_p" force_save="1"
+                                      readonly="state == 'confirm'" class="oe_inline"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="guaranty_expiry_date"/>
+                            <div>
+                                <field name="guaranty_expiry_date" class="oe_inline" force_save="1"
+                                       readonly="state == 'confirm'"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="warranty_void_reason_1"/>
+                            <div>
+                                <field name="warranty_void_reason_1" class="oe_inline"
+                                      readonly="state == 'confirm'"/>
+                            </div>
+                        </div>
+
+
+                    </div>
+                    <div class="row d-flex">
+                        <div class="col col-md-2">
+                            <label for="customer_id"/>
+                            <div>
+                                <field name="customer_id" class="oe_inline" force_save="1"
+                                      readonly="state == 'confirm'"
+                                       context="{'default_is_so_form': True}"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="phone"/>
+                            <div>
+                                <field name="phone" class="oe_inline" readonly="1" force_save="1"/>
+                                <!--                                       attrs="{'readonly': [('state', '=', 'confirm')]}"/>-->
+                            </div>
+                        </div>
+
+                        <div class="col col-md-2">
+                            <field name="origin_department" invisible="1"/>
+                            <label for="departments"/>
+                            <div>
+                                <field name="departments" class="oe_inline" required="1"
+                                      readonly="state == 'confirm'"/>
+                                <field name="origin_department" invisible="1"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="service_type"/>
+                            <div>
+                                <field name="service_type" class="oe_inline" force_save="1" required="1"
+                                       readonly="state == 'confirm'"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="communication_media"/>
+                            <div>
+                                <field name="communication_media" class="oe_inline" force_save="1" required="1"
+                                       readonly="state == 'confirm'"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="p_delivery_date"/>
+                            <div>
+                                <field name="p_delivery_date" class="oe_inline" required="1"
+                                      readonly="state == 'confirm'"/>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="row d-flex">
+                        <div class="col col-md-2">
+                            <label for="priority_lavel_duration"/>
+                            <div>
+                                <field name="priority_lavel_duration" class="oe_inline"
+                                       readonly="state == 'confirm'"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="distance"/>
+                            <div>
+                                <field name="distance" class="oe_inline"
+                                      readonly="state == 'confirm'"/>
+                                <field name="is_labour_claimed" invisible="1"/>
+
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="priority"/>
+                            <div>
+                                <h3>
+                                    <field name="priority" widget="priority" class="oe_inline"
+                                          readonly="state == 'confirm'"/>
+                                </h3>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="is_sms"/>
+                            <div>
+                                <field name="is_sms" class="oe_inline" widget="boolean_toggle"
+                                      readonly="1"/>
+                            </div>
+                        </div>
+
+                        <div class="col col-md-2">
+                            <label for="is_parts_consumed"/>
+                            <div>
+                                <field name="is_parts_consumed" class="oe_inline" widget="boolean_toggle"
+                                       style="pointer-events: none; opacity: 0.6;"/>
+                                <field name="pick_delivery_bool" class="oe_inline" widget="boolean_toggle"
+                                       invisible="1"/>
+                                <field name="is_handed_over" class="oe_inline" widget="boolean_toggle" invisible="1"/>
+                                <field name="show_confirm" class="oe_inline" widget="boolean_toggle" invisible="1"/>
+                                <field name="is_onsite_delivery" class="oe_inline" widget="boolean_toggle"
+                                       invisible="1"/>
+                            </div>
+                        </div>
+
+
+                        <div class="col col-md-2" invisible="is_advance_payment_created == False">
+                            <label for="collection_ref"/>
+                            <div style="width:450px;height:auto;" readonly="1">
+                                <span>
+                                    <field name="collection_ref" class="oe_inline" readonly="1"/>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <div>
+                                <field name="is_billed" class="oe_inline" widget="boolean_toggle" invisible="1"
+                                      readonly="1"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <div>
+                                <field name="is_delivered" class="oe_inline" widget="boolean_toggle" invisible="1"
+                                       readonly="True"/>
+                                <field name="is_advance_payment_created" invisible="1"/>
+                                <field name="is_advance_payment_show" invisible="1"/>
+                                <field name="is_re_claimed" invisible="1"/>
+                            </div>
+                        </div>
+
+                        <div class="col col-md-2" style="display:none;">
+                            <label for="receive_customer"/>
+                            <div>
+                                <field name="receive_customer" class="oe_inline" force_save="1" widget="boolean_toggle"
+                                       readonly="True"
+                                />
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!--                    <div class="row d-flex">-->
+                    <!--                        <div class="col col-md-2">-->
+                    <!--                            <label for="pickup_street" attrs="{'invisible':[('is_onsite_delivery','!=',True)]}"/>-->
+                    <!--                            <div>-->
+                    <!--                                <field name="pickup_street" attrs="{'invisible':[('is_onsite_delivery','!=',True)]}"/>-->
+                    <!--                            </div>-->
+                    <!--                        </div>-->
+                    <!--                        <div class="col col-md-2">-->
+                    <!--                            <label for="pickup_area" attrs="{'invisible':[('is_onsite_delivery','!=',True)]}"/>-->
+                    <!--                            <div>-->
+                    <!--                                <field name="pickup_area" attrs="{'invisible':[('is_onsite_delivery','!=',True)]}"/>-->
+                    <!--                            </div>-->
+                    <!--                        </div>-->
+                    <!--                        <div class="col col-md-2">-->
+                    <!--                            <label for="pickup_district" attrs="{'invisible':[('is_onsite_delivery','!=',True)]}"/>-->
+                    <!--                            <div>-->
+                    <!--                                <field name="pickup_district" attrs="{'invisible':[('is_onsite_delivery','!=',True)]}"/>-->
+                    <!--                            </div>-->
+                    <!--                        </div>-->
+                    <!--                        <div class="col col-md-2">-->
+                    <!--                            <label for="pickup_country" attrs="{'invisible':[('is_onsite_delivery','!=',True)]}"/>-->
+                    <!--                            <div>-->
+                    <!--                                <field name="pickup_country" attrs="{'invisible':[('is_onsite_delivery','!=',True)]}"/>-->
+                    <!--                            </div>-->
+                    <!--                        </div>-->
+                    <!--                    </div>-->
+
+                    <div class="row d-flex">
+                        <div class="col col-md-2">
+                            <label for="pickup_street" invisible="is_onsite_delivery !=  True"/>
+                            <div>
+                                <field name="pickup_street"
+                                        invisible="is_onsite_delivery != True" required="is_onsite_delivery == True"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="pickup_country" invisible="is_onsite_delivery != True"/>
+                            <div>
+                                <field name="pickup_country"
+                                       invisible="is_onsite_delivery !=True" required="is_onsite_delivery == True"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="pickup_district" invisible="is_onsite_delivery != True"/>
+                            <div>
+                                <field name="pickup_district"
+                                       invisible="is_onsite_delivery != True" required="is_onsite_delivery == True"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="pickup_area" invisible="is_onsite_delivery != True"/>
+                            <div>
+                                <field name="pickup_area"
+                                       invisible="is_onsite_delivery != True" required="is_onsite_delivery ==True"/>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="row d-flex">
+                        <div class="col col-md-2">
+                            <label for="pickup_street" invisible="pick_delivery_bool !=True"/>
+                            <div>
+                                <field name="pickup_street"
+                                      invisible="pick_delivery_bool != True" required="pick_delivery_bool == True"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="pickup_country" invisible="pick_delivery_bool != True"/>
+                            <div>
+                                <field name="pickup_country"
+                                      invisible="pick_delivery_bool !=True" required="pick_delivery_bool == True"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="pickup_district" invisible="pick_delivery_bool != True"/>
+                            <div>
+                                <field name="pickup_district"
+                                       invisible="pick_delivery_bool != True" required="pick_delivery_bool == True"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="pickup_area" invisible="pick_delivery_bool != True"/>
+                            <div>
+                                <field name="pickup_area"
+                                       invisible="pick_delivery_bool !=True" required="pick_delivery_bool == True"/>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="row d-flex">
+                        <div class="col col-md-6">
+                            <label for="remark"/>
+                            <div>
+                                <field name="remark" style="width:100% !important;" class="oe_inline"
+                                       readonly="state == 'confirm'"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-6">
+                            <label for="customer_remark"/>
+                            <div>
+                                <field name="customer_remark" style="width:100% !important;" class="oe_inline"
+                                       readonly="state == 'confirm'"/>
+                            </div>
+                        </div>
+                    </div>
+                    <field name="tat1" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                    <field name="so_reopen" invisible="1"/>
+                    <field name="so_reopen_reason" string="Reopen Reason" invisible="1"/>
+                    <notebook>
+                        <page string="Symptoms">
+                            <field name="symptoms_lines_ids" readonly="state == 'confirm'">
+                                <list editable="bottom">
+                                    <field name="sl_no" readonly="1" invisible="1"/>
+                                    <field name="symptoms"/>
+                                    <field name="reason"/>
+                                </list>
+                                <form>
+                                    <group>
+                                        <group>
+                                            <field name="sl_no" readonly="1" invisible="1"/>
+                                            <field name="symptoms"/>
+                                            <field name="reason"/>
+                                        </group>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Special Note">
+                            <field name="special_notes_ids">
+                                <list editable="bottom">
+                                    <field name="sl_no" readonly="1"/>
+                                    <field name="wui"/>
+                                    <field name="wup"/>
+                                    <field name="bui"/>
+                                    <field name="bup"/>
+                                </list>
+                                <form>
+                                    <group>
+                                        <group>
+                                            <field name="sl_no" readonly="1"/>
+                                            <field name="wui"/>
+                                            <field name="wup"/>
+                                        </group>
+                                        <group>
+                                            <field name="bui"/>
+                                            <field name="bup"/>
+                                        </group>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                        <!--                        <page string="Previous Log History">-->
+                        <!--                            <field name="previous_log_history_data">-->
+                        <!--                                <tree>-->
+                        <!--                                    <field name="so_number" invisible="1"/>-->
+                        <!--                                    <field name="pre_so_number"/>-->
+                        <!--                                    <field name="imei_no"/>-->
+                        <!--                                    <field name="repair_status"/>-->
+                        <!--                                    <field name="item_receive_branch"/>-->
+                        <!--                                    <field name="service_order_date"/>-->
+                        <!--                                    <field name="receive_by"/>-->
+                        <!--                                    <field name="delivery_no"/>-->
+                        <!--                                    <field name="delivery_date"/>-->
+                        <!--                                    <field name="delivery_by"/>-->
+                        <!--                                    <field name="monitoring_data_id" invisible="1"/>-->
+                        <!--                                </tree>-->
+                        <!--                            </field>-->
+                        <!--                        </page>-->
+                        <page string="Previous Log History">
+                            <field name="previous_so_log_data">
+                                <list>
+                                    <field name="so_number"/>
+                                    <field name="imei_no"/>
+                                    <field name="repair_status"/>
+                                    <field name="item_receive_branch"/>
+                                    <field name="service_order_date"/>
+                                    <field name="receive_by"/>
+                                    <field name="delivery_no"/>
+                                    <field name="delivery_date"/>
+                                    <field name="delivery_by"/>
+                                    <button type="object" string="Print Report" name="button_print_report"/>
+                                    <!--                                    <field name="monitoring_data_id" invisible="1"/>-->
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Communication">
+                            <field name="media_line_ids">
+                                <list>
+                                    <field name="user_id"/>
+                                    <field name="date"/>
+                                    <field name="remarks"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                    <div class="row">
+                        <!--                        <div class="col col-md-2">-->
+                        <!--                            <label for="in_attachment"/>-->
+                        <!--                            <div>-->
+                        <!--                                <field name="in_attachment" class="oe_inline"-->
+                        <!--                                       attrs="{'readonly': [('state', '=', 'confirm')]}"/>-->
+                        <!--                            </div>-->
+                        <!--                        </div>-->
+
+                        <div class="col col-md-2">
+                            <label for="repair_status1"/>
+                            <div>
+                                <field name="repair_status1" style="width:100%% !important;" class="oe_inline"
+                                       force_save="1" readonly="True"/>
+                            </div>
+                        </div>
+                        <!--                        <div class="col col-md-2">-->
+                        <!--                            <label for="item_receive_status"/>-->
+                        <!--                            <div>-->
+                        <!--                                <field name="item_receive_status" style="width:100%% !important;" class="oe_inline"-->
+                        <!--                                       force_save="1" readonly="True"/>-->
+                        <!--                            </div>-->
+                        <!--                        </div>-->
+                        <div class="col col-md-2">
+                            <label for="so_created_branch"/>
+                            <div>
+                                <field name="so_created_branch" style="width:98% !important;" class="oe_inline"
+                                       force_save="1" readonly="True"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="item_receive_branch"/>
+                            <div>
+                                <field name="item_receive_branch" style="width:98% !important;" class="oe_inline"
+                                       force_save="1" readonly="True"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="so_transfer"/>
+                            <div>
+                                <field name="so_transfer" class="oe_inline" force_save="1" widget="boolean_toggle"
+                                       readonly="state == 'confirm'"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="product_receive_date"/>
+                            <div>
+                                <field name="product_receive_date" class="oe_inline" force_save="1"
+                                      readonly="state == 'confirm'"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="delivery_date"/>
+                            <div>
+                                <field name="delivery_date" class="oe_inline"
+                                       readonly="1"/>
+                            </div>
+                        </div>
+                    </div>
+                </sheet>
+                <chatter/>
+<!--                <div class="oe_chatter">-->
+<!--                    <field name="message_follower_ids" groups="base.group_user"/>-->
+<!--                    <field name="activity_ids"/>-->
+<!--                    <field name="message_ids"/>-->
+<!--                </div>-->
+            </form>
+        </field>
+    </record>
+
+    <!--    <record id="action_so_reopen" model="ir.actions.act_window">-->
+    <!--        <field name="name">Reopen Service Order</field>-->
+    <!--        <field name="type">ir.actions.act_window</field>-->
+    <!--        <field name="res_model">field.service</field>-->
+    <!--        <field name="view_mode">list,form</field>-->
+    <!--        <field name="context">{'create': False}</field>-->
+    <!--        <field name="domain">[('repair_status1', 'in', 'repair_status_ids')]</field>-->
+    <!--        <field name="view_ids" eval="[(5, 0, 0),-->
+    <!--                        (0, 0, {'view_mode': 'list', 'view_id': ref('view_so_reopen_tree')}),-->
+    <!--                        (0, 0, {'view_mode': 'form', 'view_id': ref('view_so_reopen_form')})]"/>-->
+
+    <!--        <field name="help" type="html">-->
+    <!--            <p class="o_view_nocontent_smiling_face">Create your first field service !</p>-->
+    <!--        </field>-->
+    <!--    </record>-->
+
+    <record id="action_so_reopen" model="ir.actions.server">
+        <field name="name">Reopen Service Order</field>
+        <field name="model_id" ref="model_field_service"/>
+        <field name="state">code</field>
+
+        <field name="code">action = model.so_reopen_view()</field>
+
+    </record>
+</odoo>

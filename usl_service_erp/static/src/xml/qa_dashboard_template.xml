@@ -1,0 +1,566 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="QADashBoard">
+<!--        <div class="container">-->
+        <!--            <button class="btn btn-primary add_block" data-type="tile" type="button">Add Block-->
+        <!--            </button>-->
+        <!--            <button class="btn btn-primary add_block" data-type="graph" type="button">Add Graph-->
+        <!--            </button>-->
+        <!--            <div class=" o_dynamic_dashboard row">-->
+        <!--            </div>-->
+        <!--            <div style="padding-top: 100px" class="o_dynamic_chart row">-->
+        <!--            </div>-->
+        <!--        </div>-->
+
+        <div id="page-top" class="mr-5 ml-5 mt-3">
+            <div id="wrapper">
+              <div id="content-wrapper" class="d-flex flex-column">
+                <div id="content">
+                  <!-- Container Fluid-->
+                    <div class="container-fluid" id="container-wrapper">
+                         <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                              <h1 class="h3 mb-0 text-gray-800">Dashboard</h1>
+<!--                                <ol class="breadcrumb">-->
+<!--                                    <li class="breadcrumb-item"><a href="./">Home</a></li>-->
+<!--                                    <li class="breadcrumb-item active" aria-current="page"> Dashboard</li>-->
+<!--                               </ol>-->
+                        </div>
+
+                        <div class="row mb-3">
+                            <!-- Receive Pending Card Example -->
+                            <div class="col-xl-3 col-md-6 mb-4">
+                                <div class="card h-100 shadow card_eng rounded">
+                                  <div class="card-body" id="total_receive_pending_link">
+                                    <div class="row align-items-center">
+                                      <div class="col mr-2 ml-3">
+                                        <div  class="text-xs font-weight-bold mb-1 h4">Receive Pending</div>
+                                          <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                              <t t-if="widget.total_count_receive_pending_qa">
+                                              <t t-esc="widget.total_count_receive_pending_qa[0][0]"/> </t>
+                                              <t t-else="">0</t>
+                                          </div>
+                                          <div class="mt-2 mb-0 text-muted text-xs">
+<!--                                          <span class="text-success mr-2"><i class="fa fa-arrow-up"/>3.48%</span>-->
+<!--                                              <span>Since last three month</span>-->
+                                        </div>
+                                      </div>
+                                        <div class="col-auto mr-3">
+                                        <i class="fa fa-calendar text-primary text-big"/>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                            </div>
+                            <!-- Assign Pending QA Card Example -->
+                            <div class="col-xl-3 col-md-6 mb-4">
+                                <div class="card h-100 shadow card_eng rounded">
+                                      <div class="card-body" id="total_assigned_pending_link" t-att-data-dept-id="widget.total_count_qc and widget.total_count_qc[0] and widget.total_count_qc[0][1] or ''">
+                                            <div class="row no-gutters align-items-center">
+                                              <div class="col mr-2 ml-3">
+                                                <div class="text-xs font-weight-bold mb-1 h4">Assigned Pending(QA)</div>
+                                                  <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                                      <t t-if="widget.total_count_qc">
+                                                      <t t-esc="widget.total_count_qc[0][0]"/> </t>
+                                                      <t t-else="">0</t>
+                                                  </div>
+                                                  <div class="mt-2 mb-0 text-muted text-xs">
+<!--                                                      <span class="text-success mr-2"> <i class="fa fa-arrow-up"/>12%</span> <span>Since last years</span>-->
+                                                  </div>
+                                              </div>
+                                                <div class="col-auto mr-3">
+                                                    <i class="fa fa-shopping-cart text-big text-success"/>
+                                                </div>
+                                            </div>
+                                      </div>
+                                </div>
+                            </div>
+                            <!-- QA Assign Card Example -->
+                            <div class="col-xl-3 col-md-6 mb-4">
+                                <div class="card h-100 card_eng rounded">
+                                  <div class="card-body shadow" id="total_assigned_qa_link" t-att-data-dept-id="widget.total_count_qa_assign and widget.total_count_qa_assign[0] and widget.total_count_qa_assign[0][1] or ''">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2 ml-3">
+                                              <div class="text-xs font-weight-bold mb-1 h4">QA Assigned</div>
+                                              <div class="h5 mb-0 mr-3 font-weight-bold text-gray-800">
+                                                  <t t-if="widget.total_count_qa_assign">
+                                                  <t t-esc="widget.total_count_qa_assign[0][0]"/> </t>
+                                                  <t t-else="">0</t>
+                                              </div>
+                                              <div class="mt-2 mb-0 text-muted text-xs">
+<!--                                                  <span class="text-success mr-2"><i class="fa fa-arrow-up"/>20.4%</span> <span>Since last month</span>-->
+                                              </div>
+                                        </div>
+                                        <div class="col-auto mr-3"> <i class="fa fa-users text-big text-info"/></div>
+                                    </div>
+                                  </div>
+                                </div>
+                            </div>
+                            <!-- QA Reopen Card Example -->
+                            <div class="col-xl-3 col-md-6 mb-4">
+                                <div class="card h-100 card_eng rounded">
+                                  <div class="card-body shadow" id="total_qa_reopen_link" t-att-data-dept-id="widget.total_count_qa_reopen and widget.total_count_qa_reopen[0] and widget.total_count_qa_reopen[0][1] or ''">
+                                    <div class="row no-gutters align-items-center">
+                                          <div class="col mr-2 ml-3">
+                                              <div class="text-xs font-weight-bold h4 mb-1">QA Re-Open</div>
+                                              <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                                  <t t-if="widget.total_count_qa_reopen">
+                                                  <t t-esc="widget.total_count_qa_reopen[0][0]"/> </t>
+                                                  <t t-else="">0</t>
+                                              </div>
+                                              <div class="mt-2 mb-0 text-muted text-xs">
+<!--                                                 <span class="text-danger mr-2" ><i class="fa fa-arrow-down"/>1.10%</span><span>Since yesterday</span>-->
+                                              </div>
+                                          </div>
+                                          <div class="col-auto mr-3"><i class="fa fa-comments text-big text-warning"/></div>
+                                    </div>
+                                  </div>
+                                </div>
+                            </div>
+                            <!--    QA(Completed)    -->
+                            <div class="col-xl-3 col-md-6 mb-4">
+                                <div class="card h-100 card_eng rounded">
+                                  <div class="card-body shadow" id="total_qa_completed_link" t-att-data-dept-id="widget.total_count_qa_complete and widget.total_count_qa_complete[0] and widget.total_count_qa_complete[0][1] or ''">
+                                    <div class="row align-items-center">
+                                      <div class="col mr-2 ml-3">
+                                         <div class="text-xs font-weight-bold h4 mb-1">Completed(QC)</div>
+                                          <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                                  <t t-if="widget.total_count_qa_complete">
+                                                  <t t-esc="widget.total_count_qa_complete[0][0]"/> </t>
+                                                  <t t-else="">0</t>
+                                          </div>
+                                          <div class="mt-2 mb-0 text-muted text-xs">
+<!--                                              <span class="text-success mr-2"><i class="fa fa-arrow-up"/>3.48%</span> <span>Since last month</span> -->
+                                          </div>
+                                      </div>
+                                      <div class="col-auto mr-3"><i class="fa fa-calendar text-big text-primary"/></div>
+                                    </div>
+                                  </div>
+                                </div>
+                            </div>
+                            <!-- Ready to Transfer Card Example -->
+                            <div class="col-xl-3 col-md-6 mb-4">
+                               <div class="card h-100 card_eng rounded">
+                                    <div class="card-body shadow" id="total_qa_ready_transfer_link" t-att-data-dept-id="widget.count_qa_ready and widget.count_qa_ready[0] and widget.count_qa_ready[0][1] or ''">
+                                          <div class="row no-gutters align-items-center">
+                                              <div class="col mr-2 ml-3">
+                                                  <div class="text-xs font-weight-bold h4 mb-1">Ready To Transfer</div>
+                                                  <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                                      <t t-if="widget.count_qa_ready">
+                                                      <t t-esc="widget.count_qa_ready[0][0]"/> </t>
+                                                      <t t-else="">0</t>
+                                                  </div>
+                                                  <div class="mt-2 mb-0 text-muted text-xs">
+<!--                                                      <span class="text-success mr-2"><i class="fa fa-arrow-up"/>12%</span>  <span>Since last years</span>-->
+                                                  </div>
+                                              </div>
+                                              <div class="col-auto mr-3"><i class="fa fa-shopping-cart text-big text-success"/>
+                                          </div>
+                                    </div>
+                                 </div>
+                               </div>
+                            </div>
+                            <!-- Pending Transfer Receive Card Example -->
+                            <div class="col-xl-3 col-md-6 mb-4">
+                                <div class="card h-100 card_eng rounded">
+                                   <div class="card-body shadow" id="total_qa_pending_transfer_link">
+                                      <div class="row no-gutters align-items-center">
+                                          <div class="col mr-2 ml-3">
+                                              <div class="text-xs font-weight-bold h4 mb-1">Pending Transfer Receive</div>
+                                              <div class="h5 mb-0 mr-3 font-weight-bold text-gray-800">
+                                                      <t t-if="widget.total_count_qa_delivered_transfer">
+                                                      <t t-esc="widget.total_count_qa_delivered_transfer[0][0]"/> </t>
+                                                      <t t-else="">0</t>
+                                              </div>
+                                              <div class="mt-2 mb-0 text-muted text-xs">
+<!--                                                  <span class="text-success mr-2"><i class="fa fa-arrow-up"/>20.4%</span> <span>Since last month</span>-->
+                                              </div>
+                                          </div>
+                                          <div class="col-auto mr-3"><i class="fa fa-users text-big text-info"/></div>
+                                      </div>
+                                   </div>
+                                </div>
+                            </div>
+                            <!-- Closed/Delivered Card Example -->
+                            <div class="col-xl-3 col-md-6 mb-4">
+                                <div class="card h-100 card_eng rounded">
+                                  <div class="card-body shadow" id="total_qa_closed_delivered_link"  t-att-data-dept-id="widget.total_count_delivered_qa and widget.total_count_delivered_qa[0] and widget.total_count_delivered_qa[0][1] or ''">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2 ml-3">
+                                          <div class="text-xs font-weight-bold h4 mb-1">Closed/Delivered</div>
+                                          <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                              <t t-if="widget.total_count_delivered_qa">
+                                                  <t t-esc="widget.total_count_delivered_qa[0][0]"/> </t>
+                                                  <t t-else="">0</t>
+                                          </div>
+                                          <div class="mt-2 mb-0 text-muted text-xs">
+<!--                                             <span class="text-danger mr-2" ><i class="fa fa-arrow-down"/>1.10%</span><span>Since yesterday</span>-->
+                                          </div>
+                                        </div>
+                                         <div class="col-auto mr-3"><i class="fa fa-comments text-big text-warning"/></div>
+                                    </div>
+                                  </div>
+                                </div>
+                            </div>
+
+                            <!--Row-->
+
+                            <!-- Bar Chart -->
+                            <div class="col-lg-6">
+                        <div class="card shadow mb-4 card_eng">
+                          <div class="card-header card-header1 py-3 d-flex align-items-center justify-content-between">
+                            <h6 class="m-0 font-weight-bold text-primary">Bar Chart</h6>
+                              <div class="ms-auto d-flex align-items-center">
+                                <input type="date" id="date1_selection" class="form-control mr-2" t-att-value="widget.firstDay"/> <span> <input type="date" id="date2_selection" class="form-control" t-att-value="widget.lastDay"/></span>
+                              </div>
+                          </div>
+                            <div class="card-body">
+                            <div class="chart-bar">
+                              <canvas id="myBarChartQa"/>
+                            </div>
+                                <hr/>
+<!--                                Styling for the bar chart can be found in the-->
+<!--                                <code>/js/demo/chart-bar-demo.js</code>-->
+<!--                                file.-->
+                          </div>
+                        </div>
+                      </div>
+                            <!-- QC Status -->
+                            <div class="col-lg-6">
+                        <div class="card shadow mb-4 card_eng">
+                          <div class="card-header card-header1 py-3 d-flex align-items-center justify-content-between">
+                            <h6 class="m-0 font-weight-bold text-primary">QC Status</h6>
+                              <div class="ms-auto d-flex align-items-center">
+                               <input type="date" id="date3_selection" class="form-control mr-2" t-att-value="widget.firstDay"/> <span> <input type="date" id="date4_selection" class="form-control" t-att-value="widget.lastDay"/></span>
+                              </div>
+                          </div>
+                            <div class="card-body">
+                            <div class="chart-bar">
+                              <canvas id="myQcStatusChart"/>
+                            </div>
+                                <hr/>
+<!--                                Styling for the bar chart can be found in the-->
+<!--                                <code>/js/demo/chart-bar-demo.js</code>-->
+<!--                                file.-->
+                          </div>
+                        </div>
+                      </div>
+
+                            <!--Row-->
+                            <!-- Bar Chart -->
+                            <div class="col-lg-6">
+                        <div class="card shadow mb-4 card_eng">
+                          <div class="card-header card-header1 py-3 d-flex align-items-center justify-content-between">
+                            <h6 class="m-0 font-weight-bold text-primary">TAT(Hour)</h6>
+                              <div class="ms-auto d-flex align-items-center">
+                              <input type="date" id="date5_selection" class="form-control mr-2" t-att-value="widget.firstDay"/> <span> <input type="date" id="date6_selection" class="form-control" t-att-value="widget.lastDay"/></span>
+                              </div>
+                          </div>
+                            <div class="card-body">
+                            <div class="chart-bar">
+                              <canvas id="MyTatChart"/>
+                            </div>
+                                <hr/>
+<!--                                Styling for the bar chart can be found in the-->
+<!--                                <code>/js/demo/chart-bar-demo.js</code>-->
+<!--                                file.-->
+                          </div>
+                        </div>
+                      </div>
+                            <div class="col-lg-6">
+                        <div class="card shadow mb-4 card_eng">
+                          <div class="card-header card-header1 py-3 d-flex align-items-center justify-content-between">
+                            <h6 class="m-0 font-weight-bold text-primary">QC Complete</h6>
+                              <div class="ms-auto d-flex align-items-center">
+                               <input type="date" id="date7_selection" class="form-control mr-2" t-att-value="widget.firstDay"/> <span> <input type="date" id="date8_selection" class="form-control" t-att-value="widget.lastDay"/></span>
+                              </div>
+                          </div>
+                            <div class="card-body">
+                            <div class="chart-bar">
+                              <canvas id="MyQcCompleteChart"/>
+                            </div>
+                                <hr/>
+<!--                                Styling for the bar chart can be found in the-->
+<!--                                <code>/js/demo/chart-bar-demo.js</code>-->
+<!--                                file.-->
+                          </div>
+                        </div>
+                      </div>
+
+                            <!-- Row -->
+
+                            <!-- DataTable with Hover -->
+<!--                            <div class="col-lg-12">-->
+<!--                        <div class="card mb-4 card_eng">-->
+<!--                          <div class="card-header card-header1 py-3 d-flex flex-row align-items-center justify-content-between"-->
+<!--                          >-->
+<!--                            <h6 class="m-0 font-weight-bold text-primary">-->
+<!--                              DataTables with Hover-->
+<!--                            </h6>-->
+<!--                          </div>-->
+<!--                            <div class="table-responsive p-3">-->
+<!--                            <table-->
+<!--                                    class="table align-items-center table-flush table-hover"-->
+<!--                                    id="dataTableHover"-->
+<!--                            >-->
+<!--                              <thead class="thead-light">-->
+<!--                                <tr>-->
+<!--                                  <th>Name</th>-->
+<!--                                    <th>Position</th>-->
+<!--                                    <th>Office</th>-->
+<!--                                    <th>Age</th>-->
+<!--                                    <th>Start date</th>-->
+<!--                                    <th>Salary</th>-->
+<!--                                </tr>-->
+<!--                              </thead>-->
+<!--                                <tbody>-->
+<!--                                <tr>-->
+<!--                                  <td>Tiger Nixon</td>-->
+<!--                                    <td>System Architect</td>-->
+<!--                                    <td>Edinburgh</td>-->
+<!--                                    <td>61</td>-->
+<!--                                    <td>2011/04/25</td>-->
+<!--                                    <td>$320,800</td>-->
+<!--                                </tr>-->
+<!--                                    <tr>-->
+<!--                                  <td>Garrett Winters</td>-->
+<!--                                        <td>Accountant</td>-->
+<!--                                        <td>Tokyo</td>-->
+<!--                                        <td>63</td>-->
+<!--                                        <td>2011/07/25</td>-->
+<!--                                        <td>$170,750</td>-->
+<!--                                </tr>-->
+<!--                              </tbody>-->
+<!--                            </table>-->
+<!--                          </div>-->
+<!--                        </div>-->
+<!--                      </div>-->
+
+
+
+                            <!-- Donut Chart -->
+<!--                            <div class="col-lg-6">-->
+<!--                        <div class="card shadow mb-4 card_eng">-->
+<!--                          <div class="card-header card-header1 py-3">-->
+<!--                            <h6 class="m-0 font-weight-bold text-primary">-->
+<!--                              Donut Chart-->
+<!--                            </h6>-->
+<!--                          </div>-->
+<!--                            <div class="card-body">-->
+<!--                            <div class="chart-pie pt-4">-->
+<!--                              <canvas id="myPieChart"></canvas>-->
+<!--                            </div>-->
+<!--                                <hr/>-->
+<!--                                Styling for the donut chart can be found in the-->
+<!--                                <code>/js/demo/chart-pie-demo.js</code>-->
+<!--                                file.-->
+<!--                          </div>-->
+<!--                        </div>-->
+<!--                      </div>-->
+
+                            <!-- Invoice Example -->
+<!--                            <div class="col-lg-12 mb-4">-->
+<!--                        <div class="card card_eng">-->
+<!--                          <div-->
+<!--                                  class="card-header card-header1 py-3 d-flex flex-row align-items-center justify-content-between"-->
+<!--                          >-->
+<!--                            <h6 class="m-0 font-weight-bold text-primary">Invoice</h6>-->
+<!--                              <a class="m-0 float-right btn btn-danger btn-sm" href="#"-->
+<!--                              >View More <i class="fas fa-chevron-right"></i-->
+<!--                              ></a>-->
+<!--                          </div>-->
+<!--                            <div class="table-responsive">-->
+<!--                            <table class="table align-items-center table-flush">-->
+<!--                              <thead class="thead-light">-->
+<!--                                <tr>-->
+<!--                                  <th>Order ID</th>-->
+<!--                                    <th>Customer</th>-->
+<!--                                    <th>Item</th>-->
+<!--                                    <th>Status</th>-->
+<!--                                    <th>Action</th>-->
+<!--                                </tr>-->
+<!--                              </thead>-->
+<!--                                <tbody>-->
+<!--                                <tr>-->
+<!--                                  <td><a href="#">RA0449</a></td>-->
+<!--                                    <td>Udin Wayang</td>-->
+<!--                                    <td>Nasi Padang</td>-->
+<!--                                    <td>-->
+<!--                                    <span class="badge badge-success">Delivered</span>-->
+<!--                                  </td>-->
+<!--                                    <td>-->
+<!--                                    <a href="#" class="btn btn-sm btn-primary"-->
+<!--                                    >Detail</a-->
+<!--                                    >-->
+<!--                                  </td>-->
+<!--                                </tr>-->
+<!--                                    <tr>-->
+<!--                                  <td><a href="#">RA5324</a></td>-->
+<!--                                        <td>Jaenab Bajigur</td>-->
+<!--                                        <td>Gundam 90' Edition</td>-->
+<!--                                        <td>-->
+<!--                                    <span class="badge badge-warning">Shipping</span>-->
+<!--                                  </td>-->
+<!--                                        <td>-->
+<!--                                    <a href="#" class="btn btn-sm btn-primary"-->
+<!--                                    >Detail</a-->
+<!--                                    >-->
+<!--                                  </td>-->
+<!--                                </tr>-->
+<!--                                    <tr>-->
+<!--                                  <td><a href="#">RA8568</a></td>-->
+<!--                                        <td>Rivat Mahesa</td>-->
+<!--                                        <td>Oblong T-Shirt</td>-->
+<!--                                        <td>-->
+<!--                                    <span class="badge badge-danger">Pending</span>-->
+<!--                                  </td>-->
+<!--                                        <td>-->
+<!--                                    <a href="#" class="btn btn-sm btn-primary"-->
+<!--                                    >Detail</a-->
+<!--                                    >-->
+<!--                                  </td>-->
+<!--                                </tr>-->
+<!--                                    <tr>-->
+<!--                                  <td><a href="#">RA1453</a></td>-->
+<!--                                        <td>Indri Junanda</td>-->
+<!--                                        <td>Hat Rounded</td>-->
+<!--                                        <td>-->
+<!--                                    <span class="badge badge-info">Processing</span>-->
+<!--                                  </td>-->
+<!--                                        <td>-->
+<!--                                    <a href="#" class="btn btn-sm btn-primary"-->
+<!--                                    >Detail</a-->
+<!--                                    >-->
+<!--                                  </td>-->
+<!--                                </tr>-->
+<!--                                    <tr>-->
+<!--                                  <td><a href="#">RA1998</a></td>-->
+<!--                                        <td>Udin Cilok</td>-->
+<!--                                        <td>Baby Powder</td>-->
+<!--                                        <td>-->
+<!--                                    <span class="badge badge-success">Delivered</span>-->
+<!--                                  </td>-->
+<!--                                        <td>-->
+<!--                                    <a href="#" class="btn btn-sm btn-primary"-->
+<!--                                    >Detail</a-->
+<!--                                    >-->
+<!--                                  </td>-->
+<!--                                </tr>-->
+<!--                              </tbody>-->
+<!--                            </table>-->
+<!--                          </div>-->
+<!--                            <div class="card-footer"></div>-->
+<!--                        </div>-->
+<!--                      </div>-->
+                            <!-- Message From Customer-->
+                    </div>
+                        <!--Row-->
+
+                        <!-- Modal Logout-->
+<!--                        <div-->
+<!--                                class="modal fade"-->
+<!--                                id="logoutModal"-->
+<!--                                tabindex="-1"-->
+<!--                                role="dialog"-->
+<!--                                aria-labelledby="exampleModalLabelLogout"-->
+<!--                                aria-hidden="true"-->
+<!--                        >-->
+<!--                      <div class="modal-dialog" role="document">-->
+<!--                        <div class="modal-content">-->
+<!--                          <div class="modal-header">-->
+<!--                            <h5 class="modal-title" id="exampleModalLabelLogout">-->
+<!--                              Ohh No!-->
+<!--                            </h5>-->
+<!--                              <button-->
+<!--                                      type="button"-->
+<!--                                      class="close"-->
+<!--                                      data-dismiss="modal"-->
+<!--                                      aria-label="Close"-->
+<!--                              >-->
+<!--                              <span aria-hidden="true">times;</span>-->
+<!--                            </button>-->
+<!--                          </div>-->
+<!--                            <div class="modal-body">-->
+<!--                            <p>Are you sure you want to logout?</p>-->
+<!--                          </div>-->
+<!--                            <div class="modal-footer">-->
+<!--                            <button-->
+<!--                                    type="button"-->
+<!--                                    class="btn btn-outline-primary"-->
+<!--                                    data-dismiss="modal"-->
+<!--                            >-->
+<!--                              Cancel-->
+<!--                            </button>-->
+<!--                                <a href="login.html" class="btn btn-primary">Logout</a>-->
+<!--                          </div>-->
+<!--                        </div>-->
+<!--                      </div>-->
+<!--                    </div>-->
+                  </div>
+                    <!---Container Fluid-->
+                </div>
+              </div>
+            </div>
+
+            <!-- Scroll to top -->
+<!--            <a class="scroll-to-top rounded" href="#page-top"><i class="fa fa-angle-up"/></a>-->
+
+  </div>
+    </t>
+
+    <!--    <t t-name="DynamicDashboardTile">-->
+    <!--        <div class="col-sm-12 col-md-12 col-lg-3 tile block"  t-att-data-id="widget.id">-->
+    <!--            <div t-att-style="widget.color+widget.text_color"-->
+    <!--                 class="tile-container  d-flex justify-content-around align-items-center  position-relative w-100 h-auto my-3">-->
+    <!--                <a t-att-style="widget.text_color"-->
+    <!--                   class="block_setting position-absolute tile-container__setting-icon"><i-->
+    <!--                        class="fa fa-cog"></i></a>-->
+    <!--                <div t-att-style="widget.icon_color"-->
+    <!--                     class="tile-container__icon-container bg-white  d-flex justify-content-center align-items-center">-->
+    <!--                    <i t-att-class="widget.icon"></i>-->
+    <!--                </div>-->
+    <!--                <div class="tile-container__status-container">-->
+    <!--                    <h2 class="status-container__title"><t t-esc="widget.name"/></h2>-->
+    <!--                    <div class="status-container__figures d-flex flex-wrap align-items-baseline">-->
+    <!--                        <h3 class="mb-0 mb-md-1 mb-lg-0 mr-1"><t t-esc="widget.value"/></h3>-->
+    <!--                    </div>-->
+    <!--                </div>-->
+    <!--            </div>-->
+    <!--        </div>-->
+    <!--    </t>-->
+    <!--    <t t-name="DynamicDashboardChart">-->
+    <!--        <head>-->
+    <!--            <meta charset="UTF-8"/>-->
+    <!--            <meta http-equiv="X-UA-Compatible" content="IE=edge"/>-->
+    <!--            <meta name="viewport" content="width=device-width, initial-scale=1.0"/>-->
+    <!--            <title>Dashboard</title>-->
+    <!--            <link rel="stylesheet"-->
+    <!--                  href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/css/bootstrap.min.css"-->
+    <!--                  integrity="sha512-P5MgMn1jBN01asBgU0z60Qk4QxiXo86+wlFahKrsQf37c9cro517WzVSPPV1tDKzhku2iJ2FVgL67wG03SGnNA=="-->
+    <!--                  crossorigin="anonymous"/>-->
+    <!--        </head>-->
+    <!--        <div style="padding-bottom:30px" t-att-class="widget.cols +' col-4 block'" t-att-data-id="widget.id">-->
+    <!--                <div class="card">-->
+    <!--                    <div class="card-header">-->
+    <!--                        <div class="row">-->
+    <!--                            <div class="col">-->
+    <!--                                    <h3><t t-esc="widget.name"/></h3>-->
+    <!--                            </div>-->
+    <!--                            <div class="col">-->
+    <!--                                <div style="float:right;"><i title="Configuration" class="fa fa-cog block_setting fa-2x"/></div>-->
+    <!--                            </div>-->
+    <!--                        </div>-->
+    <!--                    </div>-->
+    <!--                    <div class="card-body mt-3" id="in_ex_body_hide">-->
+    <!--                        <div class="row">-->
+    <!--                            <div class="col-md-12 chart_canvas">-->
+    <!--                                <div id="chart_canvas">-->
+    <!--                                    <canvas class="chart_graphs" width="300" height="200"> </canvas>-->
+    <!--                                </div>-->
+    <!--                            </div>-->
+    <!--                        </div>-->
+    <!--                    </div>-->
+    <!--                </div>-->
+    <!--            </div>-->
+    <!--        </t>-->
+
+</templates>

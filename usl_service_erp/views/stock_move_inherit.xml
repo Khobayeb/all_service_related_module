@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_stock_move_form_inherit_parts_claim_order" model="ir.ui.view">
+            <field name="name">stock.move.form.inherit.parts.claim.order</field>
+            <field name="model">stock.move</field>
+            <field name="inherit_id" ref="stock.view_stock_move_operations"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='product_uom_qty']" position="after">
+                    <group>
+<!--                        invisible unite price-->
+                        <field name="parts_claim_order_id" invisible="1" />
+                        <field name="unit_price" force_save="1" invisible="1"/>
+                        <field name="last_purchase_price" force_save="1" invisible="1" />
+                        <field name="is_parts_claimed" invisible="1" force_save="1"/>
+                        <field name="is_labour_claimed" invisible="1" force_save="1"/>
+                        <field name="show_receipt_button" invisible="1"/>
+                    </group>
+                </xpath>
+                <xpath expr="//field[@name='move_line_ids']" position="attributes">
+                <attribute name="readonly">state == 'cancel' or (state == 'done' and is_locked) or not product_id or show_receipt_button</attribute>
+            </xpath>
+
+            </field>
+        </record>
+
+          <record id="view_stock_move_form_inherit_advance_requisition" model="ir.ui.view">
+            <field name="name">stock.move.form.inherit.parts.claim.order</field>
+            <field name="model">stock.move</field>
+            <field name="inherit_id" ref="usl_product_delivery.inherit_stock_picking_for_transfer"/>
+            <field name="arch" type="xml">
+                <button name="clear_previous_lot" position="attributes">
+                    <attribute name="invisible">not show_transfer_visibility or show_receipt_button</attribute>
+                </button>
+                <button name="get_lot_serial" position="attributes">
+                    <attribute name="invisible">show_transfer_visibility != True or show_receipt_button</attribute>
+                </button>
+            </field>
+          </record>
+    </data>
+</odoo>

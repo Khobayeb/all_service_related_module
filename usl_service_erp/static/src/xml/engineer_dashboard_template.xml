@@ -1,0 +1,763 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="EngineerDashBoard">
+<!--        <div class="container">-->
+        <!--            <button class="btn btn-primary add_block" data-type="tile" type="button">Add Block-->
+        <!--            </button>-->
+        <!--            <button class="btn btn-primary add_block" data-type="graph" type="button">Add Graph-->
+        <!--            </button>-->
+        <!--            <div class=" o_dynamic_dashboard row">-->
+        <!--            </div>-->
+        <!--            <div style="padding-top: 100px" class="o_dynamic_chart row">-->
+        <!--            </div>-->
+        <!--        </div>-->
+
+        <div id="page-top" class="mr-5 ml-5 mt-3">
+            <div id="wrapper">
+              <div id="content-wrapper" class="d-flex flex-column">
+                <div id="content">
+                  <!-- Container Fluid-->
+                    <div class="container-fluid" id="container-wrapper">
+                         <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                              <h1 class="h3 mb-0 text-gray-800">Dashboard</h1>
+<!--                             <ol class="breadcrumb">-->
+<!--                                    <li class="breadcrumb-item"><a href="./">Home</a></li>-->
+<!--                                 <li class="breadcrumb-item active" aria-current="page"> Dashboard</li>-->
+<!--                               </ol>-->
+                        </div>
+
+                        <div class="row mb-3">
+                      <!-- Earnings (Monthly) Card Example -->
+                            <div class="col-xl-3 col-md-6 mb-4">
+                                <div class="card h-100 shadow card_eng rounded" id="total_not_assigned_link" t-att-data-dept-id="widget.total_not_assigned_so and widget.total_not_assigned_so[0] and widget.total_not_assigned_so[0][6] or ''">
+                                  <div class="card-body">
+                                    <div class="row align-items-center">
+                                      <div class="col mr-2 ml-3">
+                                        <div class="text-xs font-weight-bold mb-1 h4">Not Assigned</div>
+                                          <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                              <t t-if="widget.total_not_assigned_so">
+                                                <t t-esc="widget.total_not_assigned_so[0][0]"/> </t>
+                                                <t t-else="">0</t>
+<!--                                              <t t-esc="widget.total_not_assigned_so[0][0]"/>-->
+                                          </div>
+                                          <div class="mt-2 mb-0 text-muted text-xs">
+<!--                                          <span class="text-success mr-2"><i class="fa fa-arrow-up"/>3.48%</span><span>Since last three month</span>-->
+                                        </div>
+                                      </div>
+                                        <div class="col-auto mr-3">
+                                        <i class="fa fa-calendar text-primary text-big"/>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                            </div>
+                            <!-- Earnings Assigned Card Example -->
+                            <div class="col-xl-3 col-md-6 mb-4">
+                                <div class="card h-100 shadow card_eng rounded" id="total_assigned_so_link" t-att-data-dept-id="widget.total_assigned_so and widget.total_assigned_so[0] and widget.total_assigned_so[0][10] or ''">
+                                      <div class="card-body">
+                                            <div class="row no-gutters align-items-center">
+                                              <div class="col mr-2 ml-3">
+                                                <div class="text-xs font-weight-bold mb-1 h4"> Assigned</div>
+                                                  <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                                      <t t-if="widget.total_assigned_so">
+                                                      <t t-esc="widget.total_assigned_so[0][0]"/> </t>
+                                                      <t t-else="">0</t>
+<!--                                                      <t t-esc="widget.total_assigned_so[0][0]"/>-->
+                                                  </div>
+                                                  <div class="mt-2 mb-0 text-muted text-xs">
+<!--                                                      <span class="text-success mr-2"><i class="fa fa-arrow-up"/>12%</span> <span>Since last years</span>-->
+                                                  </div>
+                                              </div>
+                                                <div class="col-auto mr-3">
+                                                    <i class="fa fa-clipboard text-big text-success"/>
+                                                </div>
+                                            </div>
+                                      </div>
+                                </div>
+                            </div>
+                            <!-- Engineer In Progress Card Example -->
+                            <div class="col-xl-3 col-md-6 mb-4">
+                                <div class="card h-100 card_eng rounded" id="total_in_progress_so_link" t-att-data-dept-id="widget.total_count_in_progress_so and widget.total_count_in_progress_so[0] and widget.total_count_in_progress_so[0][10] or ''">
+                                  <div class="card-body shadow">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2 ml-3">
+                                              <div class="text-xs font-weight-bold mb-1 h4"> In Progress</div>
+                                            <div class="h5 mb-0 mr-3 font-weight-bold text-gray-800">
+                                                <t t-if="widget.total_count_in_progress_so">
+                                                <t t-esc="widget.total_count_in_progress_so[0][0]"/> </t>
+                                                <t t-else="">0</t>
+<!--                                                <t t-esc="widget.total_count_in_progress_so[0][0]"/>-->
+                                            </div>
+                                            <div class="mt-2 mb-0 text-muted text-xs">
+<!--                                                <span class="text-success mr-2"><i class="fa fa-arrow-up"/>20.4%</span>-->
+<!--                                                <span>Since last month</span>-->
+                                              </div>
+                                        </div>
+                                        <div class="col-auto mr-3"> <i class="fa fa-users text-big text-info"/></div>
+                                    </div>
+                                  </div>
+                                </div>
+                            </div>
+                            <!-- Ready for Qc Card Example -->
+                            <div class="col-xl-3 col-md-6 mb-4">
+                                <div class="card h-100 card_eng rounded" id="total_repaired_so_link" t-att-data-dept-id="widget.total_count_repair_so and widget.total_count_repair_so[0] and widget.total_count_repair_so[0][10] or ''">
+                                  <div class="card-body shadow">
+                                    <div class="row no-gutters align-items-center">
+                                          <div class="col mr-2 ml-3">
+                                              <div class="text-xs font-weight-bold h4 mb-1">Repaired</div>
+                                              <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                                  <t t-if="widget.total_count_repair_so">
+                                                      <t t-esc="widget.total_count_repair_so[0][0]"/> </t>
+                                                      <t t-else="">0</t>
+<!--                                                  <t t-esc="widget.total_count_repair_so[0][0]"/>-->
+                                              </div>
+                                              <div class="mt-2 mb-0 text-muted text-xs">
+<!--                                                 <span class="text-danger mr-2"><i class="fa fa-arrow-down"/>1.10%</span>-->
+<!--                                                  <span>Since yesterday</span>-->
+                                              </div>
+                                          </div>
+                                        <div class="col-auto mr-3"><i class="fa fa-comments text-big text-warning"/></div>
+                                    </div>
+                                  </div>
+                                </div>
+                            </div>
+                            <!-- Earnings QA Card Example -->
+                            <div class="col-xl-3 col-md-6 mb-4">
+                                <div class="card h-100 card_eng rounded" id="total_qa_so_link" t-att-data-dept-id="widget.total_count_qa_so and widget.total_count_qa_so[0] and widget.total_count_qa_so[0][10] or ''">
+                                  <div class="card-body shadow">
+                                    <div class="row align-items-center">
+                                      <div class="col mr-2 ml-3">
+                                         <div class="text-xs font-weight-bold h4 mb-1">QA</div>
+                                          <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                               <t t-if="widget.total_count_qa_so">
+                                               <t t-esc="widget.total_count_qa_so[0][0]"/> </t>
+                                               <t t-else="">0</t>
+<!--                                              <t t-esc="widget.total_count_qa_so[0][0]"/>-->
+                                          </div>
+                                          <div class="mt-2 mb-0 text-muted text-xs">
+<!--                                              <span class="text-success mr-2"><i class="fa fa-arrow-up"/>3.48%</span>-->
+<!--                                              <span>Since last month</span>-->
+                                          </div>
+                                      </div>
+                                        <div class="col-auto mr-3"><i class="fa fa-calendar text-big text-primary"/></div>
+                                    </div>
+                                  </div>
+                                </div>
+                            </div>
+                            <!-- Earnings QA-reopen Card Example -->
+                            <div class="col-xl-3 col-md-6 mb-4">
+                               <div class="card h-100 card_eng rounded" id="total_re-qa_so_link" t-att-data-dept-id="widget.total_count_re_qa_so and widget.total_count_re_qa_so[0] and widget.total_count_re_qa_so[0][10] or ''">
+                                    <div class="card-body shadow">
+                                          <div class="row no-gutters align-items-center">
+                                              <div class="col mr-2 ml-3">
+                                                  <div class="text-xs font-weight-bold h4 mb-1">QA Re-open</div>
+                                                  <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                                      <t t-if="widget.total_count_re_qa_so">
+                                                      <t t-esc="widget.total_count_re_qa_so[0][0]"/> </t>
+                                                      <t t-else="">0</t>
+<!--                                                      <t t-esc="widget.total_count_re_qa_so[0][0]"/>-->
+                                                  </div>
+                                                  <div class="mt-2 mb-0 text-muted text-xs">
+<!--                                                      <span class="text-success mr-2"><i class="fa fa-arrow-up"/>12%</span>-->
+<!--                                                      <span>Since last years</span>-->
+                                                  </div>
+                                              </div>
+                                              <div class="col-auto mr-3"><i class="fa fa-shopping-cart text-big text-success"/>
+                                          </div>
+                                    </div>
+                                 </div>
+                               </div>
+                            </div>
+                            <!-- Ready for Delivery Card Example -->
+                            <div class="col-xl-3 col-md-6 mb-4">
+                                <div class="card h-100 card_eng rounded" id="total_re_delivered_so_link" t-att-data-dept-id="widget.total_count_re_delivery_so and widget.total_count_re_delivery_so[0] and widget.total_count_re_delivery_so[0][10] or ''">
+                                  <div class="card-body shadow">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2 ml-3">
+                                          <div class="text-xs font-weight-bold h4 mb-1">Ready For Delivery</div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                                <t t-if="widget.total_count_re_delivery_so">
+                                                      <t t-esc="widget.total_count_re_delivery_so[0][0]"/> </t>
+                                                      <t t-else="">0</t>
+<!--                                                <t t-esc="widget.total_count_re_delivery_so[0][0]"/>-->
+                                            </div>
+                                            <div class="mt-2 mb-0 text-muted text-xs">
+<!--                                             <span class="text-danger mr-2"><i class="fa fa-arrow-down"/>1.10%</span>-->
+<!--                                                <span>Since yesterday</span>-->
+                                          </div>
+                                        </div>
+                                        <div class="col-auto mr-3"><i class="fa fa-truck text-big text-warning"/></div>
+                                    </div>
+                                  </div>
+                                </div>
+                            </div>
+                            <!-- Complete SO Card Example-->
+                            <div class="col-xl-3 col-md-6 mb-4">
+                                <div class="card h-100 card_eng rounded" id="total_completed_so_link" t-att-data-dept-id="widget.total_count_complete_so and widget.total_count_complete_so[0] and widget.total_count_complete_so[0][6] or ''">
+                                   <div class="card-body shadow">
+                                      <div class="row no-gutters align-items-center">
+                                          <div class="col mr-2 ml-3">
+                                              <div class="text-xs font-weight-bold h4 mb-1">Completed SO</div>
+                                              <div class="h5 mb-0 mr-3 font-weight-bold text-gray-800">
+                                                  <t t-if="widget.total_count_complete_so">
+                                                  <t t-esc="widget.total_count_complete_so[0][0]"/> </t>
+                                                  <t t-else="">0</t>
+<!--                                                  <t t-esc="widget.total_count_complete_so[0][0]"/>-->
+                                              </div>
+                                              <div class="mt-2 mb-0 text-muted text-xs">
+<!--                                                  <span class="text-success mr-2"><i class="fa fa-arrow-up"/>20.4%</span>-->
+<!--                                                  <span>Since last month</span>-->
+                                              </div>
+                                          </div>
+                                          <div class="col-auto mr-3"><i class="fa fa-users text-big text-info"/></div>
+                                      </div>
+                                   </div>
+                                </div>
+                            </div>
+                            <!--Row-->
+
+                            <!-- line Chart -->
+                            <div class="col-lg-6">
+                        <div class="card shadow mb-4 card_eng">
+                          <div class="card-header card-header1 py-3 d-flex align-items-center justify-content-between">
+                            <h6 class="m-0 font-weight-bold text-primary">Monthly Complete SO</h6>
+                              <div class="ms-auto d-flex align-items-center">
+                                   <select class="form-select mr-2 border form-control" id="year_selection">
+                                            <option value="0">Select Year</option>
+                                            <option value="2024">2024</option>
+                                            <option value="2025">2025</option>
+                                            <option value="2026">2026</option>
+                                            <option value="2027">2027</option>
+                                            <option value="2028">2028</option>
+                                            <option value="2029">2029</option>
+                                            <option value="2030">2030</option>
+                                            <option value="2031">2031</option>
+                                            <option value="2032">2032</option>
+                                            <option value="2033">2033</option>
+                                            <option value="2034">2034</option>
+                                            <option value="2035">2035</option>
+                                            <option value="2036">2036</option>
+                                            <option value="2037">2037</option>
+                                            <option value="2038">2038</option>
+                                            <option value="2039">2039</option>
+                                            <option value="2040">2040</option>
+                                   </select>
+                                   <select class="form-select border form-control" id="month_selection">
+                                            <option value="0">Select Month</option>
+                                            <option value="1">January</option>
+                                            <option value="2">February</option>
+                                            <option value="3">March</option>
+                                            <option value="4">April</option>
+                                            <option value="5">May</option>
+                                            <option value="6">June</option>
+                                            <option value="7">July</option>
+                                            <option value="8">August</option>
+                                            <option value="9">September</option>
+                                            <option value="10">October</option>
+                                            <option value="11">November</option>
+                                            <option value="12">December</option>
+                                   </select>
+                              </div>
+                          </div>
+                            <div class="card-body">
+                            <div class="chart-bar">
+                              <canvas id="MySpikerChart"/>
+                            </div>
+                                <hr/>
+<!--                                Styling for the bar chart can be found in the <code>/js/demo/chart-bar-demo.js</code>file.-->
+                          </div>
+                        </div>
+                      </div>
+                            <!-- line Chart -->
+                            <div class="col-lg-6">
+                        <div class="card shadow mb-4 card_eng">
+                          <div class="card-header card-header1 py-3 d-flex align-items-center justify-content-between">
+                            <h6 class="m-0 font-weight-bold text-primary">Yearly Complete SO</h6>
+                              <div class="ms-auto d-flex align-items-center">
+                                   <select class="form-select mr-2 border form-control" id="year_selection_yearly">
+                                            <option value="0">Select Year</option>
+                                            <option value="2024">2024</option>
+                                            <option value="2025">2025</option>
+                                            <option value="2026">2026</option>
+                                            <option value="2027">2027</option>
+                                            <option value="2028">2028</option>
+                                            <option value="2029">2029</option>
+                                            <option value="2030">2030</option>
+                                            <option value="2031">2031</option>
+                                            <option value="2032">2032</option>
+                                            <option value="2033">2033</option>
+                                            <option value="2034">2034</option>
+                                            <option value="2035">2035</option>
+                                            <option value="2036">2036</option>
+                                            <option value="2037">2037</option>
+                                            <option value="2038">2038</option>
+                                            <option value="2039">2039</option>
+                                            <option value="2040">2040</option>
+                                   </select>
+<!--                                   <select class="form-select border form-control">-->
+<!--                                            <option value="0">Select Month</option>-->
+<!--                                            <option value="7">January</option>-->
+<!--                                            <option value="30">February</option>-->
+<!--                                            <option value="90">March</option>-->
+<!--                                            <option value="365">April</option>-->
+<!--                                            <option value="365">May</option>-->
+<!--                                            <option value="365">June</option>-->
+<!--                                            <option value="365">July</option>-->
+<!--                                            <option value="365">August</option>-->
+<!--                                            <option value="365">September</option>-->
+<!--                                            <option value="365">October</option>-->
+<!--                                            <option value="365">November</option>-->
+<!--                                            <option value="365">December</option>-->
+<!--                                   </select>-->
+                              </div>
+                          </div>
+                            <div class="card-body">
+                            <div class="chart-bar">
+                              <canvas id="MylineChart1"/>
+                            </div>
+                                <hr/>
+<!--                                Styling for the bar chart can be found in the <code>/js/demo/chart-bar-demo.js</code>file.-->
+                          </div>
+                        </div>
+                      </div>
+                            <!--Row-->
+                            <!-- Bar New -->
+                            <div class="col-lg-6">
+                        <div class="card shadow mb-4 card_eng">
+                          <div class="card-header card-header1 py-3 d-flex align-items-center justify-content-between">
+                            <h6 class="m-0 font-weight-bold text-primary">Line Chart</h6>
+                              <div class="ms-auto d-flex align-items-center">
+                                   <select class="form-select mr-2 border form-control" id="year_tat_selection">
+                                            <option value="0">Select Year</option>
+                                            <option value="2024">2024</option>
+                                            <option value="2025">2025</option>
+                                            <option value="2026">2026</option>
+                                            <option value="2027">2027</option>
+                                            <option value="2028">2028</option>
+                                            <option value="2029">2029</option>
+                                            <option value="2030">2030</option>
+                                            <option value="2031">2031</option>
+                                            <option value="2032">2032</option>
+                                            <option value="2033">2033</option>
+                                            <option value="2034">2034</option>
+                                            <option value="2035">2035</option>
+                                            <option value="2036">2036</option>
+                                            <option value="2037">2037</option>
+                                            <option value="2038">2038</option>
+                                            <option value="2039">2039</option>
+                                            <option value="2040">2040</option>
+                                   </select>
+                                   <select class="form-select border form-control" id="month_tat_selection">
+                                            <option value="0">Select Month</option>
+                                            <option value="1">January</option>
+                                            <option value="2">February</option>
+                                            <option value="3">March</option>
+                                            <option value="4">April</option>
+                                            <option value="5">May</option>
+                                            <option value="6">June</option>
+                                            <option value="7">July</option>
+                                            <option value="8">August</option>
+                                            <option value="9">September</option>
+                                            <option value="10">October</option>
+                                            <option value="11">November</option>
+                                            <option value="12">December</option>
+                                   </select>
+                              </div>
+                          </div>
+                            <div class="card-body">
+                            <div class="chart-bar">
+                              <canvas id="MyTatChart"/>
+                            </div>
+                                <hr/>
+<!--                                Styling for the bar chart can be found in the <code>/js/demo/chart-bar-demo.js</code>file.-->
+                          </div>
+                        </div>
+                      </div>
+                            <div class="col-lg-6">
+                        <div class="card shadow mb-4 card_eng">
+                          <div class="card-header card-header1 py-3 d-flex align-items-center justify-content-between">
+                            <h6 class="m-0 font-weight-bold text-primary">Assigned VS Completed SO</h6>
+                              <div class="ms-auto d-flex align-items-center">
+                                   <select class="form-select mr-2 border form-control" id="year_assign_vs_complete_selection">
+                                            <option value="0">Select Year</option>
+                                            <option value="2024">2024</option>
+                                            <option value="2025">2025</option>
+                                            <option value="2026">2026</option>
+                                            <option value="2027">2027</option>
+                                            <option value="2028">2028</option>
+                                            <option value="2029">2029</option>
+                                            <option value="2030">2030</option>
+                                            <option value="2031">2031</option>
+                                            <option value="2032">2032</option>
+                                            <option value="2033">2033</option>
+                                            <option value="2034">2034</option>
+                                            <option value="2035">2035</option>
+                                            <option value="2036">2036</option>
+                                            <option value="2037">2037</option>
+                                            <option value="2038">2038</option>
+                                            <option value="2039">2039</option>
+                                            <option value="2040">2040</option>
+                                   </select>
+                                   <select class="form-select border form-control" id="month_assign_vs_complete_selection">
+                                             <option value="0">Select Month</option>
+                                            <option value="1">January</option>
+                                            <option value="2">February</option>
+                                            <option value="3">March</option>
+                                            <option value="4">April</option>
+                                            <option value="5">May</option>
+                                            <option value="6">June</option>
+                                            <option value="7">July</option>
+                                            <option value="8">August</option>
+                                            <option value="9">September</option>
+                                            <option value="10">October</option>
+                                            <option value="11">November</option>
+                                            <option value="12">December</option>
+                                   </select>
+                              </div>
+                          </div>
+                            <div class="card-body">
+                            <div class="chart-bar">
+                              <canvas id="myBarChart"/>
+                            </div>
+<!--                                <hr/>Styling for the bar chart can be found in the <code>/js/demo/chart-bar-demo.js</code>file.-->
+                          </div>
+                        </div>
+                      </div>
+                            <!--Row-->
+
+                            <!-- Add New -->
+                            <!-- Bar Chart -->
+<!--                            <div class="col-sm-4">-->
+<!--                        <div class="card shadow mb-4 card_eng">-->
+<!--                          <div class="card-header card-header1 py-3 d-flex align-items-center justify-content-between">-->
+<!--                            <h6 class="m-0 font-weight-bold text-primary">Bar Chart</h6>-->
+<!--                              <div class="ms-auto d-flex align-items-center">-->
+<!--                                   <select class="form-select mr-2 border">-->
+<!--                                            <option value="0">Select Year</option>-->
+<!--                                            <option value="7">2024</option>-->
+<!--                                            <option value="30">2025</option>-->
+<!--                                            <option value="90">2026</option>-->
+<!--                                            <option value="365">2027</option>-->
+<!--                                   </select>-->
+<!--                                   <select class="form-select border">-->
+<!--                                            <option value="0">Select Month</option>-->
+<!--                                            <option value="7">January</option>-->
+<!--                                            <option value="30">February</option>-->
+<!--                                            <option value="90">March</option>-->
+<!--                                            <option value="365">April</option>-->
+<!--                                            <option value="365">May</option>-->
+<!--                                            <option value="365">June</option>-->
+<!--                                            <option value="365">July</option>-->
+<!--                                            <option value="365">August</option>-->
+<!--                                            <option value="365">September</option>-->
+<!--                                            <option value="365">October</option>-->
+<!--                                            <option value="365">November</option>-->
+<!--                                            <option value="365">December</option>-->
+<!--                                   </select>-->
+<!--                              </div>-->
+<!--                          </div>-->
+<!--                            <div class="card-body">-->
+<!--                            <div class="chart-bar">-->
+<!--                              <canvas id="MylineChart3"/>-->
+<!--                            </div>-->
+<!--                                <hr/>-->
+<!--                                Styling for the bar chart can be found in the <code>/js/demo/chart-bar-demo.js</code>file.-->
+<!--                          </div>-->
+<!--                        </div>-->
+<!--                      </div>-->
+<!--                            &lt;!&ndash; Bar Chart &ndash;&gt;-->
+<!--                            <div class="col-sm-4">-->
+<!--                        <div class="card shadow mb-4 card_eng">-->
+<!--                          <div class="card-header card-header1 py-3 d-flex align-items-center justify-content-between">-->
+<!--                            <h6 class="m-0 font-weight-bold text-primary">Bar Chart</h6>-->
+<!--                              <div class="ms-auto d-flex align-items-center">-->
+<!--                                  <select class="form-select mr-2 border">-->
+<!--                                            <option value="0">Select Year</option>-->
+<!--                                            <option value="7">2024</option>-->
+<!--                                            <option value="30">2025</option>-->
+<!--                                            <option value="90">2026</option>-->
+<!--                                            <option value="365">2027</option>-->
+<!--                                   </select>-->
+<!--                                   <select class="form-select border">-->
+<!--                                            <option value="0">Select Month</option>-->
+<!--                                            <option value="7">January</option>-->
+<!--                                            <option value="30">February</option>-->
+<!--                                            <option value="90">March</option>-->
+<!--                                            <option value="365">April</option>-->
+<!--                                            <option value="365">May</option>-->
+<!--                                            <option value="365">June</option>-->
+<!--                                            <option value="365">July</option>-->
+<!--                                            <option value="365">August</option>-->
+<!--                                            <option value="365">September</option>-->
+<!--                                            <option value="365">October</option>-->
+<!--                                            <option value="365">November</option>-->
+<!--                                            <option value="365">December</option>-->
+<!--                                   </select>-->
+<!--                              </div>-->
+<!--                          </div>-->
+<!--                            <div class="card-body">-->
+<!--                            <div class="chart-bar">-->
+<!--                              <canvas id="MylineChart4"></canvas>-->
+<!--                            </div>-->
+<!--                                <hr/>-->
+<!--                                Styling for the bar chart can be found in the <code>/js/demo/chart-bar-demo.js</code>file.-->
+<!--                          </div>-->
+<!--                        </div>-->
+<!--                      </div>-->
+
+                            <!-- Row -->
+                            <!-- DataTable with Hover -->
+                            <div class="col-lg-12">
+                        <div class="card mb-4 card_eng">
+                          <div class="card-header card-header1 py-3 d-flex flex-row align-items-center justify-content-between">
+                            <h6 class="m-0 font-weight-bold text-primary">Engineer Enlisted SO</h6>
+                          </div>
+                            <div class="table-responsive p-3">
+                            <table class="table align-items-center table-flush table-hover" id="dataTableHover">
+                              <thead class="thead-light">
+                                <tr>
+                                    <th>Order No</th>
+                                    <th>Order Date</th>
+                                    <th>Origin Branch</th>
+                                    <th>Present Branch</th>
+                                    <th>IMEI/Serial No</th>
+                                    <th>Repair Status</th>
+                                    <th>Customer</th>
+                                    <th>Department</th>
+                                    <th>Possible Delivery Date</th>
+                                </tr>
+                              </thead>
+                                <tbody>
+                                <tr t-foreach="widget.total_allocated_so" t-as="val">
+                                    <td id="total_engineer_enlisted_so_link" t-att-data-dept-id="val[16]"><t t-esc="val[0]"/></td>
+                                    <td id="total_engineer_enlisted_so_link" t-att-data-dept-id="val[16]"><t t-esc="val[1]"/></td>
+                                    <td id="total_engineer_enlisted_so_link" t-att-data-dept-id="val[16]"><t t-esc="val[2]"/></td>
+                                    <td id="total_engineer_enlisted_so_link" t-att-data-dept-id="val[16]"><t t-esc="val[3]"/></td>
+                                    <td id="total_engineer_enlisted_so_link" t-att-data-dept-id="val[16]"><t t-esc="val[4]"/></td>
+                                    <td id="total_engineer_enlisted_so_link" t-att-data-dept-id="val[16]"><t t-esc="val[5]"/></td>
+                                    <td id="total_engineer_enlisted_so_link" t-att-data-dept-id="val[16]"><t t-esc="val[6]"/></td>
+                                    <td id="total_engineer_enlisted_so_link" t-att-data-dept-id="val[16]"><t t-esc="val[7]"/></td>
+                                    <td id="total_engineer_enlisted_so_link" t-att-data-dept-id="val[16]"><t t-esc="val[8]"/></td>
+                                </tr>
+<!--                                <tr>-->
+<!--                                    <td>SO249300001</td>-->
+<!--                                    <td>09/03/2024 17:31:50</td>-->
+<!--                                    <td>Corporate Head Office</td>-->
+<!--                                    <td>Corporate Head Office</td>-->
+<!--                                    <td>IMEI00001</td>-->
+<!--                                    <td>Initial</td>-->
+<!--                                    <td>1000FiX Services Ltd</td>-->
+<!--                                    <td>[HOU] HP</td>-->
+<!--                                    <td>09/05/2024</td>-->
+<!--                                </tr>-->
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                      </div>
+
+                            <!-- Invoice Example -->
+<!--                            <div class="col-lg-12 mb-4">-->
+<!--                        <div class="card card_eng">-->
+<!--                          <div-->
+<!--                                  class="card-header card-header1 py-3 d-flex flex-row align-items-center justify-content-between"-->
+<!--                          >-->
+<!--                            <h6 class="m-0 font-weight-bold text-primary">Invoice</h6>-->
+<!--                              <a class="m-0 float-right btn btn-danger btn-sm" href="#"-->
+<!--                              >View More <i class="fas fa-chevron-right"></i-->
+<!--                              ></a>-->
+<!--                          </div>-->
+<!--                            <div class="table-responsive">-->
+<!--                            <table class="table align-items-center table-flush">-->
+<!--                              <thead class="thead-light">-->
+<!--                                <tr>-->
+<!--                                  <th>Order ID</th>-->
+<!--                                    <th>Customer</th>-->
+<!--                                    <th>Item</th>-->
+<!--                                    <th>Status</th>-->
+<!--                                    <th>Action</th>-->
+<!--                                </tr>-->
+<!--                              </thead>-->
+<!--                                <tbody>-->
+<!--                                <tr>-->
+<!--                                  <td><a href="#">RA0449</a></td>-->
+<!--                                    <td>Udin Wayang</td>-->
+<!--                                    <td>Nasi Padang</td>-->
+<!--                                    <td>-->
+<!--                                    <span class="badge badge-success">Delivered</span>-->
+<!--                                  </td>-->
+<!--                                    <td>-->
+<!--                                    <a href="#" class="btn btn-sm btn-primary"-->
+<!--                                    >Detail</a-->
+<!--                                    >-->
+<!--                                  </td>-->
+<!--                                </tr>-->
+<!--                                    <tr>-->
+<!--                                  <td><a href="#">RA5324</a></td>-->
+<!--                                        <td>Jaenab Bajigur</td>-->
+<!--                                        <td>Gundam 90' Edition</td>-->
+<!--                                        <td>-->
+<!--                                    <span class="badge badge-warning">Shipping</span>-->
+<!--                                  </td>-->
+<!--                                        <td>-->
+<!--                                    <a href="#" class="btn btn-sm btn-primary"-->
+<!--                                    >Detail</a-->
+<!--                                    >-->
+<!--                                  </td>-->
+<!--                                </tr>-->
+<!--                                    <tr>-->
+<!--                                  <td><a href="#">RA8568</a></td>-->
+<!--                                        <td>Rivat Mahesa</td>-->
+<!--                                        <td>Oblong T-Shirt</td>-->
+<!--                                        <td>-->
+<!--                                    <span class="badge badge-danger">Pending</span>-->
+<!--                                  </td>-->
+<!--                                        <td>-->
+<!--                                    <a href="#" class="btn btn-sm btn-primary"-->
+<!--                                    >Detail</a-->
+<!--                                    >-->
+<!--                                  </td>-->
+<!--                                </tr>-->
+<!--                                    <tr>-->
+<!--                                  <td><a href="#">RA1453</a></td>-->
+<!--                                        <td>Indri Junanda</td>-->
+<!--                                        <td>Hat Rounded</td>-->
+<!--                                        <td>-->
+<!--                                    <span class="badge badge-info">Processing</span>-->
+<!--                                  </td>-->
+<!--                                        <td>-->
+<!--                                    <a href="#" class="btn btn-sm btn-primary"-->
+<!--                                    >Detail</a-->
+<!--                                    >-->
+<!--                                  </td>-->
+<!--                                </tr>-->
+<!--                                    <tr>-->
+<!--                                  <td><a href="#">RA1998</a></td>-->
+<!--                                        <td>Udin Cilok</td>-->
+<!--                                        <td>Baby Powder</td>-->
+<!--                                        <td>-->
+<!--                                    <span class="badge badge-success">Delivered</span>-->
+<!--                                  </td>-->
+<!--                                        <td>-->
+<!--                                    <a href="#" class="btn btn-sm btn-primary"-->
+<!--                                    >Detail</a-->
+<!--                                    >-->
+<!--                                  </td>-->
+<!--                                </tr>-->
+<!--                              </tbody>-->
+<!--                            </table>-->
+<!--                          </div>-->
+<!--                            <div class="card-footer"></div>-->
+<!--                        </div>-->
+<!--                      </div>-->
+                            <!-- Message From Customer-->
+                    </div>
+                        <!--Row-->
+
+                        <!-- Modal Logout-->
+                        <div
+                                class="modal fade"
+                                id="logoutModal"
+                                tabindex="-1"
+                                role="dialog"
+                                aria-labelledby="exampleModalLabelLogout"
+                                aria-hidden="true"
+                        >
+                      <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                          <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalLabelLogout">
+                              Ohh No!
+                            </h5>
+                              <button
+                                      type="button"
+                                      class="close"
+                                      data-dismiss="modal"
+                                      aria-label="Close"
+                              >
+                              <span aria-hidden="true">times;</span>
+                            </button>
+                          </div>
+                            <div class="modal-body">
+                            <p>Are you sure you want to logout?</p>
+                          </div>
+                            <div class="modal-footer">
+                            <button
+                                    type="button"
+                                    class="btn btn-outline-primary"
+                                    data-dismiss="modal"
+                            >
+                              Cancel
+                            </button>
+                                <a href="login.html" class="btn btn-primary">Logout</a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                    <!---Container Fluid-->
+                </div>
+              </div>
+            </div>
+
+            <!-- Scroll to top -->
+            <a class="scroll-to-top rounded" href="#page-top"><i class="fa fa-angle-up"/></a>
+
+  </div>
+    </t>
+    <!--    <t t-name="DynamicDashboardTile">-->
+    <!--        <div class="col-sm-12 col-md-12 col-lg-3 tile block"  t-att-data-id="widget.id">-->
+    <!--            <div t-att-style="widget.color+widget.text_color"-->
+    <!--                 class="tile-container  d-flex justify-content-around align-items-center  position-relative w-100 h-auto my-3">-->
+    <!--                <a t-att-style="widget.text_color"-->
+    <!--                   class="block_setting position-absolute tile-container__setting-icon"><i-->
+    <!--                        class="fa fa-cog"></i></a>-->
+    <!--                <div t-att-style="widget.icon_color"-->
+    <!--                     class="tile-container__icon-container bg-white  d-flex justify-content-center align-items-center">-->
+    <!--                    <i t-att-class="widget.icon"></i>-->
+    <!--                </div>-->
+    <!--                <div class="tile-container__status-container">-->
+    <!--                    <h2 class="status-container__title"><t t-esc="widget.name"/></h2>-->
+    <!--                    <div class="status-container__figures d-flex flex-wrap align-items-baseline">-->
+    <!--                        <h3 class="mb-0 mb-md-1 mb-lg-0 mr-1"><t t-esc="widget.value"/></h3>-->
+    <!--                    </div>-->
+    <!--                </div>-->
+    <!--            </div>-->
+    <!--        </div>-->
+    <!--    </t>-->
+    <!--    <t t-name="DynamicDashboardChart">-->
+    <!--        <head>-->
+    <!--            <meta charset="UTF-8"/>-->
+    <!--            <meta http-equiv="X-UA-Compatible" content="IE=edge"/>-->
+    <!--            <meta name="viewport" content="width=device-width, initial-scale=1.0"/>-->
+    <!--            <title>Dashboard</title>-->
+    <!--            <link rel="stylesheet"-->
+    <!--                  href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/css/bootstrap.min.css"-->
+    <!--                  integrity="sha512-P5MgMn1jBN01asBgU0z60Qk4QxiXo86+wlFahKrsQf37c9cro517WzVSPPV1tDKzhku2iJ2FVgL67wG03SGnNA=="-->
+    <!--                  crossorigin="anonymous"/>-->
+    <!--        </head>-->
+    <!--        <div style="padding-bottom:30px" t-att-class="widget.cols +' col-4 block'" t-att-data-id="widget.id">-->
+    <!--                <div class="card">-->
+    <!--                    <div class="card-header">-->
+    <!--                        <div class="row">-->
+    <!--                            <div class="col">-->
+    <!--                                    <h3><t t-esc="widget.name"/></h3>-->
+    <!--                            </div>-->
+    <!--                            <div class="col">-->
+    <!--                                <div style="float:right;"><i title="Configuration" class="fa fa-cog block_setting fa-2x"/></div>-->
+    <!--                            </div>-->
+    <!--                        </div>-->
+    <!--                    </div>-->
+    <!--                    <div class="card-body mt-3" id="in_ex_body_hide">-->
+    <!--                        <div class="row">-->
+    <!--                            <div class="col-md-12 chart_canvas">-->
+    <!--                                <div id="chart_canvas">-->
+    <!--                                    <canvas class="chart_graphs" width="300" height="200"> </canvas>-->
+    <!--                                </div>-->
+    <!--                            </div>-->
+    <!--                        </div>-->
+    <!--                    </div>-->
+    <!--                </div>-->
+    <!--            </div>-->
+    <!--        </t>-->
+</templates>

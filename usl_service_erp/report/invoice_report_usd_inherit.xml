@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<!-- Inherit the base invoice report to inject USD columns and totals -->
+	<template id="report_invoice_document_usd_inherit" inherit_id="account.report_invoice_document">
+		<!-- Header: add Unit Price (USD) after Unit Price -->
+		<xpath expr="//th[@name='th_priceunit']" position="after">
+    <t t-if="o.today_usd_rate">
+        <th class="text-right" name="th_priceunit_usd">
+            <span>Unit Price (USD)</span>
+        </th>
+    </t>
+</xpath>
+<!--		<xpath expr="//th[@name='th_priceunit']" position="after">-->
+<!--			<th class="text-right" name="th_priceunit_usd">-->
+<!--				<span>Unit Price (USD)</span>-->
+<!--			</th>-->
+<!--		</xpath>-->
+
+		<!-- Header: add Amount (USD) after Amount/Subtotal -->
+		<xpath expr="//th[@name='th_subtotal']" position="after">
+    <t t-if="o.today_usd_rate">
+        <th class="text-right" name="th_amount_usd">
+            <span>Amount (USD)</span>
+        </th>
+    </t>
+</xpath>
+
+<!--		<xpath expr="//th[@name='th_subtotal']" position="after">-->
+<!--			<th class="text-right" name="th_amount_usd">-->
+<!--				<span>Amount (USD)</span>-->
+<!--			</th>-->
+<!--		</xpath>-->
+
+		<!-- BODY: Unit Price (USD) -->
+<xpath expr="//span[@t-field='line.price_unit']/.." position="after">
+    <t t-if="o.today_usd_rate">
+        <td class="text-right" name="td_priceunit_usd">
+            <span t-esc="(line.price_unit or 0.0) / (o.today_usd_rate or 1.0)"
+                  t-options="{'widget': 'float', 'precision': 2}"/>
+        </td>
+    </t>
+</xpath>
+
+<!-- BODY: Amount (USD) -->
+<xpath expr="//span[@t-field='line.price_subtotal']/.." position="after">
+    <t t-if="o.today_usd_rate">
+        <td class="text-right" name="td_amount_usd">
+            <span t-esc="(line.price_subtotal or 0.0) / (o.today_usd_rate or 1.0)"
+                  t-options="{'widget': 'float', 'precision': 2}"/>
+        </td>
+    </t>
+</xpath>
+
+<!--		<xpath expr="//span[@t-field='line.price_unit']/.." position="after">-->
+<!--			<td class="text-right" name="td_priceunit_usd">-->
+<!--				<t t-if="o.today_usd_rate">-->
+<!--					<span t-esc="(line.price_unit or 0.0) / (o.today_usd_rate or 1.0)" t-options="{'widget': 'float', 'precision': 2}"/>-->
+<!--				</t>-->
+<!--				<t t-else="">-->
+<!--					<span>-</span>-->
+<!--				</t>-->
+<!--			</td>-->
+<!--		</xpath>-->
+
+<!--		&lt;!&ndash; Body: add Amount (USD) cell after Subtotal/Amount cell &ndash;&gt;-->
+<!--		<xpath expr="//span[@t-field='line.price_subtotal']/.." position="after">-->
+<!--			<td class="text-right" name="td_amount_usd">-->
+<!--				<t t-if="o.today_usd_rate">-->
+<!--					<span t-esc="(line.price_subtotal or 0.0) / (o.today_usd_rate or 1.0)" t-options="{'widget': 'float', 'precision': 2}"/>-->
+<!--				</t>-->
+<!--				<t t-else="">-->
+<!--					<span>-</span>-->
+<!--				</t>-->
+<!--			</td>-->
+<!--		</xpath>-->
+
+		<!-- Totals: put USD rows inside the existing totals table (append as a new tbody) -->
+		<xpath expr="//table[contains(@class,'o_total_table')]" position="inside">
+    <tbody>
+        <t t-if="o.today_usd_rate">
+
+            <!-- Row with underline (middle line) -->
+            <tr style="border-bottom: 1px solid #000;">
+                <td class="text-right">
+                    <strong>Untaxed Amount (USD):</strong>
+                </td>
+                <td class="text-right">
+                    <span t-esc="(o.amount_untaxed or 0.0) / (o.today_usd_rate or 1.0)"
+                          t-options="{'widget': 'float', 'precision': 2}"/>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="text-right"><strong>Total (USD):</strong></td>
+                <td class="text-right">
+                    <span t-esc="(o.amount_total or 0.0) / (o.today_usd_rate or 1.0)"
+                          t-options="{'widget': 'float', 'precision': 2}"/>
+                </td>
+            </tr>
+
+        </t>
+    </tbody>
+</xpath>
+
+
+<!--		<xpath expr="//table[contains(@class,'o_total_table')]" position="inside">-->
+<!--			<tbody>-->
+<!--				<t t-if="o.today_usd_rate">-->
+<!--					<tr>-->
+<!--						<td class="text-right"><strong>Untaxed Amount (USD):</strong></td>-->
+<!--						<td class="text-right">-->
+<!--							<span t-esc="(o.amount_untaxed or 0.0) / (o.today_usd_rate or 1.0)" t-options="{'widget': 'float', 'precision': 2}"/>-->
+<!--						</td>-->
+<!--					</tr>-->
+<!--					<tr>-->
+<!--						<td class="text-right"><strong>Total (USD):</strong></td>-->
+<!--						<td class="text-right">-->
+<!--							<span t-esc="(o.amount_total or 0.0) / (o.today_usd_rate or 1.0)" t-options="{'widget': 'float', 'precision': 2}"/>-->
+<!--						</td>-->
+<!--					</tr>-->
+<!--				</t>-->
+<!--			</tbody>-->
+<!--		</xpath>-->
+
+		<!-- Header: Show USD Rate after Due/Delivery Date -->
+<!--		<xpath expr="//span[@t-field='o.invoice_date_due']/.." position="after">-->
+<!--			<p>-->
+<!--				<strong>USD Rate:</strong>-->
+<!--				<span t-esc="o.today_usd_rate" t-options="{'widget': 'float', 'precision': 2}"/>-->
+<!--			</p>-->
+<!--		</xpath>-->
+	</template>
+</odoo>
+
+

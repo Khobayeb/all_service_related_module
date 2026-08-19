@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="multi_QA_engineer_assign_form" model="ir.ui.view">
+        <field name="name">multi.qa.assign.engineer.form</field>
+        <field name="model">multi.qa.assign.engineer</field>
+        <field name="arch" type="xml">
+            <form delete="0">
+<!--                <header>-->
+<!--                    <button name="action_assign_engineers"-->
+<!--                            type="object"-->
+<!--                            string="Assign Engineers"-->
+<!--                            class="btn-primary"-->
+<!--                            invisible=" show_assign_button == False"/>-->
+<!--                </header>-->
+<!--                <h1 style="text-align: center">Assign QA Engineer</h1>-->
+                <header style="position:relative; min-height:40px; display:flex; align-items:center;">
+                    <field name="show_assign_button" invisible="1"/>
+                    <button name="action_assign_engineers"
+                            type="object"
+                            string="Assign Engineers"
+                            class="btn-primary"
+                            invisible="show_assign_button == False"
+                            style="z-index:10;"
+                            />
+
+                    <h1 style="position:absolute; left:0; right:0; text-align:center; margin:0; pointer-events:none;">
+                        Assign QA Engineer
+                    </h1>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="allowed_users" widget="many2many_tags" invisible="1"/>
+                            <field name="branch_id" string="CSC" options="{'no_open':True, 'no_create':True}"/>
+                            <field name="operating_unit_id" readonly="branch_id == False"
+                                   options="{'no_open':True, 'no_create':True}"/>
+                            <field name="user_id"  invisible="show_bulk_assign != True"
+                                   domain="[('id', 'in', allowed_users)]" options="{'no_open':True, 'no_create':True}"/>
+                            <field name="show_bulk_assign" invisible="1"/>
+
+                        </group>
+                        <group>
+                            <field name="company_id" readonly="1" required="1"
+                                   options='{"no_open": True, "no_create_edit": True, "no_create": True}'/>
+                            <field name="button_assign_trigger" style="display:none;" nolabel="1"/>
+                        </group>
+                        <div class="oe_left">
+                            <button name="action_assign_to_lines" type="object" string="Add Selected"
+                                    class="btn-primary" invisible="show_bulk_assign != True"
+                                    style="margin:-15px 0px; padding: 5px 9px; font-size: 13.5px;"/>
+                        </div>
+                    </group>
+                    <notebook>
+                        <page string="Engineer Assignment">
+                            <button name="action_select_all" type="object" string=" Select All" icon="fa-check"
+                                    class="btn btn-outline-primary mb-2"/>
+                            <field name="assign_line_ids">
+                                <list editable="bottom" create="0" delete="0">
+                                    <field name="selected"/>
+                                    <field name="so_id" readonly="1" force_save="1"/>
+                                    <field name="product_id" readonly="1" force_save="1"/>
+                                    <field name="customer_id" readonly="1" force_save="1"/>
+                                    <field name="order_time" readonly="1" force_save="1"/>
+                                    <field name="appx_delivery_date" readonly="1" force_save="1"/>
+                                    <field name="repair_status_id" readonly="1" force_save="1"/>
+                                    <field name="remarks"/>
+                                    <field name="engineer_ids" widget="many2many_tags"
+                                           domain="[('id', 'in', allowed_users)]" required="1"
+                                           options='{"no_create_edit": True, "no_create": True}'/>
+                                    <field name="allowed_users" invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                    
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_multi_QA_engineer_assign" model="ir.actions.act_window">
+        <field name="name">Multi QA Engineer Assign</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">multi.qa.assign.engineer</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Assign QA Engineers!
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+            id="multi_qa_engineer_assign_menu"
+            name="Assign QA Engineer"
+            parent="menu_qa_root"
+            action="action_multi_QA_engineer_assign"
+            groups="usl_service_erp.group_QA_manager"
+            sequence="5"/>
+</odoo>

@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Tree View -->
+    <record id="view_change_field_value_tree" model="ir.ui.view">
+        <field name="name">change.field.list</field>
+        <field name="model">change.field</field>
+        <field name="arch" type="xml">
+            <list string="Change Field List" decoration-info="action_target=='so'"
+                  decoration-warning="action_target=='nspr'" delete="false">
+                <field name="action_target"/>
+                <field name="product_id"/>
+                <field name="customer_id"/>
+            </list>
+        </field>
+    </record>
+
+
+    <record id="view_change_field_search" model="ir.ui.view">
+    <field name="name">change.field.search</field>
+    <field name="model">change.field</field>
+    <field name="arch" type="xml">
+        <search string="Search Change Field">
+
+            <!-- Quick Search -->
+            <field name="so"/>
+            <field name="customer_id"/>
+            <field name="dealer_id"/>
+            <field name="action_target"/>
+
+            <!-- Filters -->
+            <filter name="filter_so"
+                    string="Service Order"
+                    domain="[('action_target','=','so')]"/>
+
+            <filter name="filter_nspr"
+                    string="NSPR"
+                    domain="[('action_target','=','nspr')]"/>
+
+            <filter name="filter_locked"
+                    string="Locked"
+                    domain="[('is_so_lock','=',True)]"/>
+
+            <filter name="filter_unlocked"
+                    string="Unlocked"
+                    domain="[('is_so_lock','=',False)]"/>
+
+            <!-- Group By -->
+            <group expand="0" string="Group By">
+
+                <filter name="group_by_customer"
+                        string="Customer"
+                        context="{'group_by':'customer_id'}"/>
+
+                <filter name="group_by_dealer"
+                        string="Dealer"
+                        context="{'group_by':'dealer_id'}"/>
+
+                <filter name="group_by_target"
+                        string="Action Target"
+                        context="{'group_by':'action_target'}"/>
+
+            </group>
+
+        </search>
+    </field>
+</record>
+
+
+    <!-- Form View -->
+    <record id="view_view_change_field_value_form" model="ir.ui.view">
+        <field name="name">change.field.form</field>
+        <field name="model">change.field</field>
+        <field name="arch" type="xml">
+            <form string="Change Support" delete="false">
+
+                <sheet>
+                    <!-- Target Selection -->
+                    <group>
+                        <group>
+                            <field name="action_target" widget="radio"/>
+                            <field name="create_date"/>
+                        </group>
+                        <group>
+                            <field name="so"
+                                   invisible="action_target == 'nspr'"
+                                   required="action_target == 'so'"
+                                   readonly="is_so_lock == True"
+                                   options='{"no_open": True, "no_create": True}'
+                            />
+                            <field name="nspr"
+                                   invisible="action_target == 'so'"
+                                   required="action_target == 'nspr'"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+
+                    <!-- Current Values -->
+                    <group col="2">
+
+                        <group string="Current Information">
+                            <field name="serial_no" readonly="1" invisible="action_target == 'nspr'"
+                                   options='{"no_open": True, "no_create": True}'/>
+                            <field name="dealer_id" options='{"no_open": True, "no_create": True}' readonly="1"/>
+                            <field name="customer_type" options='{"no_open": True, "no_create": True}' readonly="1"/>
+                            <field name="mobile" readonly="1" invisible="action_target == 'nspr'"/>
+
+                            <field name="customer_id" options='{"no_open": True, "no_create": True}' readonly="1"/>
+
+                            <field name="department_id" readonly="1" invisible="action_target == 'nspr'"
+                                   options='{"no_open": True, "no_create": True}'/>
+                            <field name="warranty_id" readonly="1" invisible="action_target == 'nspr'"
+                                   options='{"no_open": True, "no_create": True}'/>
+                            <field name="old_pop_date" invisible="action_target == 'nspr'"/>
+
+                            <field name="product_id" readonly="1" options='{"no_open": True, "no_create": True}'/>
+                            <field name="origin_department_id" readonly="1" invisible="action_target == 'nspr'"
+                                   options='{"no_open": True, "no_create": True}'/>
+                            <field name="current_department_id" readonly="1" invisible="action_target == 'nspr'"
+                                   options='{"no_open": True, "no_create": True}'/>
+                            <field name="remark" readonly="1" invisible="action_target == 'nspr'"/>
+                        </group>
+
+                        <group string="Change Value">
+                            <field name="new_serial" invisible="action_target == 'nspr'"/>
+                            <field name="new_dealer_id" options='{"no_open": True, "no_create": True}'/>
+                            <field name="new_customer_type" options='{"no_open": True, "no_create": True}'/>
+                            <field name="new_mobile" invisible="action_target == 'nspr'"/>
+                            <field name="customer" options='{"no_create": True}'/>
+
+                            <field name="department" invisible="action_target == 'nspr'" options='{"no_create": True}'/>
+                            <field name="warranty_status" invisible="action_target == 'nspr'" options='{"no_create": True}'/>
+                            <field name="new_pop_date"  invisible="action_target == 'nspr'"  required="new_pop_date_required"/>
+
+                            <!--                            <field name="product" options='{"no_create": True}'/>-->
+
+                            <field name="new_origin_department_id" invisible="action_target == 'nspr'"
+                                   options='{"no_open": True, "no_create": True}'/>
+                            <field name="new_current_department_id" invisible="action_target == 'nspr'"
+                                   options='{"no_open": True, "no_create": True}'/>
+                            <field name="new_remark" invisible="action_target == 'nspr'"/>
+
+                        </group>
+
+                        <group>
+                        </group>
+                        <group>
+                                                    <field name="reason" placeholder="Enter reason for this change..." required="1"/>
+
+                            <button name="action_change_so" type="object" string="Submit SO Changes"
+                                    invisible="action_target == 'nspr'" class="btn btn-primary"/>
+                            <button name="action_change_nspr" type="object" string="Submit NSPR Changes"
+                                    invisible="action_target == 'so'" class="btn btn-primary"/>
+
+                            <br/>
+
+                        </group>
+                    </group>
+
+                     <notebook>
+            <page string="Change History" name="change_history">
+                <field name="change_line_ids" readonly="1">
+                    <list>
+                        <field name="changed_date"/>
+                        <field name="field_label"/>
+                        <field name="old_value"/>
+                        <field name="new_value"/>
+                        <field name="changed_by"/>
+                        <field name="reason"/>
+                    </list>
+                </field>
+            </page>
+        </notebook>
+
+
+
+                </sheet>
+                <chatter/>
+
+
+            </form>
+        </field>
+    </record>
+
+
+    <!-- Action -->
+    <record id="action_view_change_field_value" model="ir.actions.act_window">
+        <field name="name">Service Order Modification</field>
+        <field name="res_model">change.field</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+    <!-- Menu -->
+    <menuitem
+            id="change_product_menu"
+            name="Service Order Modification"
+            parent="configuration_main_menu"
+            action="action_view_change_field_value"
+            groups="group_service_order_modification"
+            sequence="100"/>
+
+</odoo>

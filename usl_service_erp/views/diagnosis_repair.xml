@@ -1,0 +1,905 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_diagnosis_repair_tree" model="ir.ui.view">
+        <field name="name">diagnosis.repair.list</field>
+        <field name="model">diagnosis.repair</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0">
+                <field name="order_id"/>
+                <field name="contact"/>
+                <field name="engineer"/>
+                <field name="customer"/>
+                <field name="item"/>
+                <field name="repair_status_id" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+
+    <record id="view_diagnosis_repair_form" model="ir.ui.view">
+        <field name="name">diagnosis.repair.form</field>
+        <field name="model">diagnosis.repair</field>
+        <field name="arch" type="xml">
+            <!--            <form class="oe_form_sheet_width_wider">-->
+            <form delete="false" duplicate="0" create="0">
+                <header>
+                    <button name="qa_transfer" string="Transfer To QA" type="object" class="btn-primary"
+                            invisible="is_onsite_service == True or is_diagnosis_complete == False"/>
+                    <button name="pickup_request" string="Pickup Request" type="object" class="btn-primary" invisible="hide_pickup_button == False or hide_forward_button == True"/>
+                    <button name="forward_request" string="Forward" type="object" class="btn-primary" invisible="hide_pickup_button == False or hide_forward_button == True"/>
+                    <button name="action_complete_onsite" string="Mark As Complete" type="object" class="oe_highlight"
+                            invisible="show_onsite_complete_button == False"/>
+                    <button name="action_delete" string="Delete" type="object" invisible="1"/>
+                    <button name="customer_consent" type="object" string="Customer Consent"
+                                            class="btn btn-primary"
+                                            invisible="not is_customer_consent"/>
+                    <button name="resolve_location" type="object" string="Resolve Location"
+                                            class="btn btn-primary"
+                                            invisible="hide_resolve_location"/>
+                    <button name="action_agree" string="Agree" type="object" class="btn-primary"
+                            invisible="not is_agree_customer or is_customer_consent"/>
+                    <button name="action_disagree" string="Disagree" type="object" class="btn-danger"
+                            invisible="not is_agree_customer or is_customer_consent"/>
+
+                    <button name="action_send_to_customer" string="Return To Customer" type="object"
+                            class="btn-primary"
+                            invisible="is_cancel_completed_diagnosis == False"/>
+                    <button name="action_send_to_stbl" string="Return To STBL" type="object" class="btn-primary"
+                           invisible="is_cancel_diagnosis == False"/>
+<!--                    <button name="action_diagnosis_cancel" string="Cancelled" type="object" class="btn-primary"-->
+<!--                            invisible="is_cancel_diagnosis == False"/>-->
+
+                    <button name="action_transfer_to_dept" string="Transfer To Dept" class="oe_highlight"
+                            type="object"
+                            invisible="state in ('draft','submit_for_approval')"/>
+                    <button name="action_skip_qc" string="Skip QC" class="oe_highlight"
+                            type="object" invisible="hide_skip_qc_button == False or (show_onsite_complete_button == False and is_onsite_service == True)" groups="usl_service_erp.group_service_engineer"/>
+                    <button name="qa_transfer" string="Transfer To Delivery" type="object" class="btn-primary"
+                             invisible="is_onsite_service == True or is_diagnosis_complete == False or hide_transfer_button == False"/>
+
+                    <field name="approval" invisible="1"/>
+                    <field name="is_st_action_approval_show" invisible="1"/>
+                    <field name="is_st_action_approved_show" invisible="1"/>
+                    <field name="is_st_action_cancel_show" invisible="1"/>
+                    <field name="is_so_reopen" invisible="1"/>
+                    <button name="action_service_for_approval" string="Submit For Approval" class="oe_highlight"
+                            type="object"
+                            invisible="not approval or state == 'submit_for_approval' or state == 'approved' or repair_status_id in [29] or (show_onsite_complete_button == False and is_onsite_service == True)"/>
+                    <field name="permission" invisible="1"/>
+                    <button name="action_approval" string="Approve" class="oe_highlight"
+                            type="object"
+                            invisible="permission == False or state == 'approved' or state == 'draft'"/>
+
+                    <button name="action_cancel" string="Cancel" type="object"
+                            invisible="permission == False or state == 'approved' or state == 'draft'"/>
+                    <button name="action_draft" string="Reset To Draft"
+                            groups="usl_service_erp.group_diagnosis_repair_reset_to_draft" state="cancel"
+                            type="object"/>
+
+                    <button name="st_action_approval" string="Submit For Approval" class="oe_highlight"
+                            type="object" invisible="not is_st_action_approval_show"/>
+
+                    <button name="st_action_approved" string="Approved(HOD)" class="oe_highlight"
+                            groups="usl_service_erp.group_diagnosis_approval"
+                            type="object" invisible="not is_st_action_approved_show"/>
+
+                    <button name="st_action_cancel" string="Cancel" type="object" class="btn btn-warning"
+                            invisible="is_st_action_cancel_show == False"/>
+
+<!--                    <button name="action_redirect_previous_diagnosis" string="Previous Diagnosis History" type="object"-->
+<!--                            />-->
+
+<!--                    <button name="action_redirect_previous_qa" string="Previous QA History" type="object"-->
+<!--                            invisible="not show_diagnosis_previous_button"/>-->
+
+
+                    <field name="state" widget="statusbar" nolabel="1" invisible="1"
+                           statusbar_visible="draft,submit_for_approval,approved"/>
+
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object" name="qa_transfer"
+                                icon="fa-exchange">
+                            <div class="o_form_field o_stat_info">
+                                <span class="o_stat_text">Transfers</span>
+                            </div>
+                        </button>
+                        <button name="action_redirect_previous_diagnosis"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-pencil-square-o"
+                            string="Diagnosis History">
+                        </button>
+                        <button name="action_redirect_previous_qa"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-pencil-square-o"
+                            string="QA History">
+                        </button>
+                    </div>
+                    <div class="oe_button_box" name="button-box"
+                         invisible="is_onsite_service == True or is_diagnosis_complete == False or is_onsite_service == True">
+                        <field name="requisition" invisible="1"/>
+                        <field name="show_all_parts_lines" invisible="1"/>
+
+
+                        <!--                        <button class="oe_stat_button" type="object"-->
+                        <!--                                name="requisition_button" icon="fa-star">-->
+                        <!--                            <div class="o_field_widget o_stat_info">-->
+                        <!--                                <span class="o_stat_value">-->
+
+                        <!--                                </span>-->
+                        <!--                                <span class="o_stat_text">Requisition</span>-->
+                        <!--                            </div>-->
+                        <!--                        </button>-->
+
+                        <!--                        <button class="oe_stat_button" type="object" string="Item Consumption"-->
+                        <!--                                name="action_item_consumption" icon="fa-wrench">-->
+                        <!--                            <div class="o_field_widget o_stat_info">-->
+                        <!--                                <span class="o_stat_value">-->
+
+                        <!--                                </span>-->
+                        <!--                                <span class="o_stat_text">Item Consumption</span>-->
+                        <!--                            </div>-->
+                        <!--                        </button>-->
+                    </div>
+                     <widget name="web_ribbon" title="Submit For Approval" style="width:10.7%% !important;" bg_color="bg-primary"
+                             invisible="state == 'approved' or repair_status_id not in [43,35]"/>
+                     <widget name="web_ribbon" title="Approved" style="width:10.7%% !important;"
+                            bg_color="bg-primary" invisible="state in ('draft','submit_for_approval') or repair_status_id in [29,44,40,33,30,41,38]"/>
+<!--                    <div class="oe_button_box" name="button-box"-->
+<!--                         invisible="state != 'approved'">-->
+
+<!--                        <button class="oe_stat_button" type="object" name="action_transfer_to_dept"-->
+<!--                                icon="fa-exchange">-->
+<!--                            <div class="o_form_field o_stat_info">-->
+<!--                                <span class="o_stat_text">Transfers</span>-->
+<!--                            </div>-->
+<!--                        </button>-->
+<!--                    </div>-->
+
+                    <group col="3">
+                        <group>
+                            <field name="order_id" options="{'no_edit': True, 'no_create': True, 'no_open': True}"/>
+                            <field name="item" options="{'no_edit': True, 'no_create': True, 'no_open': True}"/>
+                            <field name="imei_no" options="{'no_edit': True, 'no_create': True, 'no_open': True}"/>
+                            <field name="department_id" readonly="1" force_save="1" options="{'no_edit': True, 'no_create': True, 'no_open': True}"/>
+                            <field name="branch_location_id" string="CSC" readonly="1" options="{'no_edit': True, 'no_create': True, 'no_open': True}"/>
+                            <field name="warehouse_id" force_save="1" invisible="1"/>
+                            <field name="engineer" invisible="1"/>
+                            <field name="is_onsite_service" invisible="1"/>
+                            <field name="show_onsite_complete_button" invisible="1"/>
+                            <field name="diagnosis_not_possible" invisible="1"/>
+                            <field name="is_diagnosis_complete" invisible="1"/>
+                            <field name="is_cancel_diagnosis" invisible="1"/>
+                            <field name="diagnosis_cancel_reason" invisible="1"/>
+                            <field name="show_qa_previous_button" invisible="1"/>
+                            <field name="show_diagnosis_previous_button" invisible="1"/>
+                            <field name="hide_pickup_button" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="customer" options="{'no_edit': True, 'no_create': True, 'no_open': True}"/>
+                            <field name="contact" widget="phone" options="{'no_edit': True, 'no_create': True, 'no_open': True}"/>
+                            <field name="test" invisible="1"/>
+                            <field name="current_repair_status" invisible="1"/>
+                            <field name="repair_status_id" readonly="is_repair_status_readonly"
+                                   options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                            <field name="compute_current_repair_status" invisible="1"/>
+                            <field name="is_repair_status_readonly" invisible="1"/>
+                            <field name="repair_status_seq" invisible="1"/>
+                            <field name="test1" invisible="1"/>
+                            <field name="is_agree_customer" invisible="1"/>
+                            <field name="date_start" invisible="1"/>
+                            <field name="date_end" invisible="1"/>
+<!--                            <field name="timer_duration"/>-->
+                            <field name="repair_date_start" invisible="1"/>
+                            <field name="repair_date_end" invisible="1"/>123
+
+                            <field name="duration" id="duration" widget="timesheet_uoms" style="color: green;"/>
+                        </group>
+                        <group>
+                            <field name="priority" widget="priority" class="oe_inline"/>
+                            <field name="priority_lavel_duration" invisible="1"/>
+                            <field name="warranty" readonly="0" options="{'no_edit': True, 'no_create': True, 'no_open': True}"/>
+                            <field name="p_date" required="required_p_date" invisible="not required_p_date" readonly="0"/>
+                            <field name="is_user_working" widget="boolean_toggle" invisible="1"/>
+                            <field name="required_p_date" invisible="1"/>
+                            <field name="is_repair_user_working" widget="boolean_toggle" invisible="1"/>
+<!--                            <field name="task_timer" widget="boolean_toggle"/>-->
+<!--                            <button style="pointer-events: none;" class="oe_inline label label-default">-->
+                                <field name="repair_duration" id="repair_duration" widget="repair_timesheet" style="color: red;"/>
+<!--                            </button>-->
+                            <field name="complete_job" invisible="1"/>
+                            <field name="total_job" invisible="1"/>
+                            <field name="job_progress" readonly="1"/>
+                        </group>
+                    </group>
+                    <!--                                        <h1 style='font-family: "Lucida Console", "Courier New", monospace;' align="center" class="p-3 mb-2 bg-info text-white ">Support for: <field name="support_subject" options="{'no_open':True, 'no_create':True}" class="class-support-subject"/></h1>-->
+
+                    <notebook name="note1">
+                        <page string="Diagnosis and Repair">
+                            <!--                                <field name="readonly" invisible="1"/>-->
+                            <field name="diagnosis_repair_lines_ids"  readonly="state == 'approved'">
+                                <list editable="bottom" class="custom_class" create="0" delete="0" readonly="diagnosis_status != 'progress'">
+                                    <field name="is_complete_job" column_invisible="1"/>
+                                    <button name="start_diagnosis" type="object" string="Start Diagnosis"
+                                            class="btn btn-primary"
+                                            invisible="diagnosis_status != 'pending' or is_complete_job"/>
+                                    <button name="complete_diagnosis" type="object" string="Complete Diagnosis"
+                                            class="btn btn-success" confirm="Are you sure that you have finished Diagnosis?"
+                                            invisible="diagnosis_status != 'progress' or is_complete_job"/>
+                                    <button name="start_repair" type="object" string="Start Repair"
+                                            class="btn btn-primary"
+                                            invisible="diagnosis_status != 'diagnosis_complete' or is_complete_job"/>
+                                    <button name="complete_repair" type="object" string="Complete Repair"
+                                            class="btn btn-success" confirm="Are you sure that you have finished Repairing?"
+                                            invisible="diagnosis_status != 'repair_progress' or is_complete_job"/>
+                                    <!--                                    <button name="complete_diagnosis" string="Complete Diagnosis" class="btn btn-success" attrs="{'invisible':[('diagnosis_status','!=','complete')]}"/>-->
+                                    <field name="rep_seq" column_invisible="1"/>
+                                    <field name="diagnosis_status" width="300" class="ml-20"/>
+                                    <field name="is_part_required" width="300" readonly="diagnosis_status == 'complete' or required_part==True"/>
+                                    <field name="diagnosis_reason" string="Failed Reason" column_invisible="1"/>
+                                    <field name="failed_reason" string="Failed Reason" required="diagnosis_status in ('cancel','forwarded','cancel_completed','product_not_available','not_possible')"
+                                           readonly="diagnosis_status not in ('cancel','complete','forwarded','cancel_completed','product_not_available','not_possible')" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}" width="300"/>
+                                    <field name="defect_type" width="300" options="{'no_open':True}" widget="many2many_tags" readonly="diagnosis_status != 'progress'" required="diagnosis_status not in  ('cancel','cancel_completed','no_possible','product_not_available')"/>
+                                    <field name="symptoms" width="300" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}" readonly="1"/>
+                                    <field name="engineer" width="300" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}" readonly="1"/>
+                                    <field name="solution_type" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}" readonly="diagnosis_status != 'progress'"
+                                           required="diagnosis_status not in  ('cancel','cancel_completed','no_possible','product_not_available')"
+                                           width="300"/>
+                                    <field name="possible_solution" width="300" required="diagnosis_status not in ('cancel','cancel_completed','no_possible','product_not_available')" widget="many2many_tags" options="{'no_open':True}" readonly="diagnosis_status != 'progress'"/>
+                                    <field name="symptoms_domain" column_invisible="True" width="300"/>
+                                    <field name="is_tat_failed" column_invisible="True" width="300"/>
+                                    <field name="learner_id" string="Learner ID" width="300" readonly="1"/>
+                                    <field name="engineer_observation" width="300" required="diagnosis_status not in ('cancel','cancel_completed','no_possible','product_not_available')" readonly="diagnosis_status != 'progress'"/>
+                                    <field name="service_charge" sum="Total" column_invisible="0"/>
+                                    <field name="attach_diagnosis_doc" width="300" readonly="diagnosis_status != 'progress'"/>
+                                    <field name="diagnosis_date" width="300" readonly="diagnosis_status != 'progress'"/>
+                                    <field name="possible_delivery_date" required="diagnosis_status not in ('cancel','cancel_completed','no_possible','product_not_available')" width="300" readonly="diagnosis_status != 'progress'"/>
+                                    <!--                                                    'readonly': [('diagnosis_status', 'not in', ('cancel','complete'))]}"/>-->
+                                    <field name="part" column_invisible="1"/>
+                                    <field name="part_check" column_invisible="1"/>
+                                    <field name="defective_sno" column_invisible="1"/>
+                                    <field name="price_unit" string="Total" sum="Total" column_invisible="1"/>
+                                    <field name="customer_confirmation" readonly="1" width="300"/>
+                                    <field name="confirmation_date" readonly="1" column_invisible="1"/>
+                                    <field name="confirmation_by" readonly="1" column_invisible="1"/>
+                                    <field name="faulty_tag" width="300" readonly="diagnosis_status not in ('progress','diagnosis_complete','repair_progress','complete','cancel','cancel_completed','no_possible','product_not_available')"/>
+                                    <field name="remarks" width="300" widget="text" readonly="diagnosis_status not in ('progress','diagnosis_complete','repair_progress','complete','cancel','cancel_completed','no_possible','product_not_available')"/>
+
+                                    <field name="task_status1" column_invisible="1"/>
+                                    <field name="task_status_seq" column_invisible="1"/>
+                                    <field name="qa_status" readonly="1" force_save="1" width="300"/>
+                                    <field name="qa_comments" readonly="1" widget="text" force_save="1" width="300"/>
+                                    <field name="is_consumed" widget="boolean_toggle" width="300"/>
+                                    <field name="is_replacement_service" widget="boolean_toggle" width="300" invisible="replacement_service_show_hide"/>
+
+                                    <field name="show_reset_stock" column_invisible="1"/>
+                                    <field name="replacement_service_show_hide" column_invisible="1"/>
+                                    <!--                                    <button name="action_add_parts" type="object" string="Add Parts"  class="oe_highlight"/>-->
+                                </list>
+                                <form class="custom_class1">
+
+                                    <group>
+                                        <field name="engineer" invisible="1"/>
+                                        <field name="rep_seq" invisible="1"/>
+
+
+                                        <field name="item"/>
+                                        <!--                                            <field name="warranty_status"/>-->
+                                        <field name="symptoms"/>
+                                        <field name="possible_solution" required="1"/>
+
+                                        <field name="symptoms_domain" column_invisible="True"/>
+                                        <field name="learner_id" string="Learner ID"/>
+                                        <field name="engineer_observation" required="1"/>
+                                        <field name="attach_diagnosis_doc"/>
+                                        <field name="diagnosis_date"/>
+                                        <field name="part"/>
+                                        <field name="part_check"/>
+                                        <field name="defective_sno" required="1"/>
+                                        <field name="service_charge"/>
+                                        <!--                                            <field name="total_amount"/>-->
+                                        <field name="customer_confirmation" readonly="1"/>
+                                        <field name="confirmation_date" readonly="1" invisible="1"/>
+                                        <field name="confirmation_by" readonly="1" invisible="1"/>
+                                        <field name="task_status_seq" invisible="1"/>
+                                        <field name="faulty_tag"/>
+                                        <field name="remarks"/>
+                                        <field name="task_status1"/>
+                                        <field name="qa_status"/>
+                                        <field name="qa_comments" readonly="1"/>
+                                        <field name="is_consumed" widget="boolean_toggle"/>
+                                    </group>
+                                </form>
+
+                            </field>
+                        </page>
+                    </notebook>
+                    <notebook name="note2"
+                              invisible="show_all_parts_lines == False" readonly="is_st_action_approved_show == True">
+                        <page string="Necessary Parts">
+                            <field name="add_part_line"
+                                   readonly="is_st_action_approved_show == True">
+                                <list editable="bottom">
+                                    <field name="symptom_id"
+                                           options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"
+                                           force_save="1" width="200"/>
+                                    <field name="default_symptoms_ids" widget="many2many_tags" column_invisible="1"/>
+                                    <field name="part_id"
+                                           options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"
+                                           width="200"/>
+                                    <field name="part_num"/>
+                                    <field name="part_type" column_invisible="1"/>
+                                    <field name="default_product_ids" column_invisible="1"/>
+
+                                    <field name="stock_type" width="100"/>
+                                    <field name="pricelist_id" readonly="diagnosis_complete" width="100" options="{'no_open': True, 'no_create': True, 'no_create_edit': True}"/>
+                                    <field name="warehouse_location" readonly="stock_type == False" force_save="1" width="180" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                                    <field name="warehouse_location_ids" force_save="1" column_invisible="1"/>
+                                    <field name="is_chat_created" width="300" column_invisible="1"/>
+                                    <field name="stock_availability" readonly="1" force_save="1" width="150"/>
+                                    <field name="recent_stock_availability" readonly="1" force_save="1"
+                                           optional="hide" width="200"/>
+                                    <field name="own_branch_stock" readonly="1" width="200" sum="Total Own CSC Stock"/>
+                                    <field name="all_branch_stock" readonly="1" width="200" sum="Total All CSC Stock"/>
+                                    <field name="defective_sno" required="part_type == 'serial'" readonly="part_type != 'serial'" width="150"/>
+                                    <field name="new_serial" readonly="1" width="150"/>
+                                    <field name="total_consume_qty" width="150"/>
+                                    <field name="lot_id"
+                                           options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"
+                                           readonly="quantity != 0 or part_type != 'serial'"
+                                           widget="many2many_tags" width="100"/>
+                                    <field name="default_lot"
+                                           options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"
+                                            column_invisible="1" widget="many2many_tags" width="100"/>
+                                    <field name="quantity" force_save="1" readonly="1" width="150" sum="Total Quantity"/>
+                                    <field name="request_qty" readonly="1" force_save="1" width="150" sum="Total Request Quantity"/>
+                                    <field name="line_consume_qty" readonly="1" force_save="1" column_invisible="1"/>
+<!--                                    <field name="unit_price" readonly="0" width="100"/>-->
+                                    <field name="unit_price" readonly="0" width="100" sum="Total Unit Price"/>
+                                    <field name="tax" width="100" widget="many2many_tags"/>
+                                    <field name="total_price" width="150" sum="Total Price"/>
+                                    <field name="consume_qty" width="100" sum="Total Consume Qty"/>
+                                    <field name="pq_state" readonly="1" force_save="1" column_invisible="1"/>
+                                    <field name="st_state" readonly="1" force_save="1" column_invisible="1"/>
+                                    <field name="receive_picking_id" readonly="1"
+                                           options="{'no_create_edit': True, 'no_create':True, 'no_open': True}"
+                                           width="150"/>
+                                    <field name="diagnosis_id" column_invisible="1"/>
+                                    <field name="diagnosis_line_id" column_invisible="1"/>
+                                    <field name="is_equal_consume" column_invisible="1"/>
+                                    <field name="show_reset_stock" column_invisible="1"/>
+                                    <field name="hide_reset_stock" column_invisible="1"/>
+                                    <field name="show_view_stock" column_invisible="1"/>
+                                    <field name="show_purchase_query" column_invisible="1"/>
+                                    <field name="show_add_to_consumption" column_invisible="1"/>
+                                    <field name="is_receive_picking" column_invisible="1"/>
+                                    <field name="is_show_action_button" column_invisible="1"/>
+                                    <button name="action_receive_product" string="Receive" class="btn btn-success"
+                                            type="object"
+                                            invisible="receive_picking_id == False or is_receive_picking == True"
+                                            width="100"/>
+                                    <button name="action_view_product_stock" type="object" string="View Stock"
+                                            class="oe_highlight"
+                                            invisible="is_show_action_button == False or show_view_stock == False or show_reset_stock == True or show_purchase_query == True or is_equal_consume == True"
+                                            width="100"/>
+                                    <button name="action_reset_product_stock" type="object" string="Reset Stock"
+                                            invisible="is_show_action_button == False or show_reset_stock == False or show_purchase_query == True or is_equal_consume == True"
+                                            class="oe_highlight" width="100"/>
+<!--                                    <button name="action_view_claim_query" type="object" string="Sent Claim"-->
+<!--                                            class="oe_highlight"-->
+<!--                                            width="100"/>-->
+<!--&lt;!&ndash;                                                                                invisible="show_view_stock ==True or show_reset_stock == True or show_purchase_query == True or show_claim_query == False or is_equal_consume == True"&ndash;&gt;-->
+                                    <button name="action_view_purchase_query" type="object" string="Sent Quotation"
+                                            class="oe_highlight"
+                                            invisible="show_view_stock ==True or show_reset_stock == True or show_purchase_query == False or is_equal_consume == True"
+                                            width="100"/>
+                                    <button name="action_price_query_chat" type="object" string="Price Query Chat"
+                                            class="oe_highlight"
+                                            invisible="show_view_stock == True or show_reset_stock == True or show_purchase_query == False or is_equal_consume == True or pq_state != 'draft'"
+                                            width="100"/>
+                                    <button name="action_direct_consumption" type="object" string="Add to Consumption"
+                                            class="oe_highlight"
+                                            invisible="is_show_action_button == False or show_add_to_consumption == False or show_reset_stock == True or is_equal_consume ==True"
+                                            width="100"/>
+
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Competitive Statement" invisible="1">
+                            <field name="price_query_line">
+                                <list editable="bottom" create="0" delete="0">
+                                    <field name="requisition_id" readonly="1" force_save="1" invisible="1" width="150"/>
+                                    <field name="competitive_statement_id" readonly="1" force_save="1" width="200"/>
+                                    <field name="quotation_name" readonly="1" force_save="1" invisible="1"/>
+                                    <field name="vendor_id" readonly="1" force_save="1" width="100"/>
+                                    <field name="product_id" readonly="1" force_save="1" width="250"/>
+                                    <field name="purchase_type" readonly="1" force_save="1" width="100"/>
+                                    <field name="quantity" readonly="1" force_save="1" width="150"/>
+                                    <field name="unit_price" readonly="1" force_save="1" width="150" column_invisible="1"/>
+                                    <field name="sales_price" readonly="1" force_save="1" width="150"/>
+                                    <field name="lead_time" readonly="1" force_save="1" width="150"/>
+                                    <field name="state_id" readonly="1" force_save="1" width="100"/>
+                                    <field name="show_approve_id" readonly="1" force_save="1" invisible="1"/>
+                                    <!--                                    <button type="object" class="oe_highlight" string="Approve"-->
+                                    <!--                                            name="approve_price_query"-->
+                                    <!--                                            attrs="{'invisible':[('show_approve_id','=',False)]}"/>-->
+
+                                </list>
+                            </field>
+                        </page>
+                        <page string="PQ Collected Quotation Lines">
+                            <field name="all_quotation_lines">
+                                <list edit="1" editable="top" delete="0" create="0">
+
+                                    <!--                                    <field name="requisition_action"/>-->
+                                    <field name="requisition_no" readonly="1" force_save="1"/>
+                                    <field name="quotation_name" readonly="1" force_save="1"/>
+                                    <field name="vendor_id" readonly="1" force_save="1"/>
+                                    <field name="product_id" readonly="1" force_save="1"/>
+                                    <field name="warranty_period" readonly="1" force_save="1"/>
+                                    <field name="purchase_type" readonly="1" force_save="1"/>
+                                    <!--                                    <field name="name"/>-->
+                                    <!--                                    <field name="uom_id"/>-->
+                                    <field name="product_qty" readonly="1" sum="Product Qty"/>
+                                    <field name="unit_price" readonly="1" force_save="1" column_invisible="1"/>
+                                    <field name="sales_price" readonly="1" force_save="1" string="Unit Price"/>
+                                    <field name="total_tax_sales" readonly="1" force_save="1" widget="many2many_tags" string="Taxes"/>
+                                     <field name="unit_sales_price_with_tax" column_invisible="1"/>
+                                    <field name="total_sales" readonly="1" force_save="1" string="Subtotal"/>
+                                    <field name="lead_time" required="1"
+                                          readonly="approve_button != True"/>
+                                    <field name="approve_button" column_invisible="1"/>
+                                    <field name="is_sent_to_email_show" column_invisible="1"/>
+                                    <field name="is_show_approve_btn" column_invisible="1"/>
+                                    <field name="is_show_denied_btn" column_invisible="1"/>
+                                    <field name="select_quotation" readonly="1"/>
+                                    <button name="action_sent_email_to_customer" type="object"
+                                            string="Sent For Customer Consent"
+                                            invisible="is_sent_to_email_show == False"
+                                            class="oe_highlight"/>
+                                    <button name="action_after_approved" type="object" string="Approved"
+                                            invisible="is_show_approve_btn == False"
+                                            class="oe_highlight"/>
+                                    <button name="action_after_denied" type="object" string="Denied"
+                                            invisible="is_show_denied_btn == False"
+                                            class="oe_highlight"/>
+                                </list>
+                            </field>
+                            <!--                            <button name="action_after_denied" type="object" string="Denied"  class="oe_highlight"/>-->
+                        </page>
+                        <page string="Price Query Chat" delete="0">
+                            <field name="price_query_chat_ids">
+                                <list create="0" delete="0">
+                                    <field name="product_id" readonly="1"/>
+                                    <field name="diagnosis_repair_id" readonly="1"/>
+                                </list>
+                                <form>
+
+
+                                    <group>
+                                        <group>
+                                            <field name="name" force_save="1" readonly="1"/>
+                                            <field name="pq_no" force_save="1" invisible="1"/>
+                                            <field name="product_id" force_save="1"/>
+                                            <field name="state"/>
+                                            <field name="created_by" force_save="1"/>
+                                        </group>
+                                        <group>
+                                            <field name="date_time" force_save="1"/>
+                                            <field name="diagnosis_repair_id" force_save="1"/>
+                                            <field name="default_product_id" invisible="1"/>
+                                        </group>
+                                    </group>
+                                    <notebook>
+                                        <page string="Messages">
+                                            <field name="message_ids">
+                                                <list editable="bottom">
+                                                    <field name="sender_id" readonly="1" force_save="1"/>
+                                                    <field name="content"/>
+                                                    <field name="attachment" filename="attachment_filename"/>
+                                                    <field name="attachment_filename" invisible="1"/>
+                                                    <button name="download_attachment"
+                                                            string="Download"
+                                                            type="object"
+                                                            class="oe_stat_button"
+                                                            icon="fa-download"
+                                                            invisible="attachment == False"/>
+                                                    <field name="create_date" readonly="1" force_save="1"/>
+                                                </list>
+                                            </field>
+                                        </page>
+                                    </notebook>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                    <notebook name="note3" invisible="show_all_parts_lines == False">
+                        <page string="Current Stock Request" name="extra">
+                            <!--                            <group>-->
+                            <!--                                <group>-->
+                            <!--&lt;!&ndash;                                    <field name="stock_request_item_count"/>&ndash;&gt;-->
+                            <!--                                    <field name="location_dest_id" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>-->
+                            <!--                                </group>-->
+                            <!--                            </group>-->
+                            <field name="stock_request_item_ids">
+                                <list create="0" editable="bottom" delete="0">
+                                    <field name="request_diagnosis_id" column_invisible="1" readonly="1" force_save="1"
+                                           width="150"/>
+                                    <field name="dr_picking_id" column_invisible="1" readonly="1" force_save="1"/>
+                                    <field name="dr_picking_state" column_invisible="1" readonly="1" force_save="1"/>
+                                    <field name="part_line_id" column_invisible="1"  readonly="1" force_save="1"/>
+                                    <field name="reference" readonly="1" force_save="1" width="100"/>
+                                    <field name="product_id" readonly="1" force_save="1" width="250"/>
+                                    <field name="stock_type" readonly="1" force_save="1" width="150"/>
+                                    <field name="demand_qty" readonly="1" force_save="1" width="150"/>
+                                    <field name="modify_demand_qty" readonly="0" force_save="1" width="200"/>
+                                    <field name="location_id" readonly="1" force_save="1" width="150"/>
+                                    <field name="location_dest_id" readonly="1" force_save="1" width="200"/>
+                                    <field name="state" column_invisible="1" readonly="1" force_save="1" width="100"/>
+                                    <field name="receive_status" column_invisible="1" force_save="1" width="150"/>
+                                    <field name="show_prepare_stock_remove_button" column_invisible="1" width="300"/>
+                                    <button type="object" class="btn btn-danger" string="Remove"
+                                            name="remove_prepare_request"
+                                           invisible="show_prepare_stock_remove_button ==False"/>
+
+                                </list>
+
+                            </field>
+                            <field name="show_requisition_button" invisible="1"/>
+                            <button class="oe_highlight float-right" name="action_create_requisition" type="object"
+                                    string="Submit Requisition" data-hotkey="shift+g"
+                                    invisible="show_requisition_button == False"/>
+
+                        </page>
+                        <page string="Received Pending Stock Request" name="extra_old_pending">
+                            <field name="pending_stock_request_item_ids">
+                                <list create="0" editable="bottom" delete="0">
+                                    <field name="request_diagnosis_id" column_invisible="1"/>
+                                    <field name="dr_picking_id" readonly="1" width="150" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                                    <field name="dr_picking_state" width="150"/>
+                                    <field name="part_line_id" column_invisible="1" width="300"/>
+                                    <field name="reference" readonly="1" force_save="1" column_invisible="1"/>
+                                    <field name="product_id" readonly="1" force_save="1" width="250"/>
+                                    <field name="stock_type" readonly="1" force_save="1" width="150"/>
+                                    <field name="get_product_tracking" column_invisible="1" width="200"/>
+                                    <field name="demand_qty" readonly="1" force_save="1" width="150"/>
+                                    <field name="receive_qty" width="150"/>
+                                    <field name="initial_return_qty"
+                                          readonly="dr_picking_state in ('assigned','done')"
+                                           width="200"/>
+                                    <field name="allocated_lot" widget="many2many_tags" readonly="1" force_save="1"
+                                           width="100"/>
+                                    <!--                                    <field name="receive_all"/>-->
+                                    <field name="lot_id" widget="many2many_tags"
+                                           readonly ="dr_picking_state != 'assigned'" width="100"/>
+                                    <field name="return_qty"
+                                           readonly="get_product_tracking =='serial' or dr_picking_state != 'assigned'"
+                                           force_save="1" width="150"/>
+                                    <field name="location_id" readonly="1" force_save="1" width="150"/>
+                                    <field name="location_dest_id" readonly="1" force_save="1" width="150"/>
+                                    <field name="state" column_invisible="1" width="100"/>
+                                    <field name="receive_status" readonly="1" width="150"/>
+
+                                    <!--                                    <button name="receive_requisition" string="Receive" type="object" class="btn btn-success" attrs="{'invisible':[('dr_picking_state','!=','assigned')]}"/>-->
+                                    <!--                                    <button name="receive_requisition" string="Receive" type="object" class="oe_highlight"/>-->
+                                    <button type="object" class="btn btn-danger" string="Remove"
+                                            name="remove_processed_request"
+                                            invisible="initial_return_qty ==0"/>
+
+                                </list>
+                            </field>
+                            <field name="show_receive_button" invisible="1"/>
+                            <button class="btn btn-success float-right" name="action_receive_requsition" type="object"
+                                    string="Receive Product" invisible="show_receive_button == False"/>
+
+
+                        </page>
+                        <page string="Received Stock Request" name="extra_old_done">
+                            <field name="received_stock_request_item_ids">
+                                <list create="0" edit="0" delete="0">
+                                    <field name="request_diagnosis_id" column_invisible="1"/>
+                                    <field name="dr_picking_id" readonly="1" force_save="1" width="150"/>
+                                    <field name="dr_picking_state" readonly="1" force_save="1" width="150"/>
+                                    <field name="part_line_id" column_invisible="1" width="300"/>
+                                    <field name="reference" readonly="1" force_save="1" column_invisible="1" width="100"/>
+                                    <field name="product_id" readonly="1" force_save="1" width="250"/>
+                                    <field name="stock_type" readonly="1" force_save="1" width="150"/>
+                                    <field name="demand_qty" readonly="1" force_save="1" width="150"/>
+                                    <field name="allocated_lot" widget="many2many_tags" width="100"/>
+                                    <field name="location_id" readonly="1" force_save="1" width="150"/>
+                                    <field name="location_dest_id" readonly="1" force_save="1" width="150"/>
+                                    <field name="state" column_invisible="1" width="100"/>
+                                    <field name="receive_status" width="100"/>
+                                </list>
+                            </field>
+
+
+                        </page>
+                        <page string="Return Stock Request" name="extra_old_done">
+                            <field name="return_stock_request_item_ids">
+                                <list create="0" edit="0" delete="0">
+                                    <field name="request_diagnosis_id" column_invisible="1"/>
+                                    <field name="dr_picking_id" readonly="1" force_save="1" width="150"/>
+                                    <field name="dr_picking_state" readonly="1" force_save="1" width="150"/>
+                                    <field name="part_line_id" column_invisible="1" width="250"/>
+                                    <field name="reference" readonly="1" force_save="1" column_invisible="1"/>
+                                    <field name="product_id" readonly="1" force_save="1" width="250"/>
+                                    <field name="stock_type" readonly="1" force_save="1" width="150"/>
+                                    <field name="return_qty" readonly="1" force_save="1" width="150"/>
+                                    <field name="lot_id" widget="many2many_tags" width="100"/>
+                                    <field name="location_id" readonly="1" force_save="1" width="150"/>
+                                    <field name="location_dest_id" readonly="1" force_save="1" width="150"/>
+                                    <field name="state" column_invisible="1"/>
+                                    <field name="receive_status" width="300"/>
+                                </list>
+                            </field>
+
+
+                        </page>
+                    </notebook>
+                    <notebook name="note4" invisible="show_all_parts_lines == False">
+                        <page string="Consumed Parts" name="consume_item_page">
+                            <field name="consume_item_ids">
+                                <list create="0" editable="bottom" delete="0">
+                                    <field name="consumed_picking_id" readonly="1" force_save="1" width="300"/>
+                                    <field name="product_id" force_save="1"
+                                           readonly="consumed_status != 'pending'"
+                                           options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"
+                                           width="250"/>
+                                    <field name="new_serial" width="150"/>
+                                    <field name="stock_type" force_save="1"
+                                           readonly="consumed_status != 'pending'" width="300"/>
+                                    <field name="deafault_location_id" widget="many2many_tags" column_invisible="1"
+                                           width="150"/>
+                                    <field name="location_id" force_save="1"
+                                           readonly="consumed_status != 'pending'" width="150"/>
+                                    <field name="consume_quantity" force_save="1"
+                                           readonly="consumed_status != 'pending'" width="150"/>
+                                    <field name="default_allocated_lot" widget="many2many_tags" force_save="1"
+                                           column_invisible="1" width="150"/>
+                                    <field name="allocated_lot" widget="many2many_tags" force_save="1"
+                                           readonly="consumed_status != 'pending'" width="100"/>
+                                    <field name="manual_consume_lot" widget="many2many_tags" force_save="1"
+                                           column_invisible="1" width="100"/>
+                                    <field name="lot_id" widget="many2many_tags" force_save="1"
+                                           readonly="consumed_status == 'pending'" width="100"/>
+                                    <field name="return_qty" readonly="product_type == 'serial'"
+                                           force_save="1" width="150"/>
+                                    <field name="product_type" column_invisible="1"/>
+                                    <field name="last_purchase_price" column_invisible="1"/>
+                                    <field name="is_parts_claimed" column_invisible="1"/>
+                                    <field name="is_labour_claimed" column_invisible="1"/>
+                                    <field name="consumed_status" readonly="1" force_save="1" width="100"/>
+                                    <button type="object" class="btn btn-danger" string="Unconsumed"
+                                            name="uncosume_product"
+                                           invisible="consumed_status =='unconsumed' or return_qty == 0"/>
+                                    <button name="action_consume_stock" type="object" string="Consume"
+                                            readonly="consumed_status != 'pending'" column_invisible="consumed_status == 'consumed'"
+                                            class="oe_highlight"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Unconsumed Parts" name="consume_item_page">
+                            <field name="unconsume_item_ids">
+                                <list create="0" editable="bottom" delete="0">
+                                    <field name="consumed_picking_id" readonly="1" force_save="1" width="250"/>
+                                    <field name="product_id" readonly="1" force_save="1" width="300"/>
+                                    <field name="consume_quantity" readonly="1" force_save="1" column_invisible="1"
+                                           width="150"/>
+                                    <field name="allocated_lot" widget="many2many_tags" readonly="1" force_save="1"
+                                           invisible="1" width="150"/>
+                                    <field name="return_qty"  readonly="product_type == 'serial'"
+                                           force_save="1" width="150"/>
+                                    <field name="deafault_location_id" widget="many2many_tags" column_invisible="1"
+                                           width="150"/>
+                                    <field name="location_id" force_save="1"
+                                           readonly="consumed_status != 'pending'" width="150"/>
+
+                                    <field name="lot_id" widget="many2many_tags" force_save="1" readonly="1"
+                                           width="150"/>
+                                    <!--                                    <field name="default_unconsume_to_consume_lot" widget="many2many_tags" force_save="1" invisible="1"/>-->
+                                    <field name="unconsumed_to_consume_lot" widget="many2many_tags" force_save="1"
+                                           width="150"/>
+                                    <field name="unconsume_to_consume_return_qty"
+                                            readonly="product_type == 'serial'" force_save="1"
+                                           width="150"/>
+
+
+                                    <field name="product_type" column_invisible="1"/>
+                                    <field name="last_purchase_price" column_invisible="1"/>
+                                    <field name="is_parts_claimed" column_invisible="1"/>
+                                    <field name="is_labour_claimed" column_invisible="1"/>
+                                    <field name="consumed_status" readonly="1" force_save="1" width="150"/>
+                                    <button type="object" class="oe_highlight" string="Consumed"
+                                            name="cosume_unconsume_product"
+                                            invisible="1"/>
+<!--                                            invisible="unconsume_to_consume_return_qty == 0"/>-->
+
+                                    <!--                                    <button type="object" class="btn btn-success" string="Consumed" name="cosume_unconsume_product"/>-->
+                                </list>
+                            </field>
+                        </page>
+<!--                        Unconsumed Parts History Tab -->
+                        <page string="Unconsumed Parts History" name="unconsume_item_history_page">
+                            <field name="unconsume_item_history_ids">
+                                <list create="0" editable="bottom" delete="0">
+                                    <field name="consumed_picking_id" readonly="1" force_save="1" width="250"/>
+                                    <field name="product_id" readonly="1" force_save="1" width="300"/>
+                                    <field name="consume_quantity" readonly="1" force_save="1" column_invisible="1"
+                                           width="150"/>
+                                    <field name="allocated_lot" widget="many2many_tags" readonly="1" force_save="1"
+                                           invisible="1" width="150"/>
+                                    <field name="return_qty"  readonly="product_type == 'serial'"
+                                           force_save="1" width="150"/>
+                                    <field name="deafault_location_id" widget="many2many_tags" column_invisible="1"
+                                           width="150"/>
+                                    <field name="location_id" force_save="1"
+                                           readonly="consumed_status != 'pending'" width="150"/>
+
+                                    <field name="lot_id" widget="many2many_tags" force_save="1" readonly="1"
+                                           width="150"/>
+                                    <!--                                    <field name="default_unconsume_to_consume_lot" widget="many2many_tags" force_save="1" invisible="1"/>-->
+                                    <field name="unconsumed_to_consume_lot" widget="many2many_tags" force_save="1"
+                                           width="150"/>
+                                    <field name="unconsume_to_consume_return_qty"
+                                            readonly="1" force_save="1"
+                                           width="150"/>
+
+
+                                    <field name="product_type" column_invisible="1"/>
+                                    <field name="last_purchase_price" column_invisible="1"/>
+                                    <field name="is_parts_claimed" column_invisible="1"/>
+                                    <field name="is_labour_claimed" column_invisible="1"/>
+                                    <field name="consumed_status" readonly="1" force_save="1" width="150"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                    <notebook name="note5">
+                        <page string="Addons">
+                            <field name="addons_ids" mode="list">
+                                <list create="0" delete="0" editable="bottom">
+                                    <field name="order_id"/>
+                                    <field name="item_id" options="{'no_create': True, 'no_open': True, 'no_create_edit': True}"/>
+                                    <field name="qty"/>
+                                    <field name="remarks"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Special Notes">
+                            <field name="special_notes_ids" mode="list">
+                                <list create="0" delete="0" editable="bottom">
+                                    <field name="order_id"/>
+                                    <field name="wui"/>
+                                    <field name="wup"/>
+                                    <field name="bui"/>
+                                    <field name="bup"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+
+
+
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_diagnosis_repair_kanban">
+        <field name="name">diagnosis.repair.kanban</field>
+        <field name="model">diagnosis.repair</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="repair_status_id" class="o_kanban_small_column o_opportunity_kanban" create="0" group_edit="false"
+                    archivable="false" group_create="false" group_expand="1" default_order="priority_int desc"
+                    quick_create="false" groups_draggable="false" group_delete="false">
+                <field name="order_id"/>
+                <field name="engineer"/>
+                <field name="userid"/>
+                <field name="name"/>
+                <field name="warranty"/>
+                <field name="customer"/>
+                <field name="contact"/>
+                <field name="item"/>
+                <field name="priority"/>
+                <field name="priority_lavel_duration"/>
+                <field name="possible_solution"/>
+                <field name="service_charge"/>
+                <field name="qa_status"/>
+                <field name="qa_comments"/>
+                <field name="current_repair_status"/>
+                <field name="repair_status_id"/>
+                <field name="transection_type"/>
+                <field name="is_so_reopen" invisible="1"/>
+                <!--                 <group name="repair_status_id" empty_groups="True"/>-->
+                <!--                <progressbar field="state_id"-->
+                <!--                             colors="{&quot;planned&quot;: &quot;success&quot;, &quot;today&quot;: &quot;warning&quot;, &quot;overdue&quot;: &quot;danger&quot;}"-->
+                <!--                             sum_field="amount_total"-->
+                <!--                             help="This bar allows to filter the opportunities based on scheduled activities."/>-->
+
+                <templates>
+                    <t t-name="card">
+
+                        <div t-attf-class="oe_kanban_card  {{ record.transection_type.value == 'Assigned' and 'no-click' or 'oe_kanban_global_click' }}">
+                            <widget name="web_ribbon" title="Reopen" style="width:0.7%% !important;"
+                                    bg_color="bg-warning"
+                                    invisible="is_so_reopen == False"/>
+                            <div class="o_kanban_record_top mb16">
+                                <div class="o_kanban_record_headings mt4">
+                                    <strong class="o_kanban_record_title">
+                                        <div style="font-size:18px;color:#71639e">
+                                            <t t-if="record.order_id">
+                                                <t t-esc="record.order_id.value"/>
+                                            </t>
+                                        </div>
+                                        <div>
+                                            <t t-if="record.item">
+                                                <span style="font-weight:bold;color:#71639e;">Item:</span>
+                                                <t t-esc="record.item.value"/>
+                                            </t>
+                                        </div>
+                                        <div>
+                                            <t t-if="record.warranty">
+                                                <span style="font-weight:bold;color:#71639e;">Warranty Status:</span>
+                                                <t t-esc="record.warranty.value"/>
+                                            </t>
+                                        </div>
+                                    </strong>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="diagnosis_repair_search_view" model="ir.ui.view">
+        <field name="name">diagnosis.repair.search.view</field>
+        <field name="model">diagnosis.repair</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="order_id"/>
+                <field name="name"/>
+                <field name="engineer"/>
+                <field name="item"/>
+                <field name="warranty"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_diagnosis_repair" model="ir.actions.act_window">
+        <field name="name">Diagnosis Repair</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">diagnosis.repair</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{}</field>
+        <field name="domain">[('repair_status_id.repair_status', 'not in', ('Closed/Delivered',
+            'Canceled/Delivered')),('repair_status_id.is_engineer_activity', '=', True), ('repair_status_id.is_qa', '=', False)]
+        </field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Assign Engineer Details!
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+            id="diagnosis_repair_menu"
+            name="Diagnosis and Repair"
+            action="action_diagnosis_repair"
+            parent="menu_task_manager"
+            sequence="20"/>
+
+    <record id="diagnosis_repair_tree_rule" model="ir.rule">
+        <field name="name">Diagnosis Repair list Rule</field>
+        <field name="model_id" ref="model_diagnosis_repair"/>
+        <field eval="True" name="global"/>
+        <field name="domain_force">user._get_domain()</field>
+    </record>
+</odoo>

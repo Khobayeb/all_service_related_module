@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="logistics_so_tree_view" model="ir.ui.view">
+        <field name="name">locked.service.order.list</field>
+        <field name="model">field.service</field>
+        <field name="arch" type="xml">
+            <list create="0" default_order="id desc" delete="0">
+                <field name="order_no"/>
+                <field name="customer_id"/>
+                <field name="pickup_street" string="Address"/>
+                <field name="pickup_area" string="Area"/>
+                <field name="pickup_district" string="District"/>
+                <field name="branch_name" optional="hide" string="CSC"/>
+                <field name="departments" optional="hide"/>
+                <field name="order_date"/>
+                <field name="product_id" optional="hide"/>
+                <field name="imei_no" optional="hide"/>
+                <field name="p_delivery_date" optional="hide"/>
+                <field name="warranty_status"/>
+                <field name="repair_status1"/>
+                <field name="pickup_status" widget="badge" decoration-warning="pickup_status == 'not_assigned'"
+                       decoration-success="pickup_status == 'delivered'"/>
+                <field name="delivery_status" widget="badge" decoration-warning="delivery_status == 'not_assigned'"
+                       decoration-success="delivery_status == 'delivered'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="logistics_so_form_view" model="ir.ui.view">
+        <field name="name">field.service.form.quality</field>
+        <field name="model">field.service</field>
+        <field name="arch" type="xml">
+            <form class="oe_form_sheet_width_wider" create="0" delete="0">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object" name="view_pickup_delivery_board"
+                                icon='fa-truck' invisible="pickup_count == 0">
+                            <div class="o_form_field o_stat_info">
+                                <div>
+                                    <field name="pickup_count"/>
+                                </div>
+                                <span class="o_stat_text">Pickup &amp; Delivery</span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" type="object" name="view_pickup_man_assign"
+                                icon='fa-user'>
+                            <div class="o_form_field o_stat_info">
+                                <div>
+                                    <field name="pickup_man_count"/>
+                                </div>
+                                <span class="o_stat_text">Assign Pickup Man</span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" type="object" name="view_delivery_man_assign"
+                                icon='fa-user'>
+                            <div class="o_form_field o_stat_info">
+                                <div>
+                                    <field name="delivery_man_count"/>
+                                </div>
+                                <span class="o_stat_text">Assign Delivery Man</span>
+                            </div>
+                        </button>
+                    </div>
+                    <field name="state" invisible="1"/>
+                    <field name="qa" invisible="1"/>
+                    <field name="qa_flag1" invisible="1"/>
+                    <field name="qa_flag2" invisible="1"/>
+                    <field name="from_logistic" invisible="1"/>
+
+
+                    <div class="row d-flex">
+                        <div class="col col-md-2">
+                            <label for="order_no"/>
+                            <div>
+                                <field name="order_no" class="oe_inline" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="branch_name" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                            <div>
+                                <field name="branch_name" class="oe_inline" force_save="1"
+                                       readonly="True"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="retail"/>
+                            <div>
+                                <field name="retail" class="oe_inline" force_save="1" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"
+                                       readonly="state == 'approval'"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="communication_media"/>
+                            <div>
+                                <field name="communication_media" class="oe_inline" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"
+                                       force_save="1" readonly="1"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="service_type"/>
+                            <div>
+                                <field name="service_type" class="oe_inline" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"
+                                       force_save="1" readonly="1"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="p_date"/>
+                            <div>
+                                <field name="p_date" class="oe_inline" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"
+                                       force_save="1" readonly="1"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row d-flex">
+                        <div class="col col-md-2">
+                            <label for="imei_no"/>
+                            <div>
+                                <field name="imei_no" force_save="1" readonly="1" class="oe_inline"/>
+                            </div>
+                        </div>
+
+                        <div class="col col-md-2">
+                            <label for="invoice"/>
+                            <div>
+                                <field name="invoice" class="oe_inline" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"
+                                       force_save="1" readonly="1"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="product_id"/>
+                            <div>
+                                <field name="product_id" class="oe_inline" force_save="1" readonly="1" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"
+                                />
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="customer_id"/>
+                            <div>
+                                <field name="customer_id" class="oe_inline" force_save="1" readonly="1" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"
+                                />
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="warranty_status"/>
+                            <div>
+                                <field name="warranty_status" class="oe_inline" force_save="1" readonly="1" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"
+                                />
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="warranty_expiry_date_l"/>
+                            <div>
+                                <field name="warranty_expiry_date_l"
+                                       force_save="1" readonly="1" class="oe_inline"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row d-flex">
+                        <div class="col col-md-2">
+                            <label for="warranty_expiry_date_p"/>
+                            <div>
+                                <field name="warranty_expiry_date_p"
+                                       force_save="1" readonly="1" class="oe_inline"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="guaranty_expiry_date"/>
+                            <div>
+                                <field name="guaranty_expiry_date" class="oe_inline"
+                                       force_save="1" readonly="1"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="warranty_void_reason_1"/>
+                            <div>
+                                <field name="warranty_void_reason_1" class="oe_inline"
+                                       force_save="1" readonly="1"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="departments"/>
+                            <div>
+                                <field name="departments" class="oe_inline" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"
+                                       force_save="1" readonly="1"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="phone"/>
+                            <div>
+                                <field name="phone" class="oe_inline" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"
+                                       force_save="1" readonly="1"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="p_delivery_date"/>
+                            <div>
+                                <field name="p_delivery_date" class="oe_inline" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"
+                                       force_save="1" readonly="1"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row d-flex">
+                        <div class="col col-md-2">
+                            <label for="item_receive_branch"/>
+                            <div>
+                                <field name="item_receive_branch" style="width:98% !important;" class="oe_inline" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"
+                                       force_save="1"
+                                       readonly="True"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="origin_branch" string="Origin CSC"/>
+                            <div>
+                                <field name="origin_branch" string="Origin CSC" style="width:98% !important;" class="oe_inline"
+                                       force_save="1" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"
+                                       readonly="True"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="order_date"/>
+                            <div>
+                                <field name="order_date" class="oe_inline" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                            </div>
+                        </div>
+
+                        <div class="col col-md-2">
+                            <label for="product_receive_date"/>
+                            <div>
+                                <field name="product_receive_date" class="oe_inline" force_save="1" readonly="1" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"
+                                />
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="remark"/>
+                            <div>
+                                <field name="remark" class="oe_inline"
+                                       force_save="1" readonly="1"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="repair_status1"/>
+                            <div>
+                                <field name="repair_status1" readonly="state == 'approval'" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row d-flex">
+                        <div class="col col-md-2">
+                            <label for="pickup_street"/>
+                            <div>
+                                <field name="pickup_street" readonly="state == 'approval'" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="pickup_area"/>
+                            <div>
+                                <field name="pickup_area" readonly="state == 'approval'" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                            </div>
+                        </div>
+                        <div class="col col-md-2">
+                            <label for="pickup_district" options="{'no_open':True, 'no_create':True, 'no_create_edit':True}"/>
+                            <div>
+                                <field name="pickup_district" readonly="state == 'approval'"/>
+                            </div>
+                        </div>
+                    </div>
+                    <notebook>
+                        <page string="Symptoms">
+                            <field name="symptoms_lines_ids" readonly="state == 'confirm'">
+                                <list editable="bottom">
+                                    <field name="sl_no" readonly="1" invisible="1"/>
+                                    <field name="symptoms"/>
+                                    <field name="reason"/>
+                                </list>
+                                <form>
+                                    <group>
+                                        <group>
+                                            <field name="sl_no" readonly="1" invisible="1"/>
+                                            <field name="symptoms"/>
+                                            <field name="reason"/>
+                                        </group>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Special Note">
+                            <field name="special_notes_ids">
+                                <list editable="bottom">
+                                    <field name="sl_no" readonly="1"/>
+                                    <field name="wui"/>
+                                    <field name="wup"/>
+                                    <field name="bui"/>
+                                    <field name="bup"/>
+                                </list>
+                                <form>
+                                    <group>
+                                        <group>
+                                            <field name="sl_no" readonly="1"/>
+                                            <field name="wui"/>
+                                            <field name="wup"/>
+                                        </group>
+                                        <group>
+                                            <field name="bui"/>
+                                            <field name="bup"/>
+                                        </group>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Previous Log History">
+                            <field name="previous_so_log_data">
+                                <list>
+                                    <field name="so_number"/>
+                                    <field name="imei_no"/>
+                                    <field name="repair_status"/>
+                                    <field name="item_receive_branch"/>
+                                    <field name="service_order_date"/>
+                                    <field name="receive_by"/>
+                                    <field name="delivery_no"/>
+                                    <field name="delivery_date"/>
+                                    <field name="delivery_by"/>
+                                    <button type="object" string="Print Report" name="button_print_report"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_logistic_service_transfer" model="ir.actions.act_window">
+        <field name="name">Pickup &amp; Delivery</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">field.service</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+                (0, 0, {'view_mode': 'list', 'view_id': ref('logistics_so_tree_view')}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('logistics_so_form_view')})
+                ]"/>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'logistic': True}</field>
+        <field name="domain">[('service_type.is_logistic', '=', True),('repair_status1.is_delivery', '=', True)]</field>
+    </record>
+
+    <menuitem id="menu_logistic_order_service_transfer"
+              name="Pickup &amp; Delivery"
+              action="action_logistic_service_transfer"
+              parent="menu_logistic_master"
+              sequence="0"/>
+
+</odoo>

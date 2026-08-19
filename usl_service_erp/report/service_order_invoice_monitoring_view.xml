@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="view_srvice_order_invoice_monitoring_form" model="ir.ui.view">
+        <field name="name">Service Order Invoice Monitoring</field>
+        <field name="model">service.order.invoice.monitoring</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Monitoring Report">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="from_date"/>
+                            <field name="to_date"/>
+                            <field name="branch_id"/>
+                        </group>
+                        <group>
+                            <field name="service_department_id"/>
+                            <field name="item_id"/>
+                            <field name="customer_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <notebook>
+                            <page string="Service Order Invoice Monitoring">
+                                <field name="service_invoice_monitor_ids" readonly="True" style="width:1060px; overflow-x: scroll;">
+                                    <list editable="bottom" class="custom_class" >
+                                        <field name="branch"/>
+                                        <field name="service_inv_number"/>
+                                        <field name="so_create_date"/>
+                                        <field name="created_by"/>
+                                        <field name="item_name"/>
+                                        <field name="qty"/>
+                                        <field name="unit_price"/>
+                                        <field name="sub_total"/>
+                                        <field name="total_bil_amount"/>
+                                        <field name="approved_date"/>
+                                        <field name="approved_by"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_service_order_invoice_monitoring" model="ir.actions.act_window">
+        <field name="name">Service Order Invoice Monitoring</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">service.order.invoice.monitoring</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_srvice_order_invoice_monitoring_form"/>
+        <field name="target">current</field>
+    </record>
+    <menuitem id="action_service_order_invoice_monitoring_data_menu"
+              name="Service Order Invoice Monitoring"
+              parent="monitoring_report_main_menu"
+              action="action_service_order_invoice_monitoring"
+              sequence="56"/>
+</odoo>

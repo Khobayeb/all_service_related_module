@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_picking_form_inherit_lot_domain" model="ir.ui.view">
+        <field name="name">stock.picking.form.lot.domain.inherit</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="usl_service_erp.normal_internal_transfer_form"/>
+        <field name="arch" type="xml">
+            <!-- Update domain of lot_ids -->
+            <xpath expr="//field[@name='move_ids_without_package']/list/field[@name='lot_ids']" position="attributes">
+                <attribute name="domain">[('id', 'in', available_lot_ids)]</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='move_ids_without_package']/list/field[@name='product_id']" position="after">
+                    <field name="available_lot_ids" widget="many2many_tags" column_invisible="True"/>
+            </xpath>
+        </field>
+    </record>
+
+<!--    <record id="view_picking_form_inherit_lot" model="ir.ui.view">-->
+<!--        <field name="name">stock.picking.form.lot.domain</field>-->
+<!--        <field name="model">stock.picking</field>-->
+<!--        <field name="inherit_id" ref="stock.view_picking_form"/>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <xpath expr="//field[@name='move_ids_without_package']/list/field[@name='available_lot_ids']" position="attributes">-->
+<!--                    <attribute name="invisible">1</attribute>-->
+<!--            </xpath>-->
+<!--        </field>-->
+<!--    </record>-->
+
+</odoo>

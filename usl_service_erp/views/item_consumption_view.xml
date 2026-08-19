@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <record id="view_item_consumption_tree" model="ir.ui.view">
+        <field name="name">item.consumption.list</field>
+        <field name="model">item.consumption</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="order_id" force_save="1"/>
+                <field name="imei_no" force_save="1"/>
+                <field name="branch_id" force_save="1"/>
+                <field name="current_branch" force_save="1"/>
+                <field name="order_date" force_save="1"/>
+                <field name="customer_id" force_save="1"/>
+                <field name="departments" force_save="1"/>
+                <field name="repair_status1" force_save="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_item_consumption_form" model="ir.ui.view">
+        <field name="name">item.consumption.form</field>
+        <field name="model">item.consumption</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar" nolabel="1"
+                           statusbar_visible="draft,confirmed" invisible="1"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="order_id"/>
+                            <field name="branch_id" force_save="1"/>
+                        </group>
+                        <group>
+                             <field name="customer_id" force_save="1" invisible="1"/>
+                            <field name="order_date" force_save="1"/>
+                            <field name="departments" force_save="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <notebook>
+                            <page string="Item Consumption">
+                                <field name="item_consumption_line_ids" style="width:1060px; overflow-x: scroll;">
+                                    <list editable="bottom" class="custom_class" delete="0">
+                                        <field name="part"/>
+                                        <field name="part_check"/>
+                                        <field name="qty"/>
+                                        <field name="consumption_status"
+                                               decoration-bf="1"
+                                               widget="badge"
+                                               decoration-success="consumption_status == 'used'"
+                                               decoration-danger="consumption_status == 'unused'"/>
+                                        <field name="bad_ct_serial_no"/>
+                                        <field name="good_ct_serial_no"/>
+                                        <field name="good_ct" invisible="1"/>
+                                        <field name="task_status1" invisible="1"/>
+                                        <field name="remark"/>
+                                        <button name="action_confirm" string="Confirm" type="object"
+                                                icon="fa-cogs" class="bg-success"
+                                                invisible="consumption_status in ('used', 'unused')"
+                                                tracking="1"/>
+                                        <button name="cancel_consumption" string="Cancel" type="object"
+                                                icon="fa-bullseye" class="bg-danger"
+                                                invisible="consumption_status not in 'used'"
+                                                />
+                                        <field name="good_ct_serial_picking"/>
+                                        <field name="bad_ct_serial_picking"/>
+                                        <field name="rep_seq" invisible="1"/>
+                                    </list>
+
+                                    <form class="custom_class1">
+                                        <group>
+                                            <field name="part"/>
+                                            <field name="qty"/>
+                                            <field name="consumption_status" force_save="1"/>
+                                            <field name="bad_ct_serial_no" force_save="1"/>
+                                            <field name="good_ct_serial_no" force_save="1"/>
+                                            <field name="good_ct" invisible="1"/>
+                                            <field name="task_status1" invisible="1"/>
+                                            <field name="remark" force_save="1"/>
+                                            <button name="cancel_consumption" string="Cancel" type="object"/>
+                                            <field name="rep_seq" invisible="1"/>
+                                        </group>
+                                    </form>
+                                </field>
+                            </page>
+                        </notebook>
+                    </group>
+                </sheet>
+                <chatter/>
+<!--                <div class="oe_chatter">-->
+<!--                    <field name="message_follower_ids" groups="base.group_user"/>-->
+<!--                    <field name="activity_ids"/>-->
+<!--                    <field name="message_ids"/>-->
+<!--                </div>-->
+            </form>
+        </field>
+    </record>
+
+    <record id="action_item_consumption" model="ir.actions.act_window">
+        <field name="name">Item Consumption</field>
+        <field name="res_model">item.consumption</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="item_consumption_menu"
+              name="Item Consumption"
+              action="action_item_consumption"
+              parent="configuration_main_menu"
+              active="False"
+              sequence="50"
+    />
+</odoo>

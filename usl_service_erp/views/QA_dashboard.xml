@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_qa_dynamic_dashboard" model="ir.actions.client">
+            <field name="name">QA Dashboard</field>
+            <field name="tag">qa_dashboard_tag</field>
+        </record>
+
+
+    <menuitem id="menu_qa_dashboard_main"
+              name="QA Dashboard"
+              parent="menu_qa_root"
+              action="action_qa_dynamic_dashboard"
+              groups="usl_service_erp.group_QA_manager"
+              sequence="-1"/>
+    </data>
+</odoo>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="inherit_competitive_statement_form_view" model="ir.ui.view">
+            <field name="name">competitive.statement.form</field>
+            <field name="model">competitive.statement</field>
+            <field name="inherit_id" ref="usl_purchase_requisition.competitive_statement_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='competitive_line_ids']/list//field[@name='approve_button']" position="attributes">
+                    <attribute name="string">Sent To PQ</attribute>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+
+</odoo>

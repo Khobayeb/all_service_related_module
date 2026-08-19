@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_courier_details_form" model="ir.ui.view">
+            <field name="name">courier.details.form.view</field>
+            <field name="model">courier.details</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="start_date" required="1" />
+                            <field name="branch_id"/>
+                        </group>
+                        <group>
+                            <field name="end_date" required="1" />
+                            <field name="department_id" />
+                            <field name="company_id" readonly="1"
+                                   options="{'no_create': True, 'no_open': True, 'no_create_edit': True}"/>
+                        </group>
+                    </group>
+
+                    <footer>
+                        <button name="print_excel_report" string="Excel Report" class="btn btn-primary" type="object"/>
+                        <button string="Cancel" special="cancel" data-hotkey="z"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="action_courier_details" model="ir.actions.act_window">
+            <field name="name">Courier Details Report</field>
+            <field name="res_model">courier.details</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_courier_details_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <menuitem
+                id="menu_courier_details"
+                name="Courier Details"
+                parent="usl_service_erp.menu_courier_details_submenu"
+                action="action_courier_details"
+                sequence="100"
+        />
+    </data>
+</odoo>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_reason_type_tree" model="ir.ui.view">
+        <field name="name">reason.type.list</field>
+        <field name="model">reason.type</field>
+        <field name="arch" type="xml">
+            <list delete="0">
+                <field name="name"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_reason_type_form" model="ir.ui.view">
+        <field name="name">reason.type.form</field>
+        <field name="model">reason.type</field>
+        <field name="arch" type="xml">
+            <form string="Reason">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" required="1"/>
+                        </group>
+                        <group>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_diagnosis_repair_reason_type" model="ir.actions.act_window">
+        <field name="name">Diagnosis Failed Reason</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">reason.type</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Reason Details!
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+            id="diagnosis_repair_reason_menu"
+            name="Diagnosis Failed Reason"
+            action="action_diagnosis_repair_reason_type"
+            parent="configuration_main_menu"
+            sequence="11"/>
+</odoo>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <menuitem
+                id="menu_service_order_transfer_submenu"
+                name="Service Order Branch Transfer"
+                parent="usl_service_erp.menu_monitoring_report_root"
+        />
+        <menuitem
+                id="menu_courier_details_submenu"
+                name="Logistic Courier Delivery Details"
+                parent="usl_service_erp.menu_monitoring_report_root"
+        />
+        <menuitem
+                id="menu_nspr_report"
+                name="NSPR Reports"
+                parent="usl_service_erp.menu_monitoring_report_root"
+        />
+    </data>
+</odoo>

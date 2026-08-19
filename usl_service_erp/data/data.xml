@@ -1,0 +1,301 @@
+<odoo>
+    <data noupdate="1">
+        <record id="seq_field_service" model="ir.sequence">
+            <field name="name">Field Service</field>
+            <field name="code">field.service</field>
+            <field name="prefix">SO</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_field_service_data" model="ir.sequence">
+            <field name="name">Field Service Data</field>
+            <field name="code">field.service.data</field>
+            <field name="prefix">IMEI</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_nsp_sales_return" model="ir.sequence">
+            <field name="name">NSP Sales Return Sequence</field>
+            <field name="code">nsp.sales.return</field>
+            <field name="prefix">SDRN</field>
+            <field name="padding">5</field>
+            <field name="number_next_actual">1</field>
+            <field name="number_increment">1</field>
+            <field name="implementation">no_gap</field>
+        </record>
+
+        <record id="seq_service_order_receive" model="ir.sequence">
+            <field name="name">Service Order Receive</field>
+            <field name="code">so.receive</field>
+            <field name="prefix">SOR</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_service_order_return" model="ir.sequence">
+            <field name="name">Service Order Return</field>
+            <field name="code">so.return</field>
+            <field name="prefix">SOR/OUT/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_service_order_transfer" model="ir.sequence">
+            <field name="name">Service Order Branch Transfer</field>
+            <field name="code">so.transfer</field>
+            <field name="prefix">SOT</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_item_requisition_warranty_data" model="ir.sequence">
+            <field name="name">Item Requisition</field>
+            <field name="code">item.requisition</field>
+            <field name="prefix">IR</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_advance_item_requisition_data" model="ir.sequence">
+            <field name="name">Advance Item Requisition</field>
+            <field name="code">advance.item.requisition</field>
+            <field name="prefix">AIR</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_engineer_item_return_data" model="ir.sequence">
+            <field name="name">Engineer Item Return</field>
+            <field name="code">engineer.item.return</field>
+            <field name="prefix">EIR</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_warehouse_mapping_data" model="ir.sequence">
+            <field name="name">Warehouse Mapping</field>
+            <field name="code">warehouse.mapping</field>
+            <field name="prefix">WM</field>
+            <field name="padding">3</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_repair_status" model="ir.sequence">
+            <field name="name">Repair Status</field>
+            <field name="code">repair.status</field>
+            <field name="prefix">RID</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_item_consumption" model="ir.sequence">
+            <field name="name">Item Consumption</field>
+            <field name="code">item.consumption</field>
+            <field name="prefix">IC</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_repair_diagnosis" model="ir.sequence">
+            <field name="name">Diagnosis Repair</field>
+            <field name="code">diagnosis.repair</field>
+            <field name="prefix">DR-</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_diagnosis_repair_lines" model="ir.sequence">
+            <field name="name">Diagnosis Repair Lines</field>
+            <field name="code">diagnosis.repair.lines</field>
+            <field name="prefix">DRL-</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_non_serial_product_receive" model="ir.sequence">
+            <field name="name">Replacement Product Receive</field>
+            <field name="code">non.serial.product.receive</field>
+            <field name="prefix">NSPR-</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_non_serial_product_delivery" model="ir.sequence">
+            <field name="name">Replacement Product Delivery</field>
+            <field name="code">non.serial.product.delivery</field>
+            <field name="prefix">NSPD-</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="seq_service_charge_claim" model="ir.sequence">
+            <field name="name">Service Charge Claim</field>
+            <field name="code">so.claim</field>
+            <field name="prefix">SPLC</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="seq_nspr_claim" model="ir.sequence">
+            <field name="name">Replacement Product Labour Claim</field>
+            <field name="code">nspr.claim</field>
+            <field name="prefix">NSPLC</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_non_serial_product_claim" model="ir.sequence">
+            <field name="name">Replacement Product claim</field>
+            <field name="code">non.serial.product.claim</field>
+            <field name="prefix">NSPC-</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_non_serial_product_status" model="ir.sequence">
+            <field name="name">Replacement Product status</field>
+            <field name="code">non.serial.product.status</field>
+            <field name="prefix">NSPS-</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="seq_item_return_from_engineer" model="ir.sequence">
+            <field name="name">Item Return From Engineer</field>
+            <field name="code">item.return.engineer</field>
+            <field name="prefix">ENG-RT-</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="seq_quality_assurance" model="ir.sequence">
+            <field name="name">Quality Assurance</field>
+            <field name="code">quality.assurance</field>
+            <field name="prefix">QA-</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="seq_for_bulk_so" model="ir.sequence">
+            <field name="name">Multi Service Order</field>
+            <field name="code">bulk.service.order</field>
+            <field name="prefix">MSO</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="seq_non_serial_product_status" model="ir.sequence">
+            <field name="name">Replacement Product status</field>
+            <field name="code">non.serial.product.status</field>
+            <field name="prefix">NSPS-</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="seq_item_return_from_engineer" model="ir.sequence">
+            <field name="name">Item Return From Engineer</field>
+            <field name="code">item.return.engineer</field>
+            <field name="prefix">ENG-RT-</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_for_bulk_so" model="ir.sequence">
+            <field name="name">Multi Service Order</field>
+            <field name="code">bulk.service.order</field>
+            <field name="prefix">MSO</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="seq_parts_claim_order" model="ir.sequence">
+            <field name="name">Parts Claim Order</field>
+            <field name="code">parts.claim.order</field>
+            <field name="prefix">PCO-</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="seq_master_parts_labour_claim_invoice" model="ir.sequence">
+            <field name="name">Master Claim Invoice</field>
+            <field name="code">master.claim.invoice</field>
+            <field name="prefix">MPCI-</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_service_order_delivery" model="ir.sequence">
+            <field name="name">Service Order Delivery</field>
+            <field name="code">so.delivery</field>
+            <field name="prefix">SOD-</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="pickup_delivery_board_sequence" model="ir.sequence">
+            <field name="name">Pickup &amp; Delivery Board</field>
+            <field name="code">pickup.delivery.board</field>
+            <field name="prefix">PDJ-</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="onsite_engr_board_sequence" model="ir.sequence">
+            <field name="name">Onsite Engineer Board</field>
+            <field name="code">onsite.engr.board</field>
+            <field name="prefix">ONS-</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="pickup_delivery_req_sequence" model="ir.sequence">
+            <field name="name">Pickup &amp; Delivery Request</field>
+            <field name="code">pickup.delivery.req</field>
+            <field name="prefix">PDR-</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="csat_it_sequence" model="ir.sequence">
+            <field name="name">CSAT</field>
+            <field name="code">csat.it</field>
+            <field name="prefix">CSAT-</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="seq_qms_data" model="ir.sequence">
+            <field name="name">QMS</field>
+            <field name="code">qms.data</field>
+            <field name="prefix">QMS</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="conveyance_claim" model="ir.sequence">
+            <field name="name">Conveyance Claims</field>
+            <field name="code">conveyance.claim</field>
+            <field name="prefix">CNVC-</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="conveyance_claim_accounting" model="ir.sequence">
+            <field name="name">Accounting Conveyance Claims</field>
+            <field name="code">conveyance.claim.accounting</field>
+            <field name="prefix">CNCBP-</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="conveyance_claim_multi" model="ir.sequence">
+            <field name="name">Conveyance Claim Multi</field>
+            <field name="code">conveyance.claim.multi</field>
+            <field name="prefix">CNVM-</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="seq_courier_received_delivery" model="ir.sequence">
+            <field name="name">Courier Received Delivery Sequence</field>
+            <field name="code">courier.received.delivery</field>
+            <field name="prefix">RCD</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+        <record id="seq_onsite_so_transfer" model="ir.sequence">
+            <field name="name">Onsite SO Transfer Sequence</field>
+            <field name="code">onsite.so.transfer</field>
+            <field name="prefix">ONSOT</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_tat_configuration_tree" model="ir.ui.view">
+        <field name="name">tat.configuration.list</field>
+        <field name="model">tat.configuration</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="conf_type"/>
+                <field name="product_category_id" widget="many2many_tags"/>
+                <field name="max_hours"/>
+                <field name="text"/>
+                <field name="days" force_save="1" invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tat_configuration_form" model="ir.ui.view">
+        <field name="name">tat.configuration.form</field>
+        <field name="model">tat.configuration</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="days" force_save="1"/>
+                        <div class="d-flex align-items-center">
+                            <div class="mr-4">
+                                <label for="conf_type" string="Configuration Type" />
+                                <div>
+                                    <field name="conf_type" class="oe_inline" style="width: 250px; height: 25px;"/>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="max_hours" string="Hours"/>
+                                <div class="d-flex">
+                                    <field name="max_hours" style="width: 100px; height: 25px;"/>
+                                    <field name="text" style="width: 250px; height: 25px;" readonly="1" force_save="1" />
+                                </div>
+                            </div>
+                        </div>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_tat_configuration" model="ir.actions.act_window">
+        <field name="name">TAT Configuration</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">tat.configuration</field>
+        <field name="view_mode">list</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create Your First TAT Configuration!
+            </p>
+        </field>
+
+    </record>
+
+    <menuitem
+            id="tat_configuration_menu"
+            name="TAT Configuration"
+            action="action_tat_configuration"
+            parent="configuration_main_menu"
+            groups="usl_service_erp.group_service_order_configuration_permission_manager"
+    />
+</odoo>

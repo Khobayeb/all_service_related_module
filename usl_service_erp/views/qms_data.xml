@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="qms_data_tree_view" model="ir.ui.view">
+        <field name="name">queue.management.system.list</field>
+        <field name="model">queue.management.system</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="visitor_name"/>
+                <field name="visitor_num"/>
+                <field name="visitor_email"/>
+                <field name="qms_create_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="qms_data_form_view" model="ir.ui.view">
+        <field name="name">queue.management.system.list</field>
+        <field name="model">queue.management.system</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="visitor_name"/>
+                            <field name="visitor_email"/>
+                            <field name="customer_type"/>
+                        </group>
+                        <group>
+                            <field name="visitor_num"/>
+                            <field name="qms_create_date"/>
+                            <field name="product_ctg"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="qms_data_search_view" model="ir.ui.view">
+        <field name="name">queue.management.system.list</field>
+        <field name="model">queue.management.system</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="QMS No"/>
+                <field name="visitor_name" string="Visitor Name"/>
+                <field name="visitor_email" string="Visitor Email"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_queue_management_system" model="ir.actions.act_window">
+        <field name="name">QMS</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">queue.management.system</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Enter the QMS Data!
+            </p>
+        </field>
+    </record>
+
+</odoo>

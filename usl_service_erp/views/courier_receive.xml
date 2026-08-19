@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_courier_receive_tree" model="ir.ui.view">
+        <field name="name">courier.receive.list</field>
+        <field name="model">courier.receive</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="courier_id"/>
+                <field name="receive_date"/>
+                <field name="receive_by"/>
+<!--                <field name="booking_date"/>-->
+<!--                <field name="booked_by"/>-->
+           </list>
+        </field>
+    </record>
+    <record id="seq_courier_receive" model="ir.sequence">
+        <field name="name">Courier Receive Sequence</field>
+        <field name="code">courier.receive</field>
+        <field name="prefix">RC</field>
+        <field name="padding">5</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+    </record>
+    <record id="view_courier_receive_form" model="ir.ui.view">
+        <field name="name">courier.receive.form</field>
+        <field name="model">courier.receive</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button string="Confirm" type="object" name="action_confirm" class="oe_highlight" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <h1>
+                            <field name="rcn" readonly="1" class="oe_inline"/>
+                        </h1>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="courier_id"/>
+                            <field name="contact_person"/>
+                            <field name="courier_address"/>
+                            <field name="courier_mobile"/>
+                            <field name="courier_email"/>
+                        </group>
+
+                        <group>
+                            <field name="priority" widget="priority"/>
+                            <field name="receive_date"/>
+                            <field name="receive_by"/>
+<!--                            <field name="booking_date"/>-->
+<!--                            <field name="booked_by"/>-->
+                            <field name="remarks"/>
+                        </group>
+                    </group>
+                    <notebook>
+                            <page string="Operations" name="operations">
+                                <field name="courier_receive_lines">
+                                    <list editable="bottom">
+                                        <field name="partner_id" context="{'default_is_courier_form': True}"/>
+                                        <field name="customer_address"/>
+                                        <field name="customer_mobile"/>
+                                        <field name="customer_email"/>
+                                        <field name="product"/>
+                                        <field name="lot_qty"/>
+                                        <field name="booking_date"/>
+                                        <field name="booked_by"/>
+                                        <field name="booking_contact"/>
+                                        <field name="cn_number"/>
+                                        <field name="payment_status"/>
+                                        <field name="amount" readonly="payment_status == 'paid'"/>
+                                    </list>
+                                    <form>
+                                        <group>
+                                            <field name="partner_id" context="{'default_is_courier_form': True}"/>
+                                            <field name="customer_address"/>
+                                            <field name="customer_mobile"/>
+                                            <field name="customer_email"/>
+                                            <field name="product"/>
+                                            <field name="lot_qty"/>
+                                            <field name="booking_date"/>
+                                            <field name="booked_by"/>
+                                            <field name="booking_contact"/>
+                                            <field name="cn_number"/>
+                                            <field name="payment_status"/>
+                                            <field name="amount" readonly="payment_status == 'paid'"/>
+                                        </group>
+                                    </form>
+                                </field>
+                            </page>
+                        </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_courier_receive" model="ir.actions.act_window">
+        <field name="name">Courier Receive</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">courier.receive</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your courier receive info!
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+            id="courier_receive_menu"
+            name="Courier Receive"
+            action="action_courier_receive"
+            parent="menu_logistic_master"
+            sequence="31"/>
+</odoo>
